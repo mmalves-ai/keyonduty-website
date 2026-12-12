@@ -1,0 +1,109 @@
+{
+  "_note": "Illustrative SAMPLE data, always labelled 'Sample' wherever it is shown. Not a customer, not a statistic, not a real call, not a real property (the property is a placeholder). Used by the public website (sample tenant maintenance call: sample-1 in English, sample-2 in Spanish). Brief rule: no invented customers, ratings or statistics; no real people and no address beyond 'Unit 4B'.",
+  "calls": [
+    {
+      "id": "sample-1",
+      "language": "en",
+      "property": "[Your Property]",
+      "unit": "4B",
+      "time": "2:14 AM",
+      "need": "Water leak under the sink",
+      "urgency": "urgent",
+      "outcome": "dispatched",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling the maintenance line for [Your Property]. I'm an AI assistant answering for the property, and this call may be recorded. What's going on?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Hi, water is leaking under my kitchen sink. It's on the floor."
+        },
+        {
+          "speaker": "agent",
+          "text": "Sorry about that. Which unit are you in?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Unit 4B."
+        },
+        {
+          "speaker": "agent",
+          "text": "Thanks. Is the water spreading, and is anyone at risk, for example water near outlets or a smell of gas?"
+        },
+        {
+          "speaker": "caller",
+          "text": "It's spreading a little. Nobody is hurt and it's not near anything electrical."
+        },
+        {
+          "speaker": "agent",
+          "text": "Okay. If it's safe to do so, you can turn off the water valve under the sink. I'm treating this as urgent and contacting the on-call plumber now."
+        },
+        {
+          "speaker": "caller",
+          "text": "Okay, I turned it off."
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you. You and the property owner will both get text updates. If anyone is ever in danger, call 911 first."
+        },
+        {
+          "speaker": "caller",
+          "text": "Got it. Thanks."
+        }
+      ]
+    },
+    {
+      "id": "sample-2",
+      "language": "es",
+      "property": "[Su Propiedad]",
+      "unit": "4B",
+      "time": "2:14 AM",
+      "need": "Fuga de agua debajo del fregadero",
+      "urgency": "urgent",
+      "outcome": "dispatched",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Gracias por llamar a la línea de mantenimiento de [Su Propiedad]. Le atiende un asistente de inteligencia artificial que contesta en nombre de la propiedad, y esta llamada puede ser grabada. ¿Qué está pasando?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Hola, está saliendo agua debajo del fregadero de la cocina. Ya llegó al piso."
+        },
+        {
+          "speaker": "agent",
+          "text": "Lamento oír eso. ¿En qué unidad vive?"
+        },
+        {
+          "speaker": "caller",
+          "text": "En la unidad 4B."
+        },
+        {
+          "speaker": "agent",
+          "text": "Gracias. ¿El agua se está extendiendo? ¿Hay alguien en riesgo, por ejemplo agua cerca de enchufes u olor a gas?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Se está extendiendo un poco. Nadie está herido y no está cerca de nada eléctrico."
+        },
+        {
+          "speaker": "agent",
+          "text": "De acuerdo. Si es seguro hacerlo, puede cerrar la llave de paso que está debajo del fregadero. Estoy tratando esto como urgente y ya estoy contactando al plomero de guardia."
+        },
+        {
+          "speaker": "caller",
+          "text": "Listo, ya la cerré."
+        },
+        {
+          "speaker": "agent",
+          "text": "Gracias. Usted y el propietario recibirán actualizaciones por mensaje de texto. Si alguien llega a estar en peligro, llame primero al 911."
+        },
+        {
+          "speaker": "caller",
+          "text": "Entendido. Gracias."
+        }
+      ]
+    }
+  ]
+}

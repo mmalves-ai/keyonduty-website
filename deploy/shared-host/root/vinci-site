@@ -1,0 +1,1179 @@
+#!/usr/bin/python3 -I
+"""vinci-site: the only root operations user `vinci` may run on the shared server (through sudo).
+
+Apache vhosts, Let's Encrypt certificates and the public files of Vinci sites ONLY:
+- domains must belong to a zone root listed in /etc/vinci-site/zones (proof of ownership) and
+  must not be answered by any vhost this tool did not create;
+- every vhost header (names, certificate, logs, DocumentRoot, folder guards, ACME) is generated
+  here; a site only supplies a "body" on stdin, checked against an allowlist of directives
+  (Apache runs some config, such as piped logs, as root);
+- the public files are served from a ROOT-OWNED copy (`publish`), made without following
+  symlinks, so a site cannot make Apache (www-data) serve files outside its own build;
+- every change is all-or-nothing: configtest + reload, else the previous state comes back.
+
+    sudo vinci-site create <site> [<dir>]         site folder /var/www/html/<dir>, owned by vinci
+    sudo vinci-site set-source <site> <relpath>   build folder inside it to publish (default site/dist)
+    sudo vinci-site add-domain <site> <domain>    first domain = canonical; others 301 to it
+    sudo vinci-site remove-domain <site> <domain>
+    sudo vinci-site add-port <site> <port>        loopback port the site may proxy to
+    sudo vinci-site remove-port <site> <port>
+    sudo vinci-site check <site> < body.conf      validate a body without applying it
+    sudo vinci-site apply <site> < body.conf      generate + enable the vhosts
+    sudo vinci-site publish <site>                copy the build into the served (root-owned) folder
+    sudo vinci-site publish-rollback <site>       serve the previous published copy again
+    sudo vinci-site cert <site>                   issue/renew/resize the certificate, then re-apply
+    sudo vinci-site disable <site>                take the site offline (ACME stays, for renewals)
+    sudo vinci-site enable-module <module>        allowlisted Apache modules only
+    sudo vinci-site logs <site> [access|error] [lines]
+    sudo vinci-site show [<site>]
+  root only (directly or from a root shell; never through vinci's sudo rule):
+    vinci-site adopt <site> <conf-file>...        take over pre-existing vhost files of that site
+    vinci-site set-cert <site> <lineage>          use an existing certificate lineage
+    zones: one registrable domain per line in /etc/vinci-site/zones (root:root 0644)
+
+Install: /usr/local/sbin/vinci-site root:root 0755; /etc/sudoers.d/vinci-site:
+    vinci ALL=(root) NOPASSWD: /usr/local/sbin/vinci-site
+Audit trail: /var/log/vinci-site.log.
+"""
+import errno
+import fcntl
+import ipaddress
+import json
+import os
+import pwd
+import re
+import shutil
+import signal
+import socket
+import stat
+import subprocess
+import sys
+import time
+
+OWNER = 'vinci'
+WEB_BASE = '/var/www/html'
+STATE_DIR = '/var/lib/vinci-site'
+REGISTRY = f'{STATE_DIR}/registry.json'
+ACME_BASE = f'{STATE_DIR}/acme'
+WWW_BASE = f'{STATE_DIR}/www'
+BODIES = f'{STATE_DIR}/bodies'
+BACKUP_DIR = f'{STATE_DIR}/backup'
+ZONES = '/etc/vinci-site/zones'
+LOCK = '/run/vinci-site.lock'
+AUDIT = '/var/log/vinci-site.log'
+AVAILABLE = '/etc/apache2/sites-available'
+ENABLED = '/etc/apache2/sites-enabled'
+LE_LIVE = '/etc/letsencrypt/live'
+ENV = {'PATH': '/usr/sbin:/usr/bin:/sbin:/bin', 'LANG': 'C.UTF-8'}
+
+MAX_BODY = 256 * 1024
+MAX_ARG = 256
+MAX_DOMAINS = 10
+MAX_PORTS = 5
+MAX_SITES = 10
+CERT_RUNS_PER_DAY_ALL = 10       # all sites together (shared Let's Encrypt account)
+MIN_FREE_BYTES = 2 * 1024 ** 3    # publish keeps at least this much free on /var/lib
+CERT_RUNS_PER_DAY = 5
+RELOAD_MIN_INTERVAL = 10          # seconds between two Apache reloads caused by this tool
+PUBLISH_MAX_BYTES = 1024 ** 3     # 1 GiB per published copy
+PUBLISH_MAX_FILES = 50000
+PUBLISH_MAX_DEPTH = 32
+PUBLISH_KEEP = 3
+MODULES = {'remoteip', 'brotli', 'expires', 'headers', 'http2', 'proxy', 'proxy_http',
+           'proxy_wstunnel', 'rewrite', 'ssl', 'deflate', 'mime'}
+
+NAME_RE = re.compile(r'^[a-z0-9][a-z0-9-]{1,40}$')
+DIR_RE = re.compile(r'^[a-zA-Z0-9][a-zA-Z0-9._-]{1,60}$')
+DOMAIN_RE = re.compile(r'^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$')
+RELPATH_RE = re.compile(r'^[a-zA-Z0-9_-][a-zA-Z0-9._-]*(/[a-zA-Z0-9_-][a-zA-Z0-9._-]*)*$')
+
+
+class Refused(Exception):
+    pass
+
+
+# --------------------------------------------------------------------------- signals
+# sudo relays signals from the (unprivileged) caller. A transaction must never stop half-way,
+# so signals are only recorded. (Handlers, unlike SIG_IGN, are reset in the programs we exec.)
+_PENDING = []
+
+
+def _defer(signum, _frame):
+    _PENDING.append(signum)
+
+
+def defer_signals():
+    for s in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT, signal.SIGQUIT, signal.SIGTSTP,
+              signal.SIGTTIN, signal.SIGTTOU, signal.SIGUSR1, signal.SIGUSR2, signal.SIGPIPE):
+        signal.signal(s, _defer)
+
+
+# --------------------------------------------------------------------------- helpers
+def run(cmd, check=True, timeout=300):
+    try:
+        r = subprocess.run(cmd, env=ENV, capture_output=True, text=True, timeout=timeout,
+                           stdin=subprocess.DEVNULL)
+    except OSError as e:
+        raise Refused(f'cannot run {cmd[0]}: {e.strerror}') from None
+    if check and r.returncode != 0:
+        raise Refused(f'{" ".join(cmd[:2])} failed:\n{(r.stdout + r.stderr).strip()[-3000:]}')
+    return r
+
+
+def owner_uid():
+    return pwd.getpwnam(OWNER).pw_uid
+
+
+def caller():
+    return os.environ.get('SUDO_USER') or 'root'
+
+
+def is_root_admin():
+    """Root itself, directly or from a root shell (sudo -i), but never vinci through sudo."""
+    return os.getuid() == 0 and os.environ.get('SUDO_UID') != str(owner_uid())
+
+
+def audit(action, **data):
+    entry = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'by': caller(), 'action': action, **data}
+    fd = os.open(AUDIT, os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC, 0o640)
+    with os.fdopen(fd, 'a', encoding='utf-8') as f:
+        f.write(json.dumps(entry)[:4000] + '\n')
+
+
+def load():
+    try:
+        with open(REGISTRY, encoding='utf-8') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {'sites': {}}
+
+
+def save(reg):
+    tmp = REGISTRY + '.tmp'
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o644)
+    with os.fdopen(fd, 'w', encoding='utf-8') as f:
+        json.dump(reg, f, indent=2, sort_keys=True)
+    os.replace(tmp, REGISTRY)
+
+
+def site_of(reg, name):
+    if not NAME_RE.match(name or ''):
+        raise Refused(f'invalid site name {name!r} (a-z, 0-9, -; 2-41 chars)')
+    if name not in reg['sites']:
+        raise Refused(f'unknown site {name!r}')
+    return reg['sites'][name]
+
+
+def conf_files(name):
+    return {'http': f'vsite-{name}.conf', 'https': f'vsite-{name}-ssl.conf'}
+
+
+def served_root(name):
+    return f'{WWW_BASE}/{name}'
+
+
+def served_current(name):
+    return f'{WWW_BASE}/{name}/current'
+
+
+def norm_domain(d):
+    return (d or '').strip().lower().rstrip('.')
+
+
+# --------------------------------------------------------------------------- domains
+def zones():
+    try:
+        st = os.stat(ZONES)
+    except FileNotFoundError:
+        raise Refused(f'{ZONES} missing: root must list the Vinci zones there')
+    if st.st_uid != 0 or st.st_mode & 0o022:
+        raise Refused(f'{ZONES} must be owned by root and not group/world-writable')
+    with open(ZONES, encoding='utf-8') as f:
+        return {norm_domain(l.split('#', 1)[0]) for l in f if l.split('#', 1)[0].strip()}
+
+
+def check_in_zones(domain):
+    if not any(domain == z or domain.endswith('.' + z) for z in zones()):
+        raise Refused(f'{domain} is not under a zone listed in {ZONES} (root adds Vinci zones there)')
+
+
+def server_ips():
+    out = run(['ip', '-o', 'addr', 'show', 'scope', 'global']).stdout
+    ips = set()
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) >= 4:
+            ips.add(ipaddress.ip_interface(parts[3]).ip)
+    return ips
+
+
+def served_names(exclude_files=()):
+    """Every ServerName/ServerAlias of every vhost/conf file Apache may load, by file."""
+    names = {}
+    for d in (AVAILABLE, ENABLED, '/etc/apache2/conf-enabled', '/etc/apache2/conf-available'):
+        try:
+            entries = os.listdir(d)
+        except OSError:
+            continue
+        for fn in entries:
+            path = os.path.join(d, fn)
+            if fn in exclude_files or not os.path.isfile(path):
+                continue
+            try:
+                with open(path, encoding='utf-8', errors='replace') as f:
+                    for line in f:
+                        t = line.split('#', 1)[0].split()
+                        if len(t) >= 2 and t[0].lower() in ('servername', 'serveralias'):
+                            for n in t[1:]:
+                                n = n.strip('"\'').lower()
+                                n = re.sub(r'^[a-z][a-z0-9+.-]*://', '', n).split(':')[0].rstrip('.')
+                                names.setdefault(n, set()).add(fn)
+            except OSError:
+                continue
+    return names
+
+
+def name_matches(pattern, domain):
+    if pattern == domain:
+        return True
+    if '*' in pattern or '?' in pattern:
+        rx = '^' + re.escape(pattern).replace(r'\*', '.*').replace(r'\?', '.') + '$'
+        return re.match(rx, domain) is not None
+    return False
+
+
+def check_domain_free(reg, name, domain):
+    for other, s in reg['sites'].items():
+        if other != name and domain in s['domains']:
+            raise Refused(f'{domain} already belongs to site {other!r}')
+    own = set(conf_files(name).values()) | set(reg['sites'][name].get('adopt', []))
+    for pattern, files in served_names(exclude_files=own).items():
+        if name_matches(pattern, domain):
+            raise Refused(f'{domain} is already served by {", ".join(sorted(files))} (not this site\'s vhost)')
+
+
+def check_dns_points_here(domain):
+    try:
+        addrs = {ipaddress.ip_address(a[4][0]) for a in socket.getaddrinfo(domain, 443, proto=socket.IPPROTO_TCP)}
+    except socket.gaierror:
+        raise Refused(f'{domain} does not resolve; create its DNS record first ({", ".join(sorted(map(str, server_ips())))})')
+    mine = server_ips()
+    foreign = addrs - mine
+    if foreign:
+        raise Refused(f'{domain} resolves to {", ".join(sorted(map(str, foreign)))}, not to this server '
+                      f'({", ".join(sorted(map(str, mine)))}); use DNS-only (grey cloud) records')
+
+
+def check_domains(reg, name, site):
+    for d in site['domains']:
+        check_in_zones(d)
+        check_domain_free(reg, name, d)
+
+
+# --------------------------------------------------------------------------- body validation
+# A body may only contain these directives, at vhost level or inside Location/Files sections.
+# Everything else is refused: Include*, LoadModule, Define, logs, ServerName/Alias,
+# DocumentRoot, SSL*, Alias*, Script*, Action, *Handler, RewriteMap, <Directory>, Options,
+# AllowOverride, granting Require, proxies other than the site's own loopback ports...
+SIMPLE = {
+    'directoryindex', 'directoryslash', 'addcharset', 'adddefaultcharset',
+    'addencoding', 'defaultlanguage', 'expiresactive', 'expiresbytype',
+    'expiresdefault', 'fileetag', 'limitrequestbody', 'setenvif',
+    'setenvifnocase', 'browsermatch', 'browsermatchnocase', 'rewriteengine', 'protocols',
+    'proxypreservehost', 'proxytimeout', 'proxyaddheaders', 'proxyerroroverride',
+    'redirect', 'redirectmatch', 'redirectpermanent', 'redirecttemp',
+    'brotlicompressionquality', 'deflatecompressionlevel',
+}
+CHECKED = {'require', 'rewriterule', 'rewritecond', 'rewriteoptions', 'proxypass', 'proxypassreverse',
+           'proxypassmatch', 'proxyrequests', 'remoteipheader', 'remoteipproxiesheader',
+           'remoteiptrustedproxy', 'remoteipinternalproxy', 'errordocument', 'header', 'requestheader',
+           'forcetype', 'addtype', 'addoutputfilterbytype'}
+# Content types a site may force/add: never a handler type (application/x-httpd-php,
+# text/x-server-parsed-html...), which some module could execute.
+MIME_OK = re.compile(r'^(text/(html|css|plain|xml|javascript|csv|calendar|markdown)|image/[a-z0-9.+-]+|font/[a-z0-9.+-]+|'
+                     r'audio/[a-z0-9.+-]+|video/[a-z0-9.+-]+|application/(json|javascript|wasm|pdf|xml|manifest\+json|'
+                     r'ld\+json|octet-stream|zip|gzip|rss\+xml|atom\+xml|geo\+json|x-x509-ca-cert))'
+                     r'(;\s*charset=[a-z0-9-]+)?$', re.I)
+SCRIPT_EXT = re.compile(r'(?i)\.(ph(ar|p[0-9]?|tml|ps)|cgi|pl|py|rb|sh|shtml|asp|aspx|jsp)$')
+SECTIONS = {'location', 'locationmatch', 'files', 'filesmatch', 'ifmodule'}
+IFMODULES = {'mod_remoteip.c', 'mod_brotli.c', 'mod_deflate.c', 'mod_headers.c', 'mod_expires.c',
+             'mod_rewrite.c', 'mod_proxy.c', 'mod_http2.c', 'mod_mime.c', 'remoteip_module',
+             'brotli_module', 'deflate_module', 'headers_module', 'expires_module'}
+REWRITE_FLAG_OK = re.compile(r'^(L|LAST|END|NC|NOCASE|QSA|QSAPPEND|QSD|QSDISCARD|QSL|NE|NOESCAPE|F|FORBIDDEN|'
+                             r'G|GONE|R(=(30[1278]))?|REDIRECT(=(30[1278]))?|C|CHAIN|S=\d+|SKIP=\d+|'
+                             r'NS|NOSUBREQ|DPI|DISCARDPATH|B|BNP|E=!?[A-Za-z_][A-Za-z0-9_]*(:[A-Za-z0-9_.-]*)?)$', re.I)
+COND_FILE_TEST = re.compile(r'^!?-(f|s|d|l|L|h|F|U|x|e)$|^!?-(eq|ne|lt|le|gt|ge|size)$', re.I)
+BLANKS = re.compile(r'[\t\x0b\x0c   -​    　﻿]')
+
+
+def tokenize(line):
+    """Apache-style argument split: whitespace outside double/single quotes; backslash escapes."""
+    out, cur, q, have, i = [], '', None, False, 0
+    while i < len(line):
+        c = line[i]
+        if q:
+            if c == '\\' and i + 1 < len(line):
+                cur += line[i + 1]; i += 2; continue
+            if c == q:
+                q = None
+            else:
+                cur += c
+        elif c in '"\'' and not cur:
+            q, have = c, True
+        elif c == ' ':
+            if cur or have:
+                out.append(cur); cur, have = '', False
+        else:
+            cur += c
+        i += 1
+    if q:
+        raise Refused('unterminated quote')
+    if cur or have:
+        out.append(cur)
+    return out
+
+
+def check_proxy_target(url, ports):
+    m = re.match(r'^(http|ws)://127\.0\.0\.1:(\d{2,5})(/[A-Za-z0-9._~/-]*)?$', url)
+    if not m or int(m.group(2)) not in ports:
+        raise Refused(f'proxy target {url!r}: only http/ws to 127.0.0.1 on this site\'s ports {sorted(ports)}')
+
+
+def check_rewrite_subst(sub, domains, redirect):
+    """In server context Apache treats a substitution as a FILE path when its first segment
+    exists at the filesystem root, so internal rewrites are limited to "-",
+    %{DOCUMENT_ROOT}/<literal and $N only, no dot segments>, or a literal /path whose first
+    segment does not exist at /. Redirects ([R]) may go to /anything or to the site's domains."""
+    if sub == '-':
+        return
+    m = re.match(r'^https?://([A-Za-z0-9.-]+)(/|$)', sub)
+    if m:
+        if norm_domain(m.group(1)) not in domains:
+            raise Refused(f'RewriteRule target {sub!r}: absolute URLs only to this site\'s domains')
+        return
+    if re.match(r'^https?://', sub, re.I):
+        raise Refused(f'RewriteRule target {sub!r}: host must be literal')
+    if redirect and sub.startswith('/'):
+        return
+    if sub.startswith('%{DOCUMENT_ROOT}/'):
+        tail = sub[len('%{DOCUMENT_ROOT}/'):]
+        if not re.match(r'^[A-Za-z0-9._/$-]*$', tail) or re.search(r'\$\D|\$$', tail) \
+                or '//' in tail or any(seg in ('.', '..') for seg in tail.split('/')):
+            raise Refused(f'RewriteRule target {sub!r}: after %{{DOCUMENT_ROOT}}/ only literal path parts and $N, no . or ..')
+        return
+    m = re.match(r'^/([A-Za-z0-9_-][A-Za-z0-9._-]*)?(/[A-Za-z0-9._/-]*)?(\?[^%$]*)?$', sub)
+    if not m or any(seg in ('.', '..') for seg in sub.split('?')[0].split('/')):
+        raise Refused(f'RewriteRule target {sub!r}: use "-", %{{DOCUMENT_ROOT}}/..., a literal /path, '
+                      f'a redirect [R] or https://<own domain>/...')
+    if m.group(1) and os.path.lexists('/' + m.group(1)):
+        raise Refused(f'RewriteRule target {sub!r}: /{m.group(1)} exists on the filesystem; write %{{DOCUMENT_ROOT}}{sub}')
+
+
+def check_rewrite_cond(args):
+    if len(args) not in (2, 3):
+        raise Refused('RewriteCond needs TestString CondPattern [flags]')
+    test, pattern = args[0], args[1]
+    if test.lower() == 'expr':
+        raise Refused('RewriteCond expr not allowed')
+    if COND_FILE_TEST.match(pattern):
+        # File tests only inside the served copy: %{REQUEST_FILENAME}, or %{DOCUMENT_ROOT}
+        # followed by request variables (Apache normalises the URI, no ..), nothing injected.
+        ok = test == '%{REQUEST_FILENAME}' or re.match(
+            r'^%\{DOCUMENT_ROOT\}(%\{REQUEST_URI\}|%\{REQUEST_FILENAME\}|/[A-Za-z0-9._/-]*)*(/index\.html)?$', test)
+        if not ok or '..' in test:
+            raise Refused(f'RewriteCond file test on {test!r}: only %{{REQUEST_FILENAME}} or %{{DOCUMENT_ROOT}}...')
+    if len(args) == 3 and not re.match(r'^\[(NC|nocase|OR|ornext|NV|novary)(,(NC|nocase|OR|ornext|NV|novary))*\]$', args[2]):
+        raise Refused(f'RewriteCond flags {args[2]!r} not allowed')
+
+
+def validate_body(text, site):
+    """Raises Refused (with line number) unless every line is allowed."""
+    if len(text.encode()) > MAX_BODY:
+        raise Refused('body too large')
+    if '\x00' in text or '\r' in text or '${' in text:
+        raise Refused('body may not contain NUL bytes, CR characters or ${...} config variables')
+    if re.search(r'\\\n', text):
+        raise Refused('line continuations (backslash at end of line) are not allowed')
+    if re.search(r'(?i)\bfile[a-z]*\s*[(:]', text.replace('filename=', '')):
+        raise Refused('file functions in expressions are not allowed')
+    if re.search(r'(?i)%\{\s*(osenv|env)\s*:', text):
+        raise Refused('environment lookups in expressions are not allowed')
+    ports, domains = set(site['ports']), set(site['domains'])
+    stack = []
+    for n, raw in enumerate(text.split('\n'), 1):
+        # Apache treats tabs etc. as blanks; keep one parser view: plain spaces only.
+        line = BLANKS.sub(' ', raw)
+        s = line.strip(' ')
+        if not s or s.startswith('#'):
+            continue
+        try:
+            if s.startswith('</'):
+                m = re.match(r'^</([A-Za-z]+)>$', s)
+                if not m or not stack or stack[-1] != m.group(1).lower():
+                    raise Refused(f'unbalanced {s}')
+                stack.pop()
+                continue
+            if s.startswith('<'):
+                m = re.match(r'^<([A-Za-z]+) +([^<>]+)>$', s)
+                if not m:
+                    raise Refused(f'bad section {s}')
+                sec, arg = m.group(1).lower(), tokenize(m.group(2))
+                if sec not in SECTIONS or len(arg) != 1 or arg[0] == '~':
+                    raise Refused(f'section <{m.group(1)}> not allowed')
+                if sec == 'ifmodule' and arg[0].lstrip('!') not in IFMODULES:
+                    raise Refused(f'<IfModule {arg[0]}> not allowed')
+                if len(stack) >= 4:
+                    raise Refused('sections nested too deep')
+                stack.append(sec)
+                continue
+            t = tokenize(s)
+            d, args = t[0].lower(), t[1:]
+            if d in SIMPLE:
+                continue
+            if d not in CHECKED:
+                raise Refused(f'directive {t[0]} not allowed')
+            if d in ('header', 'requestheader'):
+                if any(a.lower().startswith(('expr=', 'env=!expr')) or '%{' in a for a in args):
+                    raise Refused(f'{t[0]}: no expressions (expr=, %{{...}}) in header rules')
+            elif d in ('forcetype', 'addtype'):
+                mime = args[0] if args else ''
+                if not MIME_OK.match(mime):
+                    raise Refused(f'{t[0]}: content type {mime!r} not allowed')
+            elif d == 'addoutputfilterbytype':
+                if not args or any(f.upper() not in ('DEFLATE', 'BROTLI_COMPRESS') for f in args[0].split(';')):
+                    raise Refused('AddOutputFilterByType: only DEFLATE / BROTLI_COMPRESS')
+            elif d == 'require':
+                if [a.lower() for a in args] != ['all', 'denied']:
+                    raise Refused('Require: only "Require all denied" (access is granted by vinci-site)')
+            elif d == 'errordocument':
+                if len(args) != 2 or not re.match(r'^[45]\d\d$', args[0]) or not (
+                        re.match(r'^/[A-Za-z0-9._/-]*$', args[1]) or not args[1].startswith(('/', 'http'))):
+                    raise Refused('ErrorDocument: status and a local /path or a text message')
+            elif d == 'rewriteoptions':
+                if any(a.lower() not in ('allownoslash', 'longurloptimization') for a in args):
+                    raise Refused('RewriteOptions value not allowed')
+            elif d == 'rewritecond':
+                check_rewrite_cond(args)
+            elif d == 'rewriterule':
+                if len(args) not in (2, 3):
+                    raise Refused('RewriteRule needs pattern, substitution [flags]')
+                flags = []
+                if len(args) == 3:
+                    if not (args[2].startswith('[') and args[2].endswith(']')):
+                        raise Refused('RewriteRule flags must be [..]')
+                    flags = [f.strip() for f in args[2][1:-1].split(',')]
+                    for f in flags:
+                        if not REWRITE_FLAG_OK.match(f):
+                            raise Refused(f'RewriteRule flag {f!r} not allowed (no P, H, CO, ...)')
+                redirect = any(re.match(r'^(R|REDIRECT)(=|$)', f, re.I) for f in flags)
+                check_rewrite_subst(args[1], domains, redirect)
+            elif d == 'proxyrequests':
+                if [a.lower() for a in args] != ['off']:
+                    raise Refused('only "ProxyRequests Off"')
+            elif d in ('proxypass', 'proxypassreverse', 'proxypassmatch'):
+                if any(x != 'ifmodule' for x in stack):
+                    raise Refused(f'{t[0]} only at vhost level')
+                if len(args) < 2:
+                    raise Refused(f'{t[0]} needs path and target')
+                if args[1] == '!' and d != 'proxypassreverse':
+                    continue
+                check_proxy_target(args[1], ports)
+                for kv in args[2:]:
+                    if not re.match(r'^(retry|timeout|connectiontimeout|keepalive|flushpackets|ttl|acquire)=[a-z0-9]+$', kv, re.I):
+                        raise Refused(f'{t[0]} parameter {kv!r} not allowed')
+            elif d in ('remoteipheader', 'remoteipproxiesheader'):
+                if len(args) != 1 or not re.match(r'^[A-Za-z0-9-]{1,64}$', args[0]):
+                    raise Refused(f'{t[0]}: one header name')
+            elif d in ('remoteiptrustedproxy', 'remoteipinternalproxy'):
+                for a in args:
+                    try:
+                        ipaddress.ip_network(a, strict=False)
+                    except ValueError:
+                        raise Refused(f'{t[0]}: IP addresses/networks only, got {a!r}') from None
+        except Refused as e:
+            raise Refused(f'line {n}: {e}') from None
+    if stack:
+        raise Refused(f'unclosed section <{stack[-1]}>')
+    return text
+
+
+# --------------------------------------------------------------------------- certificates
+def cert_paths(site):
+    lineage = site.get('cert')
+    if not lineage:
+        return None
+    full, key = f'{LE_LIVE}/{lineage}/fullchain.pem', f'{LE_LIVE}/{lineage}/privkey.pem'
+    if not (os.path.exists(full) and os.path.exists(key)):
+        return None
+    return full, key
+
+
+def cert_names(lineage):
+    r = run(['openssl', 'x509', '-noout', '-ext', 'subjectAltName', '-in', f'{LE_LIVE}/{lineage}/cert.pem'], check=False)
+    return {m.lower() for m in re.findall(r'DNS:([^,\s]+)', r.stdout)}
+
+
+def cert_key_match(full, key):
+    a = run(['openssl', 'x509', '-noout', '-pubkey', '-in', full], check=False).stdout
+    b = run(['openssl', 'pkey', '-pubout', '-in', key], check=False).stdout
+    return bool(a) and a == b
+
+
+# --------------------------------------------------------------------------- vhost generation
+def render(name, site, body, mode='full'):
+    """mode: full (https if a certificate exists), acme (port 80 only), off (disabled site)."""
+    canonical, aliases = site['domains'][0], site['domains'][1:]
+    acme = f'{ACME_BASE}/{name}'
+    docroot = served_current(name)
+    certs = cert_paths(site) if mode == 'full' else None
+    head = f'# Generated by vinci-site for site "{name}". Do not edit: run `vinci-site apply {name}`.\n'
+    logs = (f'    ErrorLog  ${{APACHE_LOG_DIR}}/vsite-{name}-error.log\n'
+            f'    CustomLog ${{APACHE_LOG_DIR}}/vsite-{name}-access.log combined\n')
+    names = f'    ServerName {canonical}\n' + ''.join(f'    ServerAlias {a}\n' for a in aliases)
+    # Port 80: ACME challenges from the root-owned folder; the rest goes to HTTPS, or 503 while
+    # the site has no certificate / is disabled (never send visitors to another tenant's :443).
+    rest = (f'    RewriteRule ^ https://{canonical}%{{REQUEST_URI}} [R=301,L]\n' if certs
+            else '    RewriteRule ^ - [R=503,L]\n')
+    http = head + f'''<VirtualHost *:80>
+{names}    DocumentRoot {acme}
+    <Directory {acme}>
+        Options None
+        AllowOverride None
+        Require all granted
+    </Directory>
+{logs}    RewriteEngine On
+    RewriteCond %{{REQUEST_URI}} !^/\\.well-known/acme-challenge/
+{rest}</VirtualHost>
+'''
+    if not certs:
+        return http, None
+    full, key = certs
+    missing = [d for d in site['domains'] if d not in cert_names(site['cert'])]
+    if missing:
+        raise Refused(f'certificate {site["cert"]} does not cover {", ".join(missing)}; run `vinci-site cert {name}`')
+    if not cert_key_match(full, key):
+        raise Refused(f'certificate and key of {site["cert"]} do not match')
+    ssl = f'    SSLEngine on\n    SSLCertificateFile    {full}\n    SSLCertificateKeyFile {key}\n'
+    redirect = ''
+    if aliases:
+        redirect = f'''<VirtualHost *:443>
+    ServerName {aliases[0]}
+{''.join(f"    ServerAlias {a}{chr(10)}" for a in aliases[1:])}{ssl}{logs}    Header always set Strict-Transport-Security "max-age=31536000"
+    RewriteEngine On
+    RewriteRule ^ https://{canonical}%{{REQUEST_URI}} [R=301,L]
+</VirtualHost>
+
+'''
+    https = head + redirect + f'''<VirtualHost *:443>
+    ServerName {canonical}
+    DocumentRoot {docroot}
+{ssl}    Protocols h2 http/1.1
+{logs}
+    # Fixed by vinci-site: only the root-owned published copy is reachable.
+    <Directory />
+        Require all denied
+    </Directory>
+    <Directory /var/www>
+        Require all denied
+    </Directory>
+    <Directory {served_root(name)}>
+        Options -Indexes +FollowSymLinks
+        AllowOverride None
+        Require all granted
+    </Directory>
+
+    # --- site body (validated) ---
+{body.rstrip()}
+    # --- end of site body ---
+
+    # Fixed by vinci-site: published files are never executed (whatever handlers the server loads).
+    <FilesMatch "(?i)\\.(ph(ar|p[0-9]?|tml|ps)|cgi|pl|py|rb|sh|shtml|asp|aspx|jsp)$">
+        SetHandler none
+        Require all denied
+    </FilesMatch>
+</VirtualHost>
+'''
+    return http, https
+
+
+# --------------------------------------------------------------------------- Apache transactions
+def write_conf(path, content):
+    tmp = path + '.vsite-tmp'
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, 0o644)
+    with os.fdopen(fd, 'w', encoding='utf-8') as f:
+        f.write(content)
+    os.replace(tmp, path)
+
+
+def apache_alive():
+    return run(['systemctl', 'is-active', 'apache2'], check=False).stdout.strip() == 'active'
+
+
+def apache_reload():
+    """Graceful reload, then make sure Apache is still up (a reload can kill it)."""
+    stamp = f'{STATE_DIR}/last-reload'
+    try:
+        wait = RELOAD_MIN_INTERVAL - (time.time() - os.stat(stamp).st_mtime)
+        if wait > 0:
+            time.sleep(wait)
+    except FileNotFoundError:
+        pass
+    run(['systemctl', 'reload', 'apache2'], check=False)
+    with open(stamp, 'w'):
+        pass
+    time.sleep(1)
+    return apache_alive()
+
+
+def apache_recover():
+    try:
+        if run(['apache2ctl', 'configtest'], check=False).returncode == 0:
+            if not apache_reload():
+                run(['systemctl', 'start', 'apache2'], check=False)
+        alive = apache_alive()
+    except Refused:
+        alive = False
+    if not alive:
+        msg = 'APACHE IS DOWN after a vinci-site rollback: an administrator must check it now'
+        print(f'vinci-site: {msg}', file=sys.stderr)
+        audit('apache-down', detail=msg)
+
+
+def apache_apply(wanted, disable_extra=()):
+    """wanted: {vhost file: content, or None to disable it}; other files are untouched.
+    All-or-nothing: on any failure the previous files and links come back. No reload when
+    nothing changes. Returns True when something changed."""
+    snap = {}
+    for fn in list(wanted) + list(disable_extra):
+        p = os.path.join(AVAILABLE, fn)
+        content = None
+        if os.path.isfile(p) and not os.path.islink(p):
+            with open(p, encoding='utf-8') as f:
+                content = f.read()
+        snap[fn] = (content, os.path.lexists(os.path.join(ENABLED, fn)))
+    changed = any(
+        (wanted[fn] is None and snap[fn][1]) or
+        (wanted[fn] is not None and (wanted[fn] != snap[fn][0] or not snap[fn][1]))
+        for fn in wanted) or any(snap[fn][1] for fn in disable_extra)
+    if not changed:
+        return False
+
+    def restore():
+        for fn, (content, enabled) in snap.items():
+            p, e = os.path.join(AVAILABLE, fn), os.path.join(ENABLED, fn)
+            if fn in wanted:
+                if content is not None:
+                    write_conf(p, content)
+                elif os.path.lexists(p):
+                    os.unlink(p)
+            if enabled and not os.path.lexists(e):
+                os.symlink(f'../sites-available/{fn}', e)
+            if not enabled and os.path.lexists(e):
+                os.unlink(e)
+
+    try:
+        for fn, content in wanted.items():
+            p, e = os.path.join(AVAILABLE, fn), os.path.join(ENABLED, fn)
+            if content is None:
+                if os.path.lexists(e):
+                    os.unlink(e)
+                continue
+            write_conf(p, content)
+            if not os.path.lexists(e):
+                os.symlink(f'../sites-available/{fn}', e)
+        for fn in disable_extra:
+            e = os.path.join(ENABLED, fn)
+            if os.path.lexists(e):
+                os.unlink(e)
+        t = run(['apache2ctl', 'configtest'], check=False)
+        if t.returncode != 0:
+            raise Refused('apache2ctl configtest failed; previous configuration restored:\n' + t.stderr.strip()[-3000:])
+        if not apache_reload():
+            raise Refused('Apache stopped after the reload; previous configuration restored')
+    except BaseException:
+        restore()
+        apache_recover()
+        raise
+    return True
+
+
+# --------------------------------------------------------------------------- publish
+def _open_dir(name, dir_fd=None):
+    return os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=dir_fd)
+
+
+def _copy_tree(src_fd, dst, counters, depth=0):
+    """Copies regular files owned by OWNER and directories, never following symlinks (openat
+    semantics); symlinks, FIFOs, sockets, devices and foreign files are skipped."""
+    if depth > PUBLISH_MAX_DEPTH:
+        raise Refused('build folder nested too deep')
+    os.mkdir(dst, 0o755)
+    with os.scandir(src_fd) as it:
+        entries = sorted(e.name for e in it)
+    for nm in entries:
+        try:
+            st = os.stat(nm, dir_fd=src_fd, follow_symlinks=False)
+        except FileNotFoundError:
+            continue
+        target = os.path.join(dst, nm)
+        if SCRIPT_EXT.search(nm):
+            counters['skipped'] += 1
+            continue
+        if stat.S_ISDIR(st.st_mode):
+            counters['files'] += 1
+            if counters['files'] > PUBLISH_MAX_FILES:
+                raise Refused(f'build folder too big (max {PUBLISH_MAX_FILES} files and folders)')
+            try:
+                fd = _open_dir(nm, src_fd)
+            except OSError:
+                counters['skipped'] += 1
+                continue
+            try:
+                _copy_tree(fd, target, counters, depth + 1)
+            finally:
+                os.close(fd)
+        elif stat.S_ISREG(st.st_mode):
+            try:
+                fd = os.open(nm, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC, dir_fd=src_fd)
+            except OSError:
+                counters['skipped'] += 1
+                continue
+            try:
+                fst = os.fstat(fd)
+                if not stat.S_ISREG(fst.st_mode) or fst.st_uid != owner_uid():
+                    counters['skipped'] += 1
+                    continue
+                counters['files'] += 1
+                counters['bytes'] += max(fst.st_size, fst.st_blocks * 512)
+                vfs = os.statvfs(WWW_BASE)
+                if vfs.f_bavail * vfs.f_frsize - fst.st_size < MIN_FREE_BYTES:
+                    raise Refused(f'not enough free disk space under {WWW_BASE} (keeps {MIN_FREE_BYTES >> 30} GiB free)')
+                if counters['files'] > PUBLISH_MAX_FILES or counters['bytes'] > PUBLISH_MAX_BYTES:
+                    raise Refused(f'build folder too big (max {PUBLISH_MAX_FILES} files / {PUBLISH_MAX_BYTES >> 20} MiB)')
+                out = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o644)
+                try:
+                    copied = 0
+                    while True:
+                        chunk = os.read(fd, 1 << 20)
+                        if not chunk:
+                            break
+                        copied += len(chunk)
+                        if copied > fst.st_size + (1 << 20):
+                            raise Refused(f'{nm} kept growing while being published')
+                        os.write(out, chunk)
+                finally:
+                    os.close(out)
+                os.utime(target, ns=(fst.st_atime_ns, fst.st_mtime_ns), follow_symlinks=False)
+            finally:
+                os.close(fd)
+        else:
+            counters['skipped'] += 1
+
+
+def releases(name):
+    try:
+        return sorted(os.listdir(f'{served_root(name)}/releases'))
+    except FileNotFoundError:
+        return []
+
+
+def switch_current(name, release):
+    link, tmp = served_current(name), served_current(name) + '.new'
+    if os.path.lexists(tmp):
+        os.unlink(tmp)
+    os.symlink(f'releases/{release}', tmp)
+    os.replace(tmp, link)
+
+
+def cmd_publish(reg, name):
+    site = site_of(reg, name)
+    os.makedirs(f'{served_root(name)}/releases', mode=0o755, exist_ok=True)
+    release = time.strftime('%Y%m%dT%H%M%S', time.gmtime())
+    while os.path.lexists(f'{served_root(name)}/releases/{release}'):
+        release += 'x'
+    dst = f'{served_root(name)}/releases/{release}'
+    counters = {'files': 0, 'bytes': 0, 'skipped': 0}
+    fds = []
+    try:
+        fds.append(_open_dir(WEB_BASE))
+        fds.append(_open_dir(os.path.basename(site['root']), fds[-1]))
+        if os.fstat(fds[-1]).st_uid != owner_uid():
+            raise Refused(f'{site["root"]} is not owned by {OWNER}')
+        for part in site['source'].split('/'):
+            fds.append(_open_dir(part, fds[-1]))
+        try:
+            _copy_tree(fds[-1], dst, counters)
+            if not os.path.isfile(f'{dst}/index.html'):
+                raise Refused('build folder has no index.html')
+        except BaseException:
+            shutil.rmtree(dst, ignore_errors=True)
+            raise
+    except OSError as e:
+        raise Refused(f'cannot read {site["root"]}/{site["source"]} without following links '
+                      f'({errno.errorcode.get(e.errno, e.errno)})')
+    finally:
+        for fd in fds:
+            os.close(fd)
+    switch_current(name, release)
+    for old in releases(name)[:-PUBLISH_KEEP]:
+        shutil.rmtree(f'{served_root(name)}/releases/{old}', ignore_errors=True)
+    print(f'{name}: published {counters["files"]} files ({counters["bytes"] >> 10} KiB) as {release}'
+          + (f'; skipped {counters["skipped"]} links/special files' if counters['skipped'] else ''))
+
+
+def cmd_publish_rollback(reg, name):
+    site_of(reg, name)
+    cur = served_current(name)
+    cur = os.path.basename(os.readlink(cur)) if os.path.islink(cur) else None
+    older = [r for r in releases(name) if cur is None or r < cur]
+    if not older:
+        raise Refused('no previous published copy')
+    switch_current(name, older[-1])
+    print(f'{name}: serving {older[-1]} again')
+
+
+# --------------------------------------------------------------------------- commands
+def read_body():
+    if sys.stdin.isatty():
+        raise Refused('pass the site body on stdin: sudo vinci-site apply <site> < site.conf')
+    data = sys.stdin.buffer.read(MAX_BODY + 1)
+    try:
+        return data.decode('utf-8')
+    except UnicodeDecodeError:
+        raise Refused('body must be UTF-8')
+
+
+def stored_body(name):
+    p = f'{BODIES}/{name}.conf'
+    if os.path.exists(p):
+        with open(p, encoding='utf-8') as f:
+            return f.read()
+    return ''
+
+
+def store_body(name, body):
+    os.makedirs(BODIES, mode=0o700, exist_ok=True)
+    write_conf(f'{BODIES}/{name}.conf', body)
+
+
+def cmd_create(reg, name, dirname=None):
+    if not NAME_RE.match(name):
+        raise Refused('invalid site name (a-z, 0-9, -; 2-41 chars)')
+    if name in reg['sites']:
+        raise Refused(f'site {name!r} already exists')
+    dirname = dirname or name
+    if not DIR_RE.match(dirname):
+        raise Refused('invalid folder name')
+    root = f'{WEB_BASE}/{dirname}'
+    if len(reg['sites']) >= MAX_SITES:
+        raise Refused(f'at most {MAX_SITES} sites')
+    # Several sites may share one folder (e.g. a product's site/dist and app/dist): every site is
+    # owned by OWNER, and what Apache serves is the per-site root-owned copy (served_root(name)),
+    # never the folder itself, so sharing it grants nothing new. Each site picks its build folder
+    # with set-source.
+    if os.path.lexists(root):
+        st = os.lstat(root)
+        if not stat.S_ISDIR(st.st_mode) or st.st_uid != owner_uid():
+            raise Refused(f'{root} exists and is not a folder owned by {OWNER}')
+    else:
+        os.mkdir(root, 0o755)
+        pw = pwd.getpwnam(OWNER)
+        os.chown(root, pw.pw_uid, pw.pw_gid, follow_symlinks=False)
+    reg['sites'][name] = {'root': root, 'source': 'site/dist', 'domains': [], 'ports': [],
+                          'cert': None, 'adopt': [], 'cert_runs': []}
+    save(reg)
+    print(f'created site {name}: {root} (owner {OWNER}); build folder {root}/site/dist')
+
+
+def cmd_set_source(reg, name, rel):
+    site = site_of(reg, name)
+    if not RELPATH_RE.match(rel) or '..' in rel.split('/'):
+        raise Refused('relative path with a-z, 0-9, ., _, - only')
+    site['source'] = rel
+    save(reg)
+    print(f'{name}: build folder {site["root"]}/{rel} (run publish)')
+
+
+def cmd_add_domain(reg, name, domain):
+    site = site_of(reg, name)
+    domain = norm_domain(domain)
+    if not DOMAIN_RE.match(domain):
+        raise Refused(f'invalid domain {domain!r}')
+    if domain in site['domains']:
+        raise Refused(f'{domain} already on {name}')
+    if len(site['domains']) >= MAX_DOMAINS:
+        raise Refused(f'at most {MAX_DOMAINS} domains per site')
+    check_in_zones(domain)
+    check_domain_free(reg, name, domain)
+    check_dns_points_here(domain)
+    site['domains'].append(domain)
+    save(reg)
+    print(f'{name}: domains {", ".join(site["domains"])} (canonical {site["domains"][0]}); run cert')
+
+
+def cmd_remove_domain(reg, name, domain):
+    site = site_of(reg, name)
+    domain = norm_domain(domain)
+    if domain not in site['domains']:
+        raise Refused(f'{domain} not on {name}')
+    if len(site['domains']) == 1:
+        raise Refused('cannot remove the last domain (use disable)')
+    site['domains'].remove(domain)
+    save(reg)
+    print(f'{name}: domains {", ".join(site["domains"])}; run cert to shrink the certificate')
+
+
+def listening_uids(port):
+    out = run(['ss', '-ltnpH', f'sport = :{port}'], check=False).stdout
+    uids = set()
+    for pid in re.findall(r'pid=(\d+)', out):
+        try:
+            uids.add(os.stat(f'/proc/{pid}').st_uid)
+        except OSError:
+            pass
+    return out.strip() != '', uids
+
+
+def cmd_add_port(reg, name, port):
+    site = site_of(reg, name)
+    if not port.isdigit() or not 1024 <= int(port) <= 65535:
+        raise Refused('port must be 1024-65535')
+    port = int(port)
+    for other, s in reg['sites'].items():
+        if port in s['ports'] and other != name:
+            raise Refused(f'port {port} belongs to site {other!r}')
+    busy, uids = listening_uids(port)
+    if busy and uids != {owner_uid()}:
+        raise Refused(f'port {port} is in use by another user\'s process')
+    if port not in site['ports']:
+        if len(site['ports']) >= MAX_PORTS:
+            raise Refused(f'at most {MAX_PORTS} ports per site')
+        site['ports'].append(port)
+        save(reg)
+    print(f'{name}: ports {site["ports"]}')
+
+
+def cmd_remove_port(reg, name, port):
+    site = site_of(reg, name)
+    if not port.isdigit() or int(port) not in site['ports']:
+        raise Refused('port not on this site')
+    site['ports'].remove(int(port))
+    save(reg)
+    print(f'{name}: ports {site["ports"]} (run apply)')
+
+
+def cmd_check(reg, name):
+    validate_body(read_body(), site_of(reg, name))
+    print('body ok')
+
+
+def adopted_http_only(site):
+    """Adopted files whose vhosts are all on port 80 (safe to disable before HTTPS is ours)."""
+    out = []
+    for fn in site.get('adopt', []):
+        try:
+            with open(os.path.join(AVAILABLE, fn), encoding='utf-8', errors='replace') as f:
+                hosts = re.findall(r'(?im)^\s*<VirtualHost\s+([^>]+)>', f.read())
+        except OSError:
+            continue
+        if hosts and all(h.strip().endswith(':80') for h in hosts):
+            out.append(fn)
+    return out
+
+
+def finish_adoption(reg, site):
+    if not site.get('adopt'):
+        return
+    os.makedirs(BACKUP_DIR, mode=0o700, exist_ok=True)
+    for fn in site['adopt']:
+        p = os.path.join(AVAILABLE, fn)
+        if os.path.isfile(p):
+            os.replace(p, os.path.join(BACKUP_DIR, f'{fn}.{int(time.time())}'))
+    site['adopt'] = []
+    save(reg)
+
+
+def cmd_apply(reg, name, body=None):
+    site = site_of(reg, name)
+    if not site['domains']:
+        raise Refused('add a domain first')
+    check_domains(reg, name, site)
+    if body is None:
+        body = read_body()
+    validate_body(body, site)
+    os.makedirs(f'{ACME_BASE}/{name}/.well-known/acme-challenge', mode=0o755, exist_ok=True)
+    if not os.path.lexists(served_current(name)):
+        raise Refused(f'nothing published yet: run `vinci-site publish {name}` first')
+    http, https = render(name, site, body)
+    files = conf_files(name)
+    apache_apply({files['http']: http, files['https']: https},
+                 disable_extra=site.get('adopt', []) if https else adopted_http_only(site))
+    store_body(name, body)
+    if https:
+        finish_adoption(reg, site)
+    print(f'{name}: applied ({"http + https" if https else "port 80 only (503): run `vinci-site cert " + name + "`"})')
+
+
+def cmd_cert(reg, name):
+    """Issue / renew / expand / shrink the site's certificate over HTTP-01 from the root-owned
+    ACME folder, then re-apply. The HTTPS vhost stays as it is while this runs."""
+    site = site_of(reg, name)
+    if not site['domains']:
+        raise Refused('add a domain first')
+    check_domains(reg, name, site)
+    for d in site['domains']:
+        check_dns_points_here(d)
+    now = time.time()
+    site['cert_runs'] = [t for t in site.get('cert_runs', []) if now - t < 86400]
+    if len(site['cert_runs']) >= CERT_RUNS_PER_DAY:
+        raise Refused(f'at most {CERT_RUNS_PER_DAY} certificate runs per site per day')
+    total = sum(len([t for t in s.get('cert_runs', []) if now - t < 86400]) for s in reg['sites'].values())
+    if total >= CERT_RUNS_PER_DAY_ALL:
+        raise Refused(f'at most {CERT_RUNS_PER_DAY_ALL} certificate runs per day for all sites together')
+    site['cert_runs'].append(now)
+    save(reg)
+    body = stored_body(name)
+    validate_body(body, site)
+    # 1. Port 80 for every domain answers /.well-known/acme-challenge/ from ACME_BASE/<site>.
+    #    Adopted port-80 vhosts (which would answer first) are switched off now.
+    os.makedirs(f'{ACME_BASE}/{name}/.well-known/acme-challenge', mode=0o755, exist_ok=True)
+    full = cert_paths(site) and set(site['domains']) <= cert_names(site['cert'])
+    http, _ = render(name, site, body, mode='full' if full else 'acme')
+    apache_apply({conf_files(name)['http']: http}, disable_extra=adopted_http_only(site))
+    # 2. Certificate. Same names as the existing lineage: only point renewals at the ACME folder.
+    #    Otherwise request it with exactly the site's domains (expands or shrinks the lineage).
+    lineage = site.get('cert') or f'vsite-{name}'
+    common = ['--non-interactive', '--cert-name', lineage, '--webroot', '-w', f'{ACME_BASE}/{name}',
+              '--deploy-hook', 'systemctl reload apache2']
+    if os.path.isdir(f'{LE_LIVE}/{lineage}') and set(site['domains']) == cert_names(lineage):
+        run(['certbot', 'reconfigure'] + common, timeout=900)
+    else:
+        args = ['certbot', 'certonly'] + common
+        for d in site['domains']:
+            args += ['-d', d]
+        run(args, timeout=900)
+    site['cert'] = lineage
+    save(reg)
+    # 3. Full apply (HTTPS with the certificate).
+    cmd_apply(reg, name, body)
+
+
+def cmd_disable(reg, name):
+    site = site_of(reg, name)
+    files = conf_files(name)
+    http = None
+    if site['domains']:
+        # Keep answering ACME (so renewals keep working); everything else gets 503.
+        http, _ = render(name, site, stored_body(name), mode='off')
+    apache_apply({files['http']: http, files['https']: None})
+    print(f'{name}: disabled')
+
+
+def cmd_enable_module(reg, mod):
+    if mod not in MODULES:
+        raise Refused(f'module {mod!r} not in the allowlist ({", ".join(sorted(MODULES))})')
+    if os.path.exists(f'/etc/apache2/mods-enabled/{mod}.load'):
+        print(f'{mod} already enabled')
+        return
+    run(['a2enmod', '-q', mod])
+    t = run(['apache2ctl', 'configtest'], check=False)
+    if t.returncode != 0:
+        run(['a2dismod', '-q', mod], check=False)
+        raise Refused('configtest failed, module disabled again:\n' + t.stderr[-2000:])
+    if not apache_reload():
+        run(['a2dismod', '-q', mod], check=False)
+        apache_recover()
+        raise Refused('Apache stopped after enabling the module; module disabled again')
+    print(f'{mod} enabled')
+
+
+def cmd_logs(reg, name, kind='error', lines='100'):
+    site_of(reg, name)
+    if kind not in ('access', 'error') or not lines.isdigit():
+        raise Refused('usage: logs <site> [access|error] [lines]')
+    path = f'/var/log/apache2/vsite-{name}-{kind}.log'
+    if os.path.isfile(path) and not os.path.islink(path):
+        print(run(['tail', '-n', str(min(int(lines), 5000)), path]).stdout, end='')
+
+
+def cmd_show(reg, name=None):
+    sites = {name: site_of(reg, name)} if name else reg['sites']
+    for n, s in sites.items():
+        cur = served_current(n)
+        s = dict(s, published=os.path.basename(os.readlink(cur)) if os.path.islink(cur) else None)
+        print(json.dumps({n: s}, indent=2, sort_keys=True))
+
+
+def cmd_adopt(reg, name, *files):
+    if not is_root_admin():
+        raise Refused('adopt is for root only')
+    site = site_of(reg, name)
+    for fn in files:
+        fn = os.path.basename(fn)
+        if fn.startswith('vsite-') or not os.path.isfile(os.path.join(AVAILABLE, fn)):
+            raise Refused(f'{fn}: not a vhost file in {AVAILABLE}')
+        if fn not in site.setdefault('adopt', []):
+            site['adopt'].append(fn)
+    save(reg)
+    print(f'{name}: will take over {", ".join(site["adopt"])} (disabled by cert/apply, moved to {BACKUP_DIR})')
+
+
+def cmd_set_cert(reg, name, lineage):
+    if not is_root_admin():
+        raise Refused('set-cert is for root only')
+    site = site_of(reg, name)
+    if not re.match(r'^[A-Za-z0-9._-]+$', lineage) or not os.path.isdir(f'{LE_LIVE}/{lineage}'):
+        raise Refused(f'no certificate lineage {lineage}')
+    site['cert'] = lineage
+    save(reg)
+    print(f'{name}: certificate {lineage}')
+
+
+COMMANDS = {
+    'create': (cmd_create, 1, 2), 'set-source': (cmd_set_source, 2, 2),
+    'add-domain': (cmd_add_domain, 2, 2), 'remove-domain': (cmd_remove_domain, 2, 2),
+    'add-port': (cmd_add_port, 2, 2), 'remove-port': (cmd_remove_port, 2, 2),
+    'check': (cmd_check, 1, 1), 'apply': (cmd_apply, 1, 1), 'cert': (cmd_cert, 1, 1),
+    'publish': (cmd_publish, 1, 1), 'publish-rollback': (cmd_publish_rollback, 1, 1),
+    'disable': (cmd_disable, 1, 1), 'enable-module': (cmd_enable_module, 1, 1),
+    'logs': (cmd_logs, 1, 3), 'show': (cmd_show, 0, 1),
+    'adopt': (cmd_adopt, 2, 6), 'set-cert': (cmd_set_cert, 2, 2),
+}
+
+
+def main(argv):
+    if os.geteuid() != 0:
+        print('run with sudo', file=sys.stderr)
+        return 2
+    defer_signals()
+    if not argv or argv[0] not in COMMANDS or any(len(a) > MAX_ARG for a in argv):
+        print(__doc__, file=sys.stderr)
+        return 2
+    fn, lo, hi = COMMANDS[argv[0]]
+    args = argv[1:]
+    if not lo <= len(args) <= hi:
+        print(f'{argv[0]}: wrong number of arguments\n{__doc__}', file=sys.stderr)
+        return 2
+    os.umask(0o022)
+    for d in (STATE_DIR, ACME_BASE, WWW_BASE):
+        os.makedirs(d, mode=0o755, exist_ok=True)
+    fd = os.open(LOCK, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600)
+    with os.fdopen(fd, 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        reg = load()
+        try:
+            fn(reg, *args)
+            audit(argv[0], args=args, result='ok')
+            return 0
+        except Refused as e:
+            audit(argv[0], args=args, result='refused', reason=str(e)[:500])
+            print(f'vinci-site: {e}', file=sys.stderr)
+            return 1
+        except Exception as e:   # noqa: BLE001 - always leave an audit record
+            audit(argv[0], args=args, result='error', reason=f'{type(e).__name__}: {e}'[:500])
+            print(f'vinci-site: unexpected error ({type(e).__name__}): {e}', file=sys.stderr)
+            return 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

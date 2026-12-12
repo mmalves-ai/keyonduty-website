@@ -1,0 +1,397 @@
+{
+  "terms": {
+    "title": "Terms of Service",
+    "meta": {
+      "title": "Terms of Service | KeyOnDuty",
+      "description": "Terms of Service for KeyOnDuty by Vinci Intelligence LLC: monthly subscription, 14-day money-back guarantee, not an emergency service, AI disclosure, call recording, vendors and SMS."
+    },
+    "intro": "These Terms of Service (\"Terms\") govern your use of the KeyOnDuty service and website (together, the \"Service\"), provided by Vinci Intelligence LLC (\"Vinci\", \"we\", \"us\"). By subscribing to or using the Service you agree to these Terms on behalf of yourself and the business you represent, as the landlord or property manager of the rental properties you add to the Service (\"you\", the \"Customer\").",
+    "sections": [
+      {
+        "h2": "The Service",
+        "paragraphs": [
+          "KeyOnDuty is a 24/7 maintenance line for landlords and small property managers. Your tenants call or text one number: the KeyOnDuty number you share with them, or the number they already use, forwarded to KeyOnDuty. An AI assistant answers in English or Spanish, asks about the property, the unit and the problem, separates emergencies (fire, gas, flooding, no heat) from routine repairs, and in any situation with risk to life tells the caller to call 911 first. KeyOnDuty then contacts the vendor you chose for that kind of problem, texts you and the tenant every update, keeps a log of every request and notifies you of every emergency in a phone app.",
+          "The Service is intended for landlords and property managers of residential rental properties in the United States, for the properties they own or manage, and not for personal or household use."
+        ]
+      },
+      {
+        "h2": "Not an emergency service",
+        "paragraphs": [
+          "**KeyOnDuty is not an emergency service.** In any situation involving fire, gas or risk to life, the AI tells the caller to call 911. The Service does not replace 911, the fire department, the gas or utility company, or your own emergency procedures, and it does not contact emergency services on anyone's behalf.",
+          "The Service relies on what callers say and on the settings you give it. We do not guarantee that every request will be classified correctly, that a vendor will answer, accept the job or arrive at any time, or that damage, loss or injury will be prevented. You remain responsible for telling your tenants how to reach emergency services and you, for your emergency plans, and for your repair obligations as a landlord."
+        ]
+      },
+      {
+        "h2": "Plans, prices and payment",
+        "paragraphs": [
+          "The Service is offered as a monthly subscription starting at USD {price} per month for up to 150 doors (rental units), as described on our [Pricing](/pricing) page. There is no setup fee.",
+          "Payment is due when you subscribe and then monthly in advance on the same day of each month, charged to your payment method through our payment processor. **There is no free trial.** Prices do not include taxes, which are added where required. We may change prices with at least 30 days' notice by email; the new price applies from your next billing period after the notice."
+        ]
+      },
+      {
+        "h2": "14-day money-back guarantee",
+        "paragraphs": [
+          "If you are not satisfied, you may request a refund of your first payment within 14 days of your first subscription by using Request refund in Billing in your account. The refund is processed to your original payment method, no questions asked, and your subscription is canceled at the same time. The guarantee applies once per Customer, to the first payment only."
+        ]
+      },
+      {
+        "h2": "Cancellation",
+        "paragraphs": [
+          "Cancel anytime from your account, in Billing. Cancellation takes effect at the end of the current paid month and you will not be charged again. Apart from the 14-day money-back guarantee, payments already made are not refundable for partial months."
+        ]
+      },
+      {
+        "h2": "Your responsibilities as landlord or property manager",
+        "paragraphs": ["You are responsible for:"],
+        "list": [
+          "Using the Service lawfully, only for rental properties you own or are authorized to manage, and complying with the laws that apply to you, including landlord-tenant, fair housing, privacy, telephone and text message laws.",
+          "Telling your tenants about the maintenance line and giving them any notice the law requires, including that calls are answered by an AI assistant and may be recorded.",
+          "Forwarding only phone numbers that belong to you or that you are authorized to forward, and giving the Service only tenant and vendor contact details that you are entitled to use for this purpose.",
+          "Choosing, vetting and paying your own vendors, and making sure they hold any license, permit and insurance that the work requires.",
+          "Keeping your properties, units, tenant contacts and vendor contacts current, so that requests reach the right people.",
+          "The instructions and settings you configure, such as which problems count as emergencies, which vendor handles each trade and who receives alerts.",
+          "Any additional notice or consent that the call-recording laws in your state or the caller's state require.",
+          "Reviewing the requests and updates you receive and making repair decisions. Your repair and habitability obligations to your tenants remain yours."
+        ]
+      },
+      {
+        "h2": "Vendors are independent third parties",
+        "paragraphs": [
+          "Vendors are yours: KeyOnDuty contacts them, it does not supply them or guarantee their work. The plumbers, electricians, handymen and other vendors you add to the Service are independent third parties chosen by you. Vinci does not employ, recommend, screen or license them, is not a party to any agreement between you and a vendor, and is not responsible for their availability, prices, arrival times, conduct or the quality of their work. Payment to vendors is between you and them."
+        ]
+      },
+      {
+        "h2": "AI disclosure and what the assistant says",
+        "paragraphs": [
+          "At the start of every call, the assistant identifies itself as an AI assistant answering for your property and tells the caller that the call may be recorded. You agree not to instruct the assistant to pretend to be a human, not to change or remove the instruction to call 911 first in situations with risk to life, and not to disable or work around these safeguards.",
+          "Any safety suggestion the assistant gives a caller, such as how to shut off water if it is safe to do so, is general information and not professional advice. The assistant may sometimes misunderstand a caller, so review requests before you act on them."
+        ]
+      },
+      {
+        "h2": "Call recordings and transcripts",
+        "paragraphs": [
+          "Calls answered by the Service may be recorded and transcribed to provide the Service and to show you each request, and callers are told that the call may be recorded. Recordings, transcripts and the log of every request are available to you in your account. Call-recording laws differ by state, and some require the consent of everyone on the call."
+        ]
+      },
+      {
+        "h2": "Text messages (SMS)",
+        "paragraphs": [
+          "Account alerts sent to you are part of the **KeyOnDuty Alerts** program and are sent only if you opt in; consent is not a condition of purchase. Message frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.",
+          "Separately, the Service texts on your behalf: (1) request-status texts to a tenant, only about the maintenance request that tenant made, never marketing, with your property name and \"Reply STOP to opt out\" in the first message; and (2) job texts to the vendors you chose, only about the job they were dispatched to. Text messaging starts only after carrier registration (A2P 10DLC) is approved; until then, no text messages are sent. The full program terms are in our [SMS Terms](/sms-terms)."
+        ]
+      },
+      {
+        "h2": "Acceptable use",
+        "paragraphs": [
+          "You agree to follow our [Acceptable Use Policy](/acceptable-use), which is part of these Terms. We may suspend the Service immediately if we reasonably believe it is being used unlawfully, to mislead or harass callers, or in a way that puts people at risk."
+        ]
+      },
+      {
+        "h2": "Your data",
+        "paragraphs": [
+          "You keep ownership of your business data and of the information about your tenants and vendors. We process it only to provide the Service to you, as described in our [Privacy Policy](/privacy), and we never sell it. When you delete your account, we delete your data within 30 days, except where the law requires us to keep it."
+        ]
+      },
+      {
+        "h2": "Indemnity",
+        "paragraphs": [
+          "You agree to indemnify Vinci against claims arising from your breach of these Terms, from your vendors' acts or omissions, or from your breach of the laws that apply to your properties and your communications with tenants and vendors."
+        ]
+      },
+      {
+        "h2": "Disclaimers",
+        "paragraphs": [
+          "The Service is provided \"as is\" and \"as available\". We do not guarantee that every call or text will be answered, that any request will be classified or dispatched correctly, that any vendor will respond, or that the Service will be available at all times (for example during outages of phone carriers, call forwarding or third-party platforms). To the extent permitted by law, we disclaim all implied warranties, including merchantability and fitness for a particular purpose. Nothing on this website is legal advice."
+        ]
+      },
+      {
+        "h2": "Limitation of liability",
+        "paragraphs": [
+          "To the extent permitted by law, Vinci will not be liable for indirect, incidental, special, consequential or punitive damages, for lost profits or revenue, or for property damage, loss or injury resulting from an emergency, a repair, a vendor's acts or omissions, or a delayed or missed response, and our total liability arising from the Service will not exceed the amounts you paid us in the three months before the event giving rise to the claim."
+        ]
+      },
+      {
+        "h2": "Changes and termination",
+        "paragraphs": [
+          "We may update these Terms by posting a new version on this page and updating the date above; material changes will be notified by email at least 30 days before they take effect. We may terminate or suspend accounts that breach these Terms."
+        ]
+      },
+      {
+        "h2": "Governing law",
+        "paragraphs": [
+          "These Terms are governed by the laws of the State of Delaware, without regard to conflict-of-law rules. The state and federal courts located in Delaware have exclusive jurisdiction, unless the law requires otherwise."
+        ]
+      },
+      {
+        "h2": "Contact",
+        "paragraphs": [
+          "Vinci Intelligence LLC, 8 The Green, Suite A, Dover, DE 19901, United States. Email: {supportEmail}."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "meta": {
+      "title": "Privacy Policy | KeyOnDuty",
+      "description": "How Vinci Intelligence LLC collects, uses and protects personal information through the KeyOnDuty website and service, including tenant and vendor data, calls, recordings and SMS."
+    },
+    "intro": "This Privacy Policy explains how Vinci Intelligence LLC (\"Vinci\", \"we\", \"us\") collects, uses and shares personal information through the KeyOnDuty website (the \"Site\") and the KeyOnDuty service (the \"Service\").",
+    "sections": [
+      {
+        "h2": "Information we collect on the Site",
+        "list": [
+          "Contact form: your name, email address, company, optional phone number, the topic you choose, your message, the page you sent it from, your browser user agent and a one-way hash of your IP address (for abuse prevention).",
+          "SMS opt-in form: your mobile phone number, optional email address, and a record of your consent (the exact consent text and its version, date and time, IP address, browser user agent and the page URL).",
+          "Technical information: IP address, browser and device type, and pages visited, kept in server logs for security and troubleshooting."
+        ]
+      },
+      {
+        "h2": "Information about our business customers",
+        "list": [
+          "Account details: the name, business name, email address and phone number of the landlord or property manager, and the details and settings given to us to set up the Service, such as properties and units, vendor contacts by trade, which problems count as emergencies and who receives alerts.",
+          "Billing information: payments are processed by our payment processor, Stripe, which receives your card details directly. We do not store full card numbers; we keep the billing records the law requires."
+        ]
+      },
+      {
+        "h2": "Information the Service processes for our customers",
+        "paragraphs": [
+          "Our customers are landlords and property managers. When a customer uses the Service, we process the following information on its behalf, only to provide the Service to that customer: to answer the call or text, sort the request, tell the caller to call 911 first when there is risk to life, contact the customer's chosen vendor, text the customer, the tenant and the vendor about the request, and keep a log of every request for the customer."
+        ],
+        "list": [
+          "Tenants and other callers: phone number, name, property and unit, the details and urgency of the maintenance request, call recordings and transcripts, and the text messages sent to and received from them about their request.",
+          "Vendors: name, business name, phone number, trade, and the job texts sent to them and their replies."
+        ]
+      },
+      {
+        "h2": "Call recordings and transcripts",
+        "paragraphs": [
+          "At the start of every call, the assistant identifies itself as an AI assistant answering for the property and tells the caller that the call may be recorded. Recordings and transcripts are used only to provide the Service, to show the customer each request and to resolve problems with the Service. They are available to the customer in its account. To request deletion, see [Data deletion](/data-deletion)."
+        ]
+      },
+      {
+        "h2": "How we use information",
+        "list": [
+          "To reply to your messages and requests.",
+          "To provide the Service to our customers, including answering calls and texts, sorting requests, contacting vendors, text updates, the request log and notifications.",
+          "To record and honor consent and opt-out requests.",
+          "To operate, secure and improve the Site and the Service, and to prevent fraud and abuse.",
+          "To comply with law and enforce our terms."
+        ]
+      },
+      {
+        "h2": "How we share information",
+        "paragraphs": [
+          "We do not sell personal information. We share it only with service providers that help us run the Site and the Service (hosting, telephone and text message delivery, voice, speech and AI processing, email delivery through Amazon SES and payment processing through Stripe), under contracts that limit their use of it; with the landlord or property manager whose property a request is about; with the vendor that landlord chose, limited to what the vendor needs for the job (such as the property, the unit, the problem and the tenant's contact details); when required by law; or as part of a merger, acquisition or sale of assets, with notice to you. This does not apply to mobile phone numbers, SMS opt-in data and consent, which are never shared except as described in \"Text messages (SMS)\" below."
+        ]
+      },
+      {
+        "h2": "Text messages (SMS)",
+        "paragraphs": [
+          "We do not sell, rent or share mobile phone numbers, SMS opt-in data or consent with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties, except service providers that deliver the messages on our behalf.",
+          "Reply STOP to any message to opt out, or HELP for help. See our [SMS Terms](/sms-terms)."
+        ]
+      },
+      {
+        "h2": "Cookies",
+        "paragraphs": [
+          "The Site uses only cookies that are needed for it to work and to remember your cookie choice. It does not use advertising or analytics cookies. We honor Global Privacy Control signals as a request to opt out. You can review your choice with \"Your privacy choices\" in the footer."
+        ]
+      },
+      {
+        "h2": "Retention",
+        "paragraphs": [
+          "We keep contact messages for up to 24 months and SMS consent records for as long as the consent is active and for up to 5 years after it ends, as proof of consent. Tenant and vendor data processed for a customer, including call recordings, transcripts and the request log, is kept while the customer's account is active and deleted within 30 days after the account is closed or after a valid deletion request, unless the law requires us to keep it longer."
+        ]
+      },
+      {
+        "h2": "Your rights",
+        "paragraphs": [
+          "Depending on where you live, you may have the right to access, correct, delete or obtain a copy of your personal information, and to opt out of certain uses. California residents have these rights under the California Consumer Privacy Act, including the right to know what personal information we collect and how we use and disclose it; we do not sell personal information or share it for cross-context behavioral advertising. You may use an authorized agent. To make a request, email {privacyEmail}. We will verify your request and respond within the time required by law, and we complete deletions within 30 days. If you are a tenant or a vendor of one of our customers, we may forward your request to that landlord or property manager. We will not discriminate against you for exercising these rights. See also [Data deletion](/data-deletion)."
+        ]
+      },
+      {
+        "h2": "Security",
+        "paragraphs": [
+          "We use reasonable technical and organizational measures to protect personal information, including encryption in transit and encryption of stored phone numbers in consent records. No method of transmission or storage is completely secure."
+        ]
+      },
+      {
+        "h2": "Children",
+        "paragraphs": [
+          "The Site and the Service are intended for landlords and property managers and are not directed to children under 13. We do not knowingly collect their information."
+        ]
+      },
+      {
+        "h2": "Changes",
+        "paragraphs": ["We will post any changes on this page and update the date above."]
+      },
+      {
+        "h2": "Contact",
+        "paragraphs": [
+          "Vinci Intelligence LLC, 8 The Green, Suite A, Dover, DE 19901, United States. Privacy: {privacyEmail}."
+        ]
+      }
+    ]
+  },
+  "smsTerms": {
+    "title": "SMS Terms",
+    "meta": {
+      "title": "SMS Terms | KeyOnDuty",
+      "description": "Terms of the KeyOnDuty Alerts text message program by Vinci Intelligence LLC for landlords and property managers, and of request-status texts to tenants and job texts to vendors."
+    },
+    "intro": "These terms apply to text messages sent by Vinci Intelligence LLC under the **KeyOnDuty Alerts** program for KeyOnDuty, and to the text messages the Service sends, on behalf of our customers, to their tenants and to their vendors.",
+    "sections": [
+      {
+        "h2": "Program: KeyOnDuty Alerts",
+        "paragraphs": [
+          "KeyOnDuty Alerts is a text message program of Vinci Intelligence LLC for landlords and property managers who use KeyOnDuty. You join it only by opting in on our [SMS opt-in page](/sms-opt-in) or in your account, with a checkbox that is unchecked by default. Consent is not a condition of purchase."
+        ]
+      },
+      {
+        "h2": "Message types",
+        "list": [
+          "New maintenance request alerts.",
+          "Emergency request alerts.",
+          "Vendor dispatched and vendor update notices.",
+          "Daily summaries."
+        ]
+      },
+      {
+        "h2": "Sample messages",
+        "list": [
+          "KeyOnDuty Alerts: New maintenance request at [Property], [Unit]: [issue]. Details in the app. Reply HELP for help, STOP to opt out.",
+          "KeyOnDuty Alerts: EMERGENCY at [Property], [Unit]: [issue]. [Vendor] is being contacted now. Details in the app. Reply STOP to opt out.",
+          "KeyOnDuty Alerts: [Vendor] confirmed the job at [Property], [Unit], ETA [time]. Reply STOP to opt out.",
+          "KeyOnDuty Alerts: Today [Property] had [N] requests, [N] emergencies. Summary in the app. Reply STOP to opt out."
+        ]
+      },
+      {
+        "h2": "Frequency and cost",
+        "paragraphs": ["Message frequency varies. Msg & data rates may apply."]
+      },
+      {
+        "h2": "Help and opt-out",
+        "paragraphs": [
+          "Reply HELP for help, STOP to opt out. You can also reply STOPALL, UNSUBSCRIBE, CANCEL, END or QUIT to opt out. After you opt out, we send one message confirming it and no further messages. Reply START or UNSTOP to opt back in. Reply INFO for help."
+        ]
+      },
+      {
+        "h2": "Support",
+        "paragraphs": ["Email {supportEmail} for help with text messages."],
+        "phoneParagraph": "Phone (U.S.): {supportPhone}."
+      },
+      {
+        "h2": "Carriers",
+        "paragraphs": ["Carriers are not liable for delayed or undelivered messages."]
+      },
+      {
+        "h2": "When texting starts",
+        "paragraphs": [
+          "Text messages start only after carrier registration (A2P 10DLC) of the program is approved. Until then, no text messages are sent."
+        ]
+      },
+      {
+        "h2": "Request-status texts to tenants",
+        "paragraphs": [
+          "When a tenant calls or texts a KeyOnDuty customer's maintenance line, the Service may text that tenant on behalf of the landlord or property manager with updates about the maintenance request the tenant made, such as confirmation that it was received and that a vendor was contacted. These messages are transactional, relate only to that tenant's own request and are never marketing. The first message includes the property name and \"Reply STOP to opt out\". A tenant who replies STOP is not texted again through the Service for that property and can still call the maintenance line. Message frequency varies. Msg & data rates may apply."
+        ]
+      },
+      {
+        "h2": "Job texts to vendors",
+        "paragraphs": [
+          "The Service may text the vendors a landlord or property manager chose, on that customer's behalf, about the job they are being dispatched to, such as the property, the unit and the problem, and may receive their replies. These messages are transactional and relate only to that job. The customer provides the vendor's number and is responsible for having the vendor's permission to text it. Reply STOP to opt out. Message frequency varies. Msg & data rates may apply."
+        ]
+      },
+      {
+        "h2": "Privacy",
+        "paragraphs": [
+          "We do not sell, rent or share mobile phone numbers, SMS opt-in data or consent with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties, except service providers that deliver the messages on our behalf. See our [Privacy Policy](/privacy)."
+        ]
+      }
+    ]
+  },
+  "acceptableUse": {
+    "title": "Acceptable Use Policy",
+    "meta": {
+      "title": "Acceptable Use Policy | KeyOnDuty",
+      "description": "What landlords and property managers may and may not do with KeyOnDuty: a lawful maintenance line for your own rentals, honest AI disclosure, 911 first, no harassment, no spam."
+    },
+    "intro": "This Acceptable Use Policy is part of the KeyOnDuty [Terms of Service](/terms). It describes how the Service may be used.",
+    "sections": [
+      {
+        "h2": "Allowed use",
+        "paragraphs": [
+          "Use the Service only as a maintenance line for the rental properties you own or are authorized to manage: to receive your tenants' maintenance calls and texts, to contact your own vendors about those requests, and to text your tenants and vendors about those requests only."
+        ]
+      },
+      {
+        "h2": "Not allowed",
+        "list": [
+          "Using the Service for properties you do not own or are not authorized to manage, or forwarding phone numbers that you are not authorized to forward.",
+          "Presenting the Service to tenants as an emergency service, telling them not to call 911, or changing or working around the instruction to call 911 first in situations with risk to life.",
+          "Harassing, threatening, intimidating or retaliating against tenants, or treating tenants differently in a way that fair housing or other anti-discrimination laws prohibit.",
+          "Using the Service to collect rent, fees or debts, or to send eviction, lease-termination or other legal notices, by text or through the assistant.",
+          "Sending marketing or promotional messages, such as rental listings or offers, or texting people who are not your tenants or vendors.",
+          "Texting tenants or vendors who opted out or asked not to be contacted.",
+          "Dispatching vendors who do not hold a license, permit or insurance that the law requires for the work.",
+          "Recording calls without the notice or consent that the call-recording laws that apply to you require, or trying to disable the AI-disclosure, call-recording notice or opt-out safeguards.",
+          "Telling the assistant to pretend to be a human, or to give callers false, misleading or unsafe instructions.",
+          "Political campaigns, lending, gambling, adult content, cannabis, firearms, or any regulated or unlawful activity.",
+          "Harassing, threatening, discriminatory or otherwise unlawful content.",
+          "Reselling the Service, using it for anyone other than your own rental business, or interfering with its operation or security."
+        ]
+      },
+      {
+        "h2": "Enforcement",
+        "paragraphs": [
+          "We may investigate suspected violations and suspend or terminate accounts that break this policy, without refund where the violation is serious. Report abuse to {supportEmail}."
+        ]
+      }
+    ]
+  },
+  "dataDeletion": {
+    "title": "Data deletion instructions",
+    "meta": {
+      "title": "Data deletion | KeyOnDuty",
+      "description": "How to request deletion of your personal data from KeyOnDuty, whether you are a tenant, a vendor, a landlord or property manager, opted in to text alerts or contacted us. Deletion within 30 days."
+    },
+    "intro": "You can ask Vinci Intelligence LLC to delete the personal data that KeyOnDuty holds about you, whether you are a tenant who contacted a maintenance line that uses KeyOnDuty, a vendor, a landlord or property manager with an account, opted in to our text alerts or contacted us.",
+    "sections": [
+      {
+        "h2": "How to request deletion",
+        "list": [
+          "Send an email to {privacyEmail} with the subject \"Data deletion request\".",
+          "Include the phone number and email address you used (for example, the number you called or texted from, or the ones on your account), and, if you are a customer, your business name.",
+          "If you are a tenant or a vendor, mention the property or the landlord or property manager, if you know it.",
+          "We may reply to confirm that the request is yours before we delete anything."
+        ]
+      },
+      {
+        "h2": "If you are a landlord or property manager",
+        "paragraphs": [
+          "You can also close your account; account data, including your tenant and vendor records, call recordings, transcripts and the request log, is deleted within 30 days of closing."
+        ]
+      },
+      {
+        "h2": "What we delete",
+        "list": [
+          "Tenant and caller records: name, phone number, property, unit and request details.",
+          "Vendor records: name, phone number, trade and job details.",
+          "Call recordings, transcripts and text messages linked to you.",
+          "Contact form messages, SMS opt-in records and account information."
+        ]
+      },
+      {
+        "h2": "When",
+        "paragraphs": [
+          "We complete deletion within 30 days of a verified request and confirm by email. We may keep the minimum information the law requires, such as a record that you opted out (so we do not contact you again), proof of consent and billing records, only for as long as required."
+        ]
+      },
+      {
+        "h2": "Questions",
+        "paragraphs": ["Email {privacyEmail} or see our [Privacy Policy](/privacy)."]
+      }
+    ]
+  }
+}

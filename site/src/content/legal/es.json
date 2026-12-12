@@ -1,0 +1,403 @@
+{
+  "terms": {
+    "title": "Términos del Servicio",
+    "meta": {
+      "title": "Términos del Servicio | KeyOnDuty",
+      "description": "Términos del Servicio de KeyOnDuty de Vinci Intelligence LLC: suscripción mensual, garantía de devolución de 14 días, no es un servicio de emergencias, aviso de IA, grabación de llamadas, proveedores y SMS."
+    },
+    "intro": "Estos Términos del Servicio (\"Términos\") rigen el uso del servicio y del sitio web de KeyOnDuty (en conjunto, el \"Servicio\"), prestado por Vinci Intelligence LLC (\"Vinci\", \"nosotros\"). Al suscribirse al Servicio o usarlo, usted acepta estos Términos en su nombre y en el del negocio que representa, como propietario o administrador de las propiedades en alquiler que agrega al Servicio (\"usted\", el \"Cliente\").",
+    "sections": [
+      {
+        "h2": "El Servicio",
+        "paragraphs": [
+          "KeyOnDuty es una línea de mantenimiento 24/7 para propietarios y pequeños administradores de propiedades. Sus inquilinos llaman o envían un mensaje de texto a un solo número: el número de KeyOnDuty que usted comparte con ellos, o el número que ya usan, desviado a KeyOnDuty. Un asistente de IA contesta en inglés o español, pregunta por la propiedad, la unidad y el problema, separa las emergencias (incendio, gas, inundación, falta de calefacción) de las reparaciones de rutina y, en cualquier situación con riesgo para la vida, indica a quien llama que llame primero al 911. Luego KeyOnDuty contacta al proveedor que usted eligió para ese tipo de problema, les envía a usted y al inquilino cada novedad por mensaje de texto, mantiene un registro de cada solicitud y le notifica cada emergencia en una aplicación para el teléfono.",
+          "El Servicio está destinado a propietarios y administradores de propiedades residenciales en alquiler en los Estados Unidos, para las propiedades que poseen o administran, y no a uso personal o doméstico."
+        ]
+      },
+      {
+        "h2": "No es un servicio de emergencias",
+        "paragraphs": [
+          "**KeyOnDuty no es un servicio de emergencias.** En cualquier situación que implique incendio, gas o riesgo para la vida, la IA le indica a quien llama que llame al 911. El Servicio no reemplaza al 911, al departamento de bomberos, a la compañía de gas o de servicios públicos ni a sus propios procedimientos de emergencia, y no contacta a los servicios de emergencia en nombre de nadie.",
+          "El Servicio depende de lo que dicen quienes llaman y de la configuración que usted le da. No garantizamos que cada solicitud se clasifique correctamente, que un proveedor conteste, acepte el trabajo o llegue en algún momento determinado, ni que se eviten daños, pérdidas o lesiones. Usted sigue siendo responsable de informar a sus inquilinos cómo comunicarse con los servicios de emergencia y con usted, de sus planes de emergencia y de sus obligaciones de reparación como propietario."
+        ]
+      },
+      {
+        "h2": "Planes, precios y pago",
+        "paragraphs": [
+          "El Servicio se ofrece como suscripción mensual desde USD {price} al mes para hasta 150 unidades (unidades en alquiler), como se describe en nuestra página de [Precios](/pricing). No hay cargo de instalación.",
+          "El pago se cobra al suscribirse y luego mensualmente por adelantado, el mismo día de cada mes, en su método de pago a través de nuestro procesador de pagos. **No hay prueba gratuita.** Los precios no incluyen impuestos, que se agregan cuando corresponda. Podemos cambiar los precios con al menos 30 días de aviso por correo electrónico; el nuevo precio se aplica a partir de su siguiente período de facturación después del aviso."
+        ]
+      },
+      {
+        "h2": "Garantía de devolución de 14 días",
+        "paragraphs": [
+          "Si no está satisfecho, puede pedir la devolución de su primer pago dentro de los 14 días posteriores a su primera suscripción con la opción Request refund (Solicitar devolución) en Facturación de su cuenta. La devolución se procesa a su método de pago original, sin preguntas, y su suscripción se cancela al mismo tiempo. La garantía se aplica una vez por Cliente y solo al primer pago."
+        ]
+      },
+      {
+        "h2": "Cancelación",
+        "paragraphs": [
+          "Cancele cuando quiera desde su cuenta, en Facturación. La cancelación entra en vigor al final del mes pagado en curso y no se le volverá a cobrar. Aparte de la garantía de devolución de 14 días, los pagos ya realizados no son reembolsables por meses parciales."
+        ]
+      },
+      {
+        "h2": "Sus responsabilidades como propietario o administrador de propiedades",
+        "paragraphs": ["Usted es responsable de:"],
+        "list": [
+          "Usar el Servicio de forma legal, solo para propiedades en alquiler que posee o que está autorizado a administrar, y cumplir las leyes que le aplican, incluidas las leyes sobre propietarios e inquilinos, vivienda justa, privacidad, llamadas telefónicas y mensajes de texto.",
+          "Informar a sus inquilinos sobre la línea de mantenimiento y darles cualquier aviso que exija la ley, incluido que las llamadas son contestadas por un asistente de IA y pueden grabarse.",
+          "Desviar solo números de teléfono que le pertenecen o que está autorizado a desviar, y dar al Servicio solo datos de contacto de inquilinos y proveedores que tiene derecho a usar para este fin.",
+          "Elegir, verificar y pagar a sus propios proveedores, y asegurarse de que tengan cualquier licencia, permiso y seguro que el trabajo requiera.",
+          "Mantener actualizados sus propiedades, unidades, contactos de inquilinos y contactos de proveedores, para que las solicitudes lleguen a las personas correctas.",
+          "Las instrucciones y la configuración que usted establece, como qué problemas cuentan como emergencias, qué proveedor atiende cada oficio y quién recibe las alertas.",
+          "Cualquier aviso o consentimiento adicional que exijan las leyes sobre grabación de llamadas de su estado o del estado de quien llama.",
+          "Revisar las solicitudes y novedades que recibe y tomar las decisiones de reparación. Sus obligaciones de reparación y habitabilidad frente a sus inquilinos siguen siendo suyas."
+        ]
+      },
+      {
+        "h2": "Los proveedores son terceros independientes",
+        "paragraphs": [
+          "Los proveedores son suyos: KeyOnDuty los contacta, no los suministra ni garantiza su trabajo. Los plomeros, electricistas, técnicos de mantenimiento y demás proveedores que usted agrega al Servicio son terceros independientes elegidos por usted. Vinci no los emplea, recomienda, evalúa ni otorga licencias, no es parte de ningún acuerdo entre usted y un proveedor, y no es responsable de su disponibilidad, precios, horarios de llegada, conducta ni de la calidad de su trabajo. El pago a los proveedores es un asunto entre usted y ellos."
+        ]
+      },
+      {
+        "h2": "Aviso de IA y lo que dice el asistente",
+        "paragraphs": [
+          "Al comienzo de cada llamada, el asistente se identifica como un asistente de IA que contesta en nombre de su propiedad y le dice a quien llama que la llamada puede grabarse. Usted acepta no indicar al asistente que se haga pasar por una persona, no cambiar ni eliminar la instrucción de llamar primero al 911 en situaciones con riesgo para la vida, y no desactivar ni eludir estas medidas de protección.",
+          "Cualquier sugerencia de seguridad que el asistente dé a quien llama, como cerrar el agua si es seguro hacerlo, es información general y no asesoramiento profesional. El asistente puede a veces entender mal a quien llama, así que revise las solicitudes antes de actuar."
+        ]
+      },
+      {
+        "h2": "Grabaciones y transcripciones de llamadas",
+        "paragraphs": [
+          "Las llamadas que contesta el Servicio pueden grabarse y transcribirse para prestar el Servicio y mostrarle cada solicitud, y se les avisa a quienes llaman que la llamada puede grabarse. Las grabaciones, las transcripciones y el registro de cada solicitud están disponibles para usted en su cuenta. Las leyes sobre grabación de llamadas varían según el estado, y algunas exigen el consentimiento de todos los participantes de la llamada."
+        ]
+      },
+      {
+        "h2": "Mensajes de texto (SMS)",
+        "paragraphs": [
+          "Las alertas de cuenta que le enviamos forman parte del programa **KeyOnDuty Alerts** y se envían solo si usted se suscribe; el consentimiento no es una condición de compra. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responda HELP para obtener ayuda o STOP para darse de baja.",
+          "Por separado, el Servicio envía mensajes de texto en su nombre: (1) mensajes sobre el estado de la solicitud a un inquilino, solo sobre la solicitud de mantenimiento que hizo ese inquilino, nunca de marketing, con el nombre de su propiedad y \"Reply STOP to opt out\" (responda STOP para darse de baja) en el primer mensaje; y (2) mensajes sobre el trabajo a los proveedores que usted eligió, solo sobre el trabajo al que fueron enviados. El envío de mensajes de texto comienza solo después de que se apruebe el registro ante los operadores (A2P 10DLC); hasta entonces, no se envía ningún mensaje de texto. Los términos completos del programa están en nuestros [Términos de SMS](/sms-terms)."
+        ]
+      },
+      {
+        "h2": "Uso aceptable",
+        "paragraphs": [
+          "Usted acepta seguir nuestra [Política de Uso Aceptable](/acceptable-use), que forma parte de estos Términos. Podemos suspender el Servicio de inmediato si creemos razonablemente que se está usando de forma ilegal, para engañar o acosar a quienes llaman, o de una manera que pone a personas en riesgo."
+        ]
+      },
+      {
+        "h2": "Sus datos",
+        "paragraphs": [
+          "Usted conserva la propiedad de los datos de su negocio y de la información sobre sus inquilinos y proveedores. Los procesamos solo para prestarle el Servicio, como se describe en nuestra [Política de Privacidad](/privacy), y nunca los vendemos. Cuando usted elimina su cuenta, eliminamos sus datos en un plazo de 30 días, salvo cuando la ley nos exige conservarlos."
+        ]
+      },
+      {
+        "h2": "Indemnización",
+        "paragraphs": [
+          "Usted acepta indemnizar a Vinci frente a reclamos derivados de su incumplimiento de estos Términos, de los actos u omisiones de sus proveedores, o de su incumplimiento de las leyes que se aplican a sus propiedades y a sus comunicaciones con inquilinos y proveedores."
+        ]
+      },
+      {
+        "h2": "Exención de garantías",
+        "paragraphs": [
+          "El Servicio se presta \"tal cual\" y \"según disponibilidad\". No garantizamos que cada llamada o mensaje de texto sea contestado, que cada solicitud se clasifique o se envíe correctamente, que algún proveedor responda, ni que el Servicio esté disponible en todo momento (por ejemplo, durante interrupciones de los operadores telefónicos, del desvío de llamadas o de plataformas de terceros). En la medida en que la ley lo permita, renunciamos a todas las garantías implícitas, incluidas las de comerciabilidad e idoneidad para un fin determinado. Nada en este sitio web constituye asesoramiento legal."
+        ]
+      },
+      {
+        "h2": "Limitación de responsabilidad",
+        "paragraphs": [
+          "En la medida en que la ley lo permita, Vinci no será responsable por daños indirectos, incidentales, especiales, consecuentes o punitivos, por pérdida de ganancias o ingresos, ni por daños a la propiedad, pérdidas o lesiones que resulten de una emergencia, una reparación, los actos u omisiones de un proveedor, o una respuesta demorada u omitida, y nuestra responsabilidad total derivada del Servicio no superará los montos que usted nos pagó en los tres meses anteriores al hecho que dio origen al reclamo."
+        ]
+      },
+      {
+        "h2": "Cambios y terminación",
+        "paragraphs": [
+          "Podemos actualizar estos Términos publicando una nueva versión en esta página y actualizando la fecha de arriba; los cambios importantes se notificarán por correo electrónico al menos 30 días antes de que entren en vigor. Podemos terminar o suspender las cuentas que incumplan estos Términos."
+        ]
+      },
+      {
+        "h2": "Ley aplicable",
+        "paragraphs": [
+          "Estos Términos se rigen por las leyes del Estado de Delaware, sin tener en cuenta sus normas sobre conflictos de leyes. Los tribunales estatales y federales ubicados en Delaware tienen jurisdicción exclusiva, salvo que la ley disponga otra cosa."
+        ]
+      },
+      {
+        "h2": "Contacto",
+        "paragraphs": [
+          "Vinci Intelligence LLC, 8 The Green, Suite A, Dover, DE 19901, Estados Unidos. Correo electrónico: {supportEmail}."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Política de Privacidad",
+    "meta": {
+      "title": "Política de Privacidad | KeyOnDuty",
+      "description": "Cómo Vinci Intelligence LLC recopila, usa y protege la información personal a través del sitio web y el servicio de KeyOnDuty, incluidos los datos de inquilinos y proveedores, las llamadas, las grabaciones y los SMS."
+    },
+    "intro": "Esta Política de Privacidad explica cómo Vinci Intelligence LLC (\"Vinci\", \"nosotros\") recopila, usa y comparte información personal a través del sitio web de KeyOnDuty (el \"Sitio\") y del servicio KeyOnDuty (el \"Servicio\").",
+    "sections": [
+      {
+        "h2": "Información que recopilamos en el Sitio",
+        "list": [
+          "Formulario de contacto: su nombre, dirección de correo electrónico, empresa, número de teléfono opcional, el tema que elija, su mensaje, la página desde la que lo envió, el agente de usuario de su navegador y un hash unidireccional de su dirección IP (para prevenir abusos).",
+          "Formulario de suscripción a SMS: su número de teléfono celular, una dirección de correo electrónico opcional y un registro de su consentimiento (el texto exacto del consentimiento y su versión, la fecha y la hora, la dirección IP, el agente de usuario del navegador y la URL de la página).",
+          "Información técnica: dirección IP, tipo de navegador y de dispositivo, y páginas visitadas, que se guardan en los registros del servidor por seguridad y para resolver problemas."
+        ]
+      },
+      {
+        "h2": "Información sobre nuestros clientes de negocio",
+        "list": [
+          "Datos de la cuenta: el nombre, el nombre del negocio, la dirección de correo electrónico y el número de teléfono del propietario o administrador de propiedades, y los datos y la configuración que nos dan para preparar el Servicio, como propiedades y unidades, contactos de proveedores por oficio, qué problemas cuentan como emergencias y quién recibe las alertas.",
+          "Información de facturación: los pagos los procesa nuestro procesador de pagos, Stripe, que recibe los datos de su tarjeta directamente. No guardamos números de tarjeta completos; conservamos los registros de facturación que exige la ley."
+        ]
+      },
+      {
+        "h2": "Información que el Servicio procesa para nuestros clientes",
+        "paragraphs": [
+          "Nuestros clientes son propietarios y administradores de propiedades. Cuando un cliente usa el Servicio, procesamos la siguiente información en su nombre, solo para prestarle el Servicio a ese cliente: para contestar la llamada o el mensaje de texto, clasificar la solicitud, indicar a quien llama que llame primero al 911 cuando hay riesgo para la vida, contactar al proveedor elegido por el cliente, enviar mensajes de texto al cliente, al inquilino y al proveedor sobre la solicitud, y mantener un registro de cada solicitud para el cliente."
+        ],
+        "list": [
+          "Inquilinos y otras personas que llaman: número de teléfono, nombre, propiedad y unidad, los detalles y la urgencia de la solicitud de mantenimiento, las grabaciones y transcripciones de las llamadas, y los mensajes de texto enviados y recibidos sobre su solicitud.",
+          "Proveedores: nombre, nombre del negocio, número de teléfono, oficio, y los mensajes de texto sobre el trabajo que se les envían y sus respuestas."
+        ]
+      },
+      {
+        "h2": "Grabaciones y transcripciones de llamadas",
+        "paragraphs": [
+          "Al comienzo de cada llamada, el asistente se identifica como un asistente de IA que contesta en nombre de la propiedad y le dice a quien llama que la llamada puede grabarse. Las grabaciones y transcripciones se usan solo para prestar el Servicio, mostrar al cliente cada solicitud y resolver problemas del Servicio. Están disponibles para el cliente en su cuenta. Para pedir su eliminación, consulte [Eliminación de datos](/data-deletion)."
+        ]
+      },
+      {
+        "h2": "Cómo usamos la información",
+        "list": [
+          "Para responder a sus mensajes y solicitudes.",
+          "Para prestar el Servicio a nuestros clientes, incluido contestar llamadas y mensajes de texto, clasificar solicitudes, contactar a proveedores, enviar mensajes de texto con novedades, el registro de solicitudes y las notificaciones.",
+          "Para registrar y respetar los consentimientos y las solicitudes de baja.",
+          "Para operar, proteger y mejorar el Sitio y el Servicio, y para prevenir fraudes y abusos.",
+          "Para cumplir la ley y hacer cumplir nuestros términos."
+        ]
+      },
+      {
+        "h2": "Cómo compartimos la información",
+        "paragraphs": [
+          "No vendemos información personal. Solo la compartimos con proveedores de servicios que nos ayudan a operar el Sitio y el Servicio (alojamiento, envío de llamadas telefónicas y mensajes de texto, procesamiento de voz, habla e IA, envío de correo electrónico a través de Amazon SES y procesamiento de pagos a través de Stripe), con contratos que limitan su uso; con el propietario o administrador de propiedades de la propiedad a la que se refiere una solicitud; con el proveedor que ese propietario eligió, limitado a lo que el proveedor necesita para el trabajo (como la propiedad, la unidad, el problema y los datos de contacto del inquilino); cuando la ley lo exige; o como parte de una fusión, adquisición o venta de activos, con aviso a usted. Esto no se aplica a números de teléfono móvil, datos de suscripción a SMS ni consentimientos, que nunca se comparten salvo como se describe en \"Mensajes de texto (SMS)\" más abajo."
+        ]
+      },
+      {
+        "h2": "Mensajes de texto (SMS)",
+        "paragraphs": [
+          "No vendemos, alquilamos ni compartimos números de teléfono móvil, datos de suscripción a SMS ni consentimientos con terceros o afiliados para fines de marketing o promocionales. Los datos de suscripción y el consentimiento del remitente de mensajes de texto no se compartirán con terceros, excepto con los proveedores de servicios que entregan los mensajes en nuestro nombre.",
+          "Responda STOP a cualquier mensaje para darse de baja, o HELP para obtener ayuda. Consulte nuestros [Términos de SMS](/sms-terms)."
+        ]
+      },
+      {
+        "h2": "Cookies",
+        "paragraphs": [
+          "El Sitio usa solo las cookies necesarias para funcionar y para recordar su elección sobre cookies. No usa cookies publicitarias ni de analítica. Respetamos la señal Global Privacy Control como una solicitud de exclusión. Puede revisar su elección con \"Sus opciones de privacidad\" al pie de la página."
+        ]
+      },
+      {
+        "h2": "Conservación",
+        "paragraphs": [
+          "Conservamos los mensajes de contacto hasta 24 meses y los registros de consentimiento de SMS mientras el consentimiento esté activo y hasta 5 años después de que termine, como prueba del consentimiento. Los datos de inquilinos y proveedores procesados para un cliente, incluidas las grabaciones y transcripciones de llamadas y el registro de solicitudes, se conservan mientras la cuenta del cliente esté activa y se eliminan en un plazo de 30 días después del cierre de la cuenta o de una solicitud válida de eliminación, salvo que la ley nos exija conservarlos por más tiempo."
+        ]
+      },
+      {
+        "h2": "Sus derechos",
+        "paragraphs": [
+          "Según dónde viva, puede tener derecho a acceder, corregir, eliminar u obtener una copia de su información personal, y a excluirse de ciertos usos. Los residentes de California tienen estos derechos según la Ley de Privacidad del Consumidor de California (California Consumer Privacy Act), incluido el derecho a saber qué información personal recopilamos y cómo la usamos y divulgamos; no vendemos información personal ni la compartimos para publicidad conductual entre contextos. Puede usar un agente autorizado. Para hacer una solicitud, escriba a {privacyEmail}. Verificaremos su solicitud y responderemos en el plazo que exige la ley, y completamos las eliminaciones en un plazo de 30 días. Si usted es inquilino o proveedor de uno de nuestros clientes, podemos enviar su solicitud a ese propietario o administrador de propiedades. No lo discriminaremos por ejercer estos derechos. Consulte también [Eliminación de datos](/data-deletion)."
+        ]
+      },
+      {
+        "h2": "Seguridad",
+        "paragraphs": [
+          "Usamos medidas técnicas y organizativas razonables para proteger la información personal, incluido el cifrado en tránsito y el cifrado de los números de teléfono guardados en los registros de consentimiento. Ningún método de transmisión o almacenamiento es completamente seguro."
+        ]
+      },
+      {
+        "h2": "Menores",
+        "paragraphs": [
+          "El Sitio y el Servicio están destinados a propietarios y administradores de propiedades y no están dirigidos a menores de 13 años. No recopilamos su información a sabiendas."
+        ]
+      },
+      {
+        "h2": "Cambios",
+        "paragraphs": [
+          "Publicaremos cualquier cambio en esta página y actualizaremos la fecha de arriba."
+        ]
+      },
+      {
+        "h2": "Contacto",
+        "paragraphs": [
+          "Vinci Intelligence LLC, 8 The Green, Suite A, Dover, DE 19901, Estados Unidos. Privacidad: {privacyEmail}."
+        ]
+      }
+    ]
+  },
+  "smsTerms": {
+    "title": "Términos de SMS",
+    "meta": {
+      "title": "Términos de SMS | KeyOnDuty",
+      "description": "Términos del programa de mensajes de texto KeyOnDuty Alerts de Vinci Intelligence LLC para propietarios y administradores de propiedades, y de los mensajes sobre el estado de solicitudes a inquilinos y sobre trabajos a proveedores."
+    },
+    "intro": "Estos términos se aplican a los mensajes de texto que envía Vinci Intelligence LLC en el programa **KeyOnDuty Alerts** de KeyOnDuty, y a los mensajes de texto que el Servicio envía, en nombre de nuestros clientes, a sus inquilinos y a sus proveedores.",
+    "sections": [
+      {
+        "h2": "Programa: KeyOnDuty Alerts",
+        "paragraphs": [
+          "KeyOnDuty Alerts es un programa de mensajes de texto de Vinci Intelligence LLC para propietarios y administradores de propiedades que usan KeyOnDuty. Usted se une solo si se suscribe en nuestra [página de suscripción a SMS](/sms-opt-in) o en su cuenta, con una casilla que está desmarcada de forma predeterminada. El consentimiento no es una condición de compra."
+        ]
+      },
+      {
+        "h2": "Tipos de mensajes",
+        "list": [
+          "Alertas de nuevas solicitudes de mantenimiento.",
+          "Alertas de solicitudes de emergencia.",
+          "Avisos de proveedor enviado y novedades del proveedor.",
+          "Resúmenes diarios."
+        ]
+      },
+      {
+        "h2": "Mensajes de ejemplo",
+        "list": [
+          "KeyOnDuty Alerts: Nueva solicitud de mantenimiento en [Propiedad], [Unidad]: [problema]. Detalles en la app. Responda HELP para obtener ayuda o STOP para darse de baja.",
+          "KeyOnDuty Alerts: EMERGENCIA en [Propiedad], [Unidad]: [problema]. Estamos contactando a [Proveedor] ahora. Detalles en la app. Responda STOP para darse de baja.",
+          "KeyOnDuty Alerts: [Proveedor] confirmó el trabajo en [Propiedad], [Unidad], hora estimada de llegada [hora]. Responda STOP para darse de baja.",
+          "KeyOnDuty Alerts: Hoy [Propiedad] tuvo [N] solicitudes, [N] emergencias. Resumen en la app. Responda STOP para darse de baja."
+        ]
+      },
+      {
+        "h2": "Frecuencia y costo",
+        "paragraphs": [
+          "La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos."
+        ]
+      },
+      {
+        "h2": "Ayuda y baja",
+        "paragraphs": [
+          "Responda HELP para obtener ayuda o STOP para darse de baja. También puede responder STOPALL, UNSUBSCRIBE, CANCEL, END o QUIT para darse de baja. Después de darse de baja, le enviamos un mensaje de confirmación y ningún mensaje más. Responda START o UNSTOP para volver a suscribirse. Responda INFO para obtener ayuda."
+        ]
+      },
+      {
+        "h2": "Soporte",
+        "paragraphs": ["Escriba a {supportEmail} para obtener ayuda con los mensajes de texto."],
+        "phoneParagraph": "Teléfono (EE. UU.): {supportPhone}."
+      },
+      {
+        "h2": "Operadores",
+        "paragraphs": ["Los operadores no son responsables de mensajes demorados o no entregados."]
+      },
+      {
+        "h2": "Cuándo comienzan los mensajes de texto",
+        "paragraphs": [
+          "Los mensajes de texto comienzan solo después de que se apruebe el registro del programa ante los operadores (A2P 10DLC). Hasta entonces, no se envía ningún mensaje de texto."
+        ]
+      },
+      {
+        "h2": "Mensajes sobre el estado de la solicitud a inquilinos",
+        "paragraphs": [
+          "Cuando un inquilino llama o envía un mensaje de texto a la línea de mantenimiento de un cliente de KeyOnDuty, el Servicio puede enviarle mensajes de texto, en nombre del propietario o administrador de propiedades, con novedades sobre la solicitud de mantenimiento que hizo, como la confirmación de que se recibió y de que se contactó a un proveedor. Estos mensajes son transaccionales, se refieren solo a la propia solicitud de ese inquilino y nunca son de marketing. El primer mensaje incluye el nombre de la propiedad y \"Reply STOP to opt out\" (responda STOP para darse de baja). A un inquilino que responde STOP no se le vuelven a enviar mensajes de texto a través del Servicio para esa propiedad, y puede seguir llamando a la línea de mantenimiento. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos."
+        ]
+      },
+      {
+        "h2": "Mensajes sobre trabajos a proveedores",
+        "paragraphs": [
+          "El Servicio puede enviar mensajes de texto a los proveedores que eligió un propietario o administrador de propiedades, en nombre de ese cliente, sobre el trabajo al que se les envía, como la propiedad, la unidad y el problema, y puede recibir sus respuestas. Estos mensajes son transaccionales y se refieren solo a ese trabajo. El cliente proporciona el número del proveedor y es responsable de contar con el permiso del proveedor para enviarle mensajes de texto. Responda STOP para darse de baja. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos."
+        ]
+      },
+      {
+        "h2": "Privacidad",
+        "paragraphs": [
+          "No vendemos, alquilamos ni compartimos números de teléfono móvil, datos de suscripción a SMS ni consentimientos con terceros o afiliados para fines de marketing o promocionales. Los datos de suscripción y el consentimiento del remitente de mensajes de texto no se compartirán con terceros, excepto con los proveedores de servicios que entregan los mensajes en nuestro nombre. Consulte nuestra [Política de Privacidad](/privacy)."
+        ]
+      }
+    ]
+  },
+  "acceptableUse": {
+    "title": "Política de Uso Aceptable",
+    "meta": {
+      "title": "Política de Uso Aceptable | KeyOnDuty",
+      "description": "Lo que los propietarios y administradores de propiedades pueden y no pueden hacer con KeyOnDuty: una línea de mantenimiento legal para sus propias propiedades en alquiler, aviso honesto de IA, 911 primero, sin acoso, sin spam."
+    },
+    "intro": "Esta Política de Uso Aceptable forma parte de los [Términos del Servicio](/terms) de KeyOnDuty. Describe cómo puede usarse el Servicio.",
+    "sections": [
+      {
+        "h2": "Uso permitido",
+        "paragraphs": [
+          "Use el Servicio solo como línea de mantenimiento para las propiedades en alquiler que posee o que está autorizado a administrar: para recibir las llamadas y los mensajes de texto de mantenimiento de sus inquilinos, para contactar a sus propios proveedores sobre esas solicitudes, y para enviar mensajes de texto a sus inquilinos y proveedores solo sobre esas solicitudes."
+        ]
+      },
+      {
+        "h2": "No permitido",
+        "list": [
+          "Usar el Servicio para propiedades que no posee o que no está autorizado a administrar, o desviar números de teléfono que no está autorizado a desviar.",
+          "Presentar el Servicio a los inquilinos como un servicio de emergencias, decirles que no llamen al 911, o cambiar o eludir la instrucción de llamar primero al 911 en situaciones con riesgo para la vida.",
+          "Acosar, amenazar, intimidar o tomar represalias contra inquilinos, o tratar a inquilinos de forma diferente de una manera que prohíban las leyes de vivienda justa u otras leyes contra la discriminación.",
+          "Usar el Servicio para cobrar alquileres, cargos o deudas, o para enviar avisos de desalojo, de terminación del contrato de alquiler u otros avisos legales, por mensaje de texto o a través del asistente.",
+          "Enviar mensajes de marketing o promocionales, como anuncios de propiedades en alquiler u ofertas, o enviar mensajes de texto a personas que no son sus inquilinos ni sus proveedores.",
+          "Enviar mensajes de texto a inquilinos o proveedores que se dieron de baja o pidieron no ser contactados.",
+          "Enviar proveedores que no tienen una licencia, permiso o seguro que la ley exige para el trabajo.",
+          "Grabar llamadas sin el aviso o el consentimiento que exigen las leyes sobre grabación de llamadas que le aplican, o intentar desactivar las medidas de protección de aviso de IA, aviso de grabación de llamadas o baja.",
+          "Indicar al asistente que se haga pasar por una persona, o que dé a quienes llaman instrucciones falsas, engañosas o inseguras.",
+          "Campañas políticas, préstamos, apuestas, contenido para adultos, cannabis, armas de fuego o cualquier actividad regulada o ilegal.",
+          "Contenido acosador, amenazante, discriminatorio o ilegal de cualquier otro modo.",
+          "Revender el Servicio, usarlo para alguien que no sea su propio negocio de alquiler, o interferir con su funcionamiento o seguridad."
+        ]
+      },
+      {
+        "h2": "Cumplimiento",
+        "paragraphs": [
+          "Podemos investigar posibles infracciones y suspender o terminar las cuentas que incumplan esta política, sin devolución cuando la infracción sea grave. Denuncie abusos a {supportEmail}."
+        ]
+      }
+    ]
+  },
+  "dataDeletion": {
+    "title": "Instrucciones para eliminar datos",
+    "meta": {
+      "title": "Eliminación de datos | KeyOnDuty",
+      "description": "Cómo pedir la eliminación de sus datos personales de KeyOnDuty, ya sea usted inquilino, proveedor, propietario o administrador de propiedades, se haya suscrito a las alertas por mensaje de texto o se haya comunicado con nosotros. Eliminación en un plazo de 30 días."
+    },
+    "intro": "Puede pedir a Vinci Intelligence LLC que elimine los datos personales que KeyOnDuty tiene sobre usted, ya sea un inquilino que se comunicó con una línea de mantenimiento que usa KeyOnDuty, un proveedor, un propietario o administrador de propiedades con una cuenta, alguien que se suscribió a nuestras alertas por mensaje de texto o que se comunicó con nosotros.",
+    "sections": [
+      {
+        "h2": "Cómo pedir la eliminación",
+        "list": [
+          "Envíe un correo electrónico a {privacyEmail} con el asunto \"Solicitud de eliminación de datos\".",
+          "Incluya el número de teléfono y la dirección de correo electrónico que usó (por ejemplo, el número desde el que llamó o envió mensajes de texto, o los de su cuenta) y, si es cliente, el nombre de su negocio.",
+          "Si es inquilino o proveedor, mencione la propiedad o el propietario o administrador de propiedades, si lo sabe.",
+          "Podemos responderle para confirmar que la solicitud es suya antes de eliminar algo."
+        ]
+      },
+      {
+        "h2": "Si usted es propietario o administrador de propiedades",
+        "paragraphs": [
+          "También puede cerrar su cuenta; los datos de la cuenta, incluidos los registros de sus inquilinos y proveedores, las grabaciones y transcripciones de llamadas y el registro de solicitudes, se eliminan en un plazo de 30 días después del cierre."
+        ]
+      },
+      {
+        "h2": "Qué eliminamos",
+        "list": [
+          "Registros de inquilinos y personas que llaman: nombre, número de teléfono, propiedad, unidad y detalles de la solicitud.",
+          "Registros de proveedores: nombre, número de teléfono, oficio y detalles del trabajo.",
+          "Grabaciones y transcripciones de llamadas y mensajes de texto vinculados a usted.",
+          "Mensajes del formulario de contacto, registros de suscripción a SMS e información de la cuenta."
+        ]
+      },
+      {
+        "h2": "Cuándo",
+        "paragraphs": [
+          "Completamos la eliminación en un plazo de 30 días a partir de una solicitud verificada y lo confirmamos por correo electrónico. Podemos conservar la información mínima que exige la ley, como un registro de que usted se dio de baja (para no volver a contactarlo), la prueba del consentimiento y los registros de facturación, solo durante el tiempo exigido."
+        ]
+      },
+      {
+        "h2": "Preguntas",
+        "paragraphs": [
+          "Escriba a {privacyEmail} o consulte nuestra [Política de Privacidad](/privacy)."
+        ]
+      }
+    ]
+  }
+}

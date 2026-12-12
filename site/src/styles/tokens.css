@@ -1,0 +1,103 @@
+/* Design tokens (ARCHITECTURE.md section 5). Components use these custom properties only.
+   Contrast (WCAG AA): teal-600 on white 6.2:1, on gray-50 5.8:1; mint on navy 11.9:1;
+   white on teal-600 6.2:1; white on alert-600 6.6:1. Mint is for dark surfaces only. */
+:root {
+  --color-navy-900: #101b31;
+  --color-navy-700: #1d2b4a;
+  --color-teal-600: #136d64;
+  --color-teal-700: #0f5a52;
+  --color-mint-200: #9ee5d3;
+  --color-alert-600: #b42318;
+
+  --color-primary: var(--color-navy-900);
+  --color-primary-700: var(--color-navy-700);
+  /* Brand accent on light surfaces (buttons, links, small text). */
+  --color-accent: var(--color-teal-600);
+  --color-accent-dark: var(--color-teal-700);
+  --color-accent-text: var(--color-teal-600);
+  /* Brand accent on navy surfaces only (never on white). */
+  --color-accent-on-dark: var(--color-mint-200);
+  --color-gray: #4a5568;
+  --color-white: #ffffff;
+
+  --color-bg: var(--color-white);
+  --color-bg-alt: #f6f8fb;
+  /* Soft teal-tinted surface (guarantee band, caller bubbles). */
+  --color-bg-warm: #eef6f4;
+  --color-text: #0b1324;
+  --color-text-muted: #4a5568;
+  --color-border: #e3e8ef;
+  --color-link: var(--color-teal-600);
+  --color-on-dark: var(--color-white);
+  --color-on-dark-muted: #c9d3e0;
+  --color-error: var(--color-alert-600);
+  --color-alert: var(--color-alert-600);
+  --color-success: #15803d;
+
+  --font-sans:
+    'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-display: clamp(1.75rem, 1.35rem + 2vw, 3rem);
+  --fs-h1: clamp(1.75rem, 1.5rem + 1.4vw, 2.5rem);
+  --fs-h2: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --fs-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --lh-body: 1.55;
+  --lh-heading: 1.15;
+  --measure: 68ch;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --section-pad: var(--space-12);
+
+  --container-max: 72rem;
+  --gutter: var(--space-5);
+  /* Sticky header height: two rows (logo/actions + nav) below 900px. Used by
+     scroll-padding-top and by the router's anchor offset (src/main.js). */
+  --header-height: 7.5rem;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(16, 27, 49, 0.06), 0 8px 24px rgba(16, 27, 49, 0.08);
+  --focus-ring: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-primary);
+
+  --z-header: 50;
+  --z-banner: 80;
+}
+
+/* Narrowest phones: the Spanish nav row wraps to two lines. */
+@media (max-width: 399px) {
+  :root {
+    --header-height: 9rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: var(--space-8);
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --header-height: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-pad: var(--space-16);
+    --header-height: 4.5rem;
+  }
+}

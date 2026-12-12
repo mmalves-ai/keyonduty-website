@@ -1,0 +1,91 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { buildRobots, buildSitemap } from '../scripts/seo-files.mjs'
+import { organizationJsonLd, productJsonLd } from '../src/seo/jsonld.js'
+import { alternateLinks } from '../src/composables/usePageHead.js'
+import { resolveConfig, siteConfig } from '../site.config.js'
+import production from '../config/production.json'
+
+describe('config', () => {
+  it('reads production.json and lets the env override site URL and phone', () => {
+    expect(resolveConfig({})).toMatchObject({
+      siteUrl: production.siteUrl,
+      supportPhone: null,
+      vinciUrl: production.vinciUrl,
+      launchAlertsUrl: `${production.vinciUrl}/notify?product=keyonduty`,
+    })
+    const env = {
+      VITE_SITE_URL: 'https://staging.example.com/',
+      VITE_SUPPORT_PHONE: '+15555550100',
+    }
+    expect(resolveConfig(env)).toMatchObject({
+      siteUrl: 'https://staging.example.com',
+      supportPhone: '+15555550100',
+    })
+  })
+})
+
+describe('sitemap and robots', () => {
+  const sitemap = buildSitemap('https://example.test')
+
+  it('lists English and Spanish pages with hreflang alternates', () => {
+    expect(sitemap).toContain('<loc>https://example.test</loc>')
+    expect(sitemap).toContain('<loc>https://example.test/es/privacy</loc>')
+    expect(sitemap).toContain('hreflang="x-default" href="https://example.test/pricing"')
+    expect(sitemap).not.toContain('/404')
+  })
+
+  it('robots points to the sitemap and keeps crawlers out of the API', () => {
+    const robots = buildRobots('https://example.test')
+    expect(robots).toContain('Sitemap: https://example.test/sitemap.xml')
+    expect(robots).toContain('Disallow: /api/')
+  })
+})
+
+describe('head helpers', () => {
+  it('builds canonical and hreflang en/es/x-default links', () => {
+    const links = alternateLinks('/faq', 'es')
+    expect(links[0]).toEqual({ rel: 'canonical', href: `${siteConfig.siteUrl}/es/faq` })
+    expect(links.map((l) => l.hreflang).filter(Boolean)).toEqual(['en', 'es', 'x-default'])
+  })
+})
+
+describe('JSON-LD', () => {
+  it('Product has one monthly Offer starting at 197 USD and no ratings', () => {
+    const data = productJsonLd({ description: 'd', url: 'u', pricingUrl: 'p' })
+    expect(data['@type']).toBe('Product')
+    expect(data.description).toBe('d')
+    expect(data.offers.map((o) => [o.price, o.priceCurrency])).toEqual([['197', 'USD']])
+    expect(data.offers[0].priceSpecification).toMatchObject({ unitCode: 'MON', minPrice: '197' })
+    expect(JSON.stringify(data)).not.toMatch(/aggregateRating|review|availability|PreOrder/i)
+    expect(data.name).toBe('KeyOnDuty')
+  })
+
+  it('Organization is Vinci Intelligence LLC in Dover, DE', () => {
+    const org = organizationJsonLd()
+    expect(org.name).toBe('Vinci Intelligence LLC')
+    expect(org.address.addressLocality).toBe('Dover')
+    expect(org.contactPoint[0].telephone).toBeUndefined()
+  })
+})
+
+describe('PWA manifest', () => {
+  const manifest = JSON.parse(
+    readFileSync(join(process.cwd(), 'public/manifest.webmanifest'), 'utf8'),
+  )
+
+  it('has the brand names, colors, start URL and icons', () => {
+    expect(manifest).toMatchObject({
+      name: 'KeyOnDuty',
+      short_name: 'KeyOnDuty',
+      theme_color: '#101b31',
+      background_color: '#FFFFFF',
+      start_url: '/?source=pwa',
+    })
+    expect(manifest.icons.some((i) => i.purpose === 'maskable')).toBe(true)
+    expect(manifest.icons.map((i) => i.sizes)).toEqual(
+      expect.arrayContaining(['192x192', '512x512']),
+    )
+  })
+})

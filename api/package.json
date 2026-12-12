@@ -1,0 +1,39 @@
+{
+  "name": "kod-site-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website API for keyonduty.com: contact messages and SMS opt-in consent records (Vinci Intelligence LLC)",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node src/db/migrate.js latest",
+    "migrate:rollback": "node src/db/migrate.js rollback",
+    "migrate:status": "node src/db/migrate.js status",
+    "retention": "node scripts/retention.js",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.js\"",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "ses:check": "node scripts/ses-check.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sesv2": "^3.1185.0",
+    "@fastify/rate-limit": "^11.3.0",
+    "fastify": "^5.12.8",
+    "knex": "^3.3.0",
+    "mysql2": "^3.26.1",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
+  }
+}

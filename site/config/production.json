@@ -1,0 +1,8 @@
+{
+  "_note": "Production configuration of the public website (configuration, not code). site.config.js reads it and lets VITE_SITE_URL / VITE_SUPPORT_PHONE override it at build time. supportPhone stays null until a U.S. support number exists: it is rendered only when set.",
+  "siteUrl": "https://keyonduty.com",
+  "supportEmail": "support@keyonduty.com",
+  "privacyEmail": "privacy@keyonduty.com",
+  "supportPhone": null,
+  "vinciUrl": "https://vinci-intelligence.com"
+}

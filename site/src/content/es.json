@@ -1,0 +1,556 @@
+{
+  "global": {
+    "skipLink": "Saltar al contenido principal",
+    "logoAlt": "KeyOnDuty de Vinci Intelligence",
+    "homeLabel": "Inicio de KeyOnDuty",
+    "navLabel": "Principal",
+    "nav": {
+      "howItWorks": "Cómo funciona",
+      "pricing": "Precios",
+      "faq": "Preguntas",
+      "contact": "Contacto"
+    },
+    "cta": {
+      "contact": "Contáctenos",
+      "launchAlerts": "Reciba avisos del lanzamiento",
+      "launchAlertsHint": "(abre el sitio web de Vinci Intelligence)",
+      "howItWorks": "Vea cómo funciona",
+      "pricing": "Vea los precios",
+      "whoItsFor": "Vea qué atiende",
+      "faq": "Lea todas las preguntas"
+    },
+    "language": {
+      "label": "Idioma",
+      "en": "English",
+      "es": "Español"
+    },
+    "sampleBadge": "Ejemplo",
+    "footer": {
+      "tagline": "La línea de mantenimiento de sus propiedades en alquiler, atendida de día y de noche por llamada o mensaje de texto.",
+      "productOf": "Un producto de Vinci Intelligence",
+      "legalHeading": "Legal",
+      "companyHeading": "Producto",
+      "contactHeading": "Contacto",
+      "links": {
+        "terms": "Términos",
+        "privacy": "Privacidad",
+        "smsTerms": "Términos de SMS",
+        "acceptableUse": "Uso aceptable",
+        "smsOptIn": "Suscripción a SMS",
+        "dataDeletion": "Eliminación de datos",
+        "contact": "Contacto",
+        "howItWorks": "Cómo funciona",
+        "whoItsFor": "Para quién es",
+        "pricing": "Precios",
+        "faq": "Preguntas frecuentes"
+      },
+      "support": "Soporte",
+      "phone": "Teléfono",
+      "privacyChoices": "Sus opciones de privacidad",
+      "copyright": "© {year} Vinci Intelligence LLC. Todos los derechos reservados."
+    },
+    "cookie": {
+      "label": "Aviso de cookies",
+      "text": "Este sitio usa solo las cookies necesarias para funcionar y para recordar esta elección. No usamos cookies publicitarias ni vendemos su información. Respetamos la señal Global Privacy Control como una exclusión voluntaria.",
+      "gpc": "Su navegador envía Global Privacy Control, así que queda excluido de cualquier cookie no esencial.",
+      "ok": "Aceptar",
+      "optOut": "Excluirme de cookies no esenciales",
+      "more": "Política de Privacidad"
+    },
+    "status": "Lanzamiento próximo"
+  },
+  "meta": {
+    "home": {
+      "title": "KeyOnDuty | Línea de mantenimiento 24/7 para propietarios y pequeños administradores de propiedades",
+      "description": "Los inquilinos llaman o envían un mensaje de texto a un solo número. La IA separa las emergencias reales de las solicitudes de rutina, indica a quien llama que marque primero al 911 cuando hay vidas en riesgo, envía a su propio proveedor y los mantiene informados a usted y al inquilino por mensaje de texto."
+    },
+    "howItWorks": {
+      "title": "Cómo funciona | KeyOnDuty",
+      "description": "Dé a sus inquilinos un solo número. La IA clasifica cada solicitud, separa las emergencias de las reparaciones de rutina, indica a quien llama que llame primero al 911 cuando hay vidas en riesgo y le asigna el trabajo a su propio proveedor."
+    },
+    "pricing": {
+      "title": "Precios | KeyOnDuty",
+      "description": "KeyOnDuty: desde USD {price}/mes (hasta {doors} unidades). Facturación mensual, sin cargo de instalación, garantía de devolución de 14 días, cancele cuando quiera. Lanzamiento próximo."
+    },
+    "whoItsFor": {
+      "title": "Para quién es | KeyOnDuty",
+      "description": "Para propietarios independientes y pequeños administradores de propiedades, con desde unas pocas unidades hasta unas {doors}, que todavía reciben llamadas de mantenimiento de sus inquilinos de noche, los fines de semana y cuando están de viaje."
+    },
+    "faq": {
+      "title": "Preguntas frecuentes | KeyOnDuty",
+      "description": "Respuestas sobre KeyOnDuty: cómo lo contactan los inquilinos, inglés y español, aviso de IA y grabación de llamadas, el límite del 911, sus propios proveedores, precios, la garantía de devolución de 14 días y el lanzamiento."
+    },
+    "contact": {
+      "title": "Contáctenos | KeyOnDuty",
+      "description": "¿Preguntas sobre KeyOnDuty? Envíenos un mensaje o escriba a soporte. Las solicitudes de privacidad van a nuestro buzón de privacidad."
+    },
+    "smsOptIn": {
+      "title": "Suscripción a SMS de KeyOnDuty Alerts | KeyOnDuty",
+      "description": "Suscríbase a KeyOnDuty Alerts, mensajes de texto de cuenta para propietarios y administradores de propiedades que usan KeyOnDuty. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para darse de baja."
+    },
+    "notFound": {
+      "title": "Página no encontrada | KeyOnDuty",
+      "description": "La página que busca no existe."
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Línea de mantenimiento 24/7 para propietarios y pequeños administradores de propiedades",
+      "h1": "La línea de mantenimiento de sus propiedades en alquiler, atendida de día y de noche por llamada o mensaje de texto.",
+      "sub": "Los inquilinos llaman o envían un mensaje de texto a un solo número. La IA separa las emergencias reales de las solicitudes de rutina, indica a quien llama que marque primero al 911 cuando hay vidas en riesgo, envía a su propio proveedor y los mantiene informados a usted y al inquilino por mensaje de texto.",
+      "statusText": "KeyOnDuty todavía no está disponible para comprar. Reciba avisos del lanzamiento o pregúntenos lo que quiera.",
+      "trust": [
+        "Garantía de devolución de 14 días",
+        "Cancele cuando quiera",
+        "Sin cargo de instalación",
+        "Un producto de Vinci Intelligence"
+      ],
+      "imageAlt": "Un teléfono encendido sobre una mesa de noche junto a un juego de llaves, con un dúplex en alquiler de noche al otro lado de la ventana",
+      "sampleCard": {
+        "label": "Ejemplo de solicitud de mantenimiento",
+        "lines": [
+          {
+            "title": "Llamada del inquilino",
+            "detail": "Unidad 4B · 2:14 AM"
+          },
+          {
+            "title": "La IA contestó",
+            "detail": "Fuga de agua debajo del fregadero",
+            "tag": "Urgente"
+          },
+          {
+            "title": "Plomero enviado",
+            "detail": "Se les envió un mensaje de texto a usted y al inquilino"
+          }
+        ]
+      }
+    },
+    "product": {
+      "eyebrow": "El problema",
+      "title": "Las emergencias de mantenimiento no respetan horarios de oficina",
+      "paragraphs": [
+        "Las emergencias de mantenimiento llegan por teléfono, a cualquier hora. Una fuga que nadie atiende a las 2 a. m. se convierte en una unidad arruinada por la mañana. Los servicios de contestación con personas son caros, y la atención con IA integrada en los grandes programas de administración de propiedades solo viene con el paquete completo del programa.",
+        "KeyOnDuty da a sus inquilinos un solo número para mantenimiento, por llamada o mensaje de texto, de día y de noche. La IA se identifica como un asistente que contesta en nombre de su propiedad, separa las emergencias de las reparaciones de rutina y le asigna el trabajo a su propio proveedor."
+      ]
+    },
+    "steps": {
+      "eyebrow": "Cómo funciona",
+      "title": "Tres pasos desde la llamada del inquilino hasta su proveedor"
+    },
+    "whatYouGet": {
+      "eyebrow": "Lo que obtiene",
+      "title": "Todo en un solo plan mensual",
+      "items": [
+        "Una línea de mantenimiento atendida 24/7 por llamada y mensaje de texto",
+        "Clasificación de emergencias con un guion de 911 primero para situaciones de riesgo para la vida",
+        "Envío a sus propios proveedores, por oficio",
+        "Mensajes de texto con novedades para usted y el inquilino, además de un registro de cada solicitud",
+        "Una aplicación para el teléfono con notificaciones de cada emergencia"
+      ]
+    },
+    "handles": {
+      "eyebrow": "Qué atiende",
+      "title": "Emergencias y reparaciones de rutina",
+      "intro": "Emergencias (incendio, gas, inundación, falta de calefacción) y reparaciones de rutina, enviadas a su propio plomero, electricista o técnico de mantenimiento. Cuando hay vidas en riesgo, la IA indica a quien llama que llame primero al 911."
+    },
+    "sample": {
+      "eyebrow": "Llamada de ejemplo",
+      "title": "Cómo suena la llamada de un inquilino",
+      "intro": "Una transcripción de ejemplo con fines ilustrativos, no un inquilino real ni una llamada real. Muestra cómo la IA contesta en nombre de su propiedad, clasifica la solicitud y le asigna el trabajo a su proveedor.",
+      "property": "Propiedad",
+      "propertyName": "[Su Propiedad]",
+      "unit": "Unidad",
+      "request": "Solicitud",
+      "outcome": "Resultado",
+      "outcomes": {
+        "dispatched": "Plomero enviado"
+      },
+      "urgency": {
+        "urgent": "Urgente",
+        "routine": "De rutina"
+      },
+      "speakers": {
+        "agent": "Asistente de IA",
+        "caller": "Inquilino"
+      },
+      "caption": "Datos de ejemplo solo con fines ilustrativos."
+    },
+    "plans": {
+      "eyebrow": "Precios",
+      "title": "Un solo plan mensual, con el precio a la vista",
+      "intro": "Desde USD {price}/mes (hasta {doors} unidades). Sin cargo de instalación y sin contrato a largo plazo."
+    },
+    "guarantee": {
+      "eyebrow": "Garantía",
+      "title": "Garantía de devolución de 14 días",
+      "text": "Si KeyOnDuty no es adecuado para sus propiedades en alquiler, pida la devolución de su dinero dentro de los 14 días. Cancele cuando quiera desde su cuenta. La política completa está en nuestros [Términos](/terms)."
+    },
+    "compliance": {
+      "eyebrow": "Bueno saber",
+      "title": "Claro sobre lo que es, y lo que no es",
+      "intro": "Estas reglas son parte de cómo funciona KeyOnDuty, no se dejan al azar.",
+      "link": "Lea más en las preguntas frecuentes"
+    },
+    "faq": {
+      "eyebrow": "Preguntas",
+      "title": "Preguntas frecuentes"
+    },
+    "contactCta": {
+      "title": "¿Preguntas sobre KeyOnDuty?",
+      "text": "El lanzamiento de KeyOnDuty es próximo. Pregúntenos lo que quiera, o reciba avisos del lanzamiento para enterarse cuando esté listo."
+    }
+  },
+  "shared": {
+    "steps": [
+      {
+        "title": "Dé a sus inquilinos un solo número",
+        "text": "Comparta su número de KeyOnDuty para llamadas y mensajes de texto de mantenimiento, o desvíe el número que ya usan. Sin programas que aprender."
+      },
+      {
+        "title": "La IA clasifica cada solicitud",
+        "text": "Hace las preguntas correctas, separa las emergencias (incendio, gas, inundación, falta de calefacción) de las reparaciones de rutina y, en cualquier situación con riesgo para la vida, indica a quien llama que llame primero al 911."
+      },
+      {
+        "title": "Su proveedor recibe el trabajo",
+        "text": "KeyOnDuty contacta al plomero, electricista o técnico de mantenimiento que usted eligió para ese tipo de problema, y les envía a usted y al inquilino cada novedad por mensaje de texto."
+      }
+    ],
+    "compliance": [
+      {
+        "title": "No es un servicio de emergencias",
+        "text": "KeyOnDuty no es un servicio de emergencias. En cualquier situación que implique incendio, gas o riesgo para la vida, la IA le indica a quien llama que llame al 911."
+      },
+      {
+        "title": "Dice que es una IA",
+        "text": "La IA se identifica como un asistente que contesta en nombre de su propiedad. Las llamadas pueden grabarse, y se les avisa a quienes llaman."
+      },
+      {
+        "title": "Sus proveedores, su elección",
+        "text": "Los proveedores son suyos: KeyOnDuty los contacta, no los suministra ni garantiza su trabajo."
+      },
+      {
+        "title": "Garantía de devolución",
+        "text": "Garantía de devolución de 14 días. Cancele cuando quiera desde su cuenta."
+      }
+    ],
+    "plans": {
+      "name": "KeyOnDuty",
+      "summary": "Un solo plan para sus propiedades en alquiler, con facturación mensual.",
+      "startingAt": "Desde",
+      "currency": "USD",
+      "perMonth": "/mes",
+      "doors": "Hasta {doors} unidades",
+      "status": "Se muestra a modo informativo. KeyOnDuty todavía no está disponible para comprar.",
+      "includesTitle": "Lo que obtiene",
+      "includes": [
+        "Una línea de mantenimiento atendida 24/7 por llamada y mensaje de texto",
+        "Clasificación de emergencias con un guion de 911 primero para situaciones de riesgo para la vida",
+        "Envío a sus propios proveedores, por oficio",
+        "Mensajes de texto con novedades para usted y el inquilino, además de un registro de cada solicitud",
+        "Una aplicación para el teléfono con notificaciones de cada emergencia"
+      ],
+      "note": "Facturación mensual. Sin cargo de instalación. Garantía de devolución de 14 días. Cancele cuando quiera desde su cuenta."
+    },
+    "faq": [
+      {
+        "id": "how-tenants-reach",
+        "q": "¿Cómo contactan los inquilinos a KeyOnDuty?",
+        "a": "Los inquilinos llaman o envían un mensaje de texto a un solo número. Comparta su número de KeyOnDuty para llamadas y mensajes de texto de mantenimiento, o desvíe el número que ya usan. Sin programas que aprender."
+      },
+      {
+        "id": "emergencies",
+        "q": "¿KeyOnDuty es un servicio de emergencias?",
+        "a": "KeyOnDuty no es un servicio de emergencias. En cualquier situación que implique incendio, gas o riesgo para la vida, la IA le indica a quien llama que llame al 911. Separa las emergencias (incendio, gas, inundación, falta de calefacción) de las reparaciones de rutina."
+      },
+      {
+        "id": "disclosure",
+        "q": "¿La IA dice que es una IA?",
+        "a": "La IA se identifica como un asistente que contesta en nombre de su propiedad. Las llamadas pueden grabarse, y se les avisa a quienes llaman."
+      },
+      {
+        "id": "vendors",
+        "q": "¿Quién hace el trabajo de reparación?",
+        "a": "Los proveedores son suyos: KeyOnDuty los contacta, no los suministra ni garantiza su trabajo. Contacta al plomero, electricista o técnico de mantenimiento que usted eligió para ese tipo de problema."
+      },
+      {
+        "id": "launch",
+        "q": "¿Cuándo puedo usar KeyOnDuty?",
+        "a": "El lanzamiento de KeyOnDuty es próximo, y todavía no está disponible para comprar. [Reciba avisos del lanzamiento]({launchAlertsUrl}) para enterarse cuando esté listo, o [contáctenos](/contact) con cualquier pregunta."
+      }
+    ]
+  },
+  "howItWorks": {
+    "eyebrow": "Cómo funciona",
+    "h1": "De la llamada del inquilino a su proveedor en el trabajo",
+    "intro": "Los inquilinos llaman o envían un mensaje de texto a un solo número, de día o de noche. La IA clasifica cada solicitud, y KeyOnDuty le asigna el trabajo a su propio proveedor y mantiene a todos informados por mensaje de texto.",
+    "stepsTitle": "Los tres pasos",
+    "details": [
+      {
+        "title": "En cada llamada y mensaje de texto",
+        "items": [
+          "La IA se identifica como un asistente que contesta en nombre de su propiedad.",
+          "Las llamadas pueden grabarse, y se les avisa a quienes llaman.",
+          "Contesta en inglés y en español."
+        ]
+      },
+      {
+        "title": "Emergencia o rutina",
+        "items": [
+          "Hace las preguntas correctas para entender el problema.",
+          "Separa las emergencias (incendio, gas, inundación, falta de calefacción) de las reparaciones de rutina."
+        ]
+      },
+      {
+        "title": "911 primero",
+        "items": [
+          "En cualquier situación con riesgo para la vida, la IA indica a quien llama que llame primero al 911.",
+          "KeyOnDuty no es un servicio de emergencias."
+        ]
+      },
+      {
+        "title": "Su proveedor recibe el trabajo",
+        "items": [
+          "KeyOnDuty contacta al plomero, electricista o técnico de mantenimiento que usted eligió para ese tipo de problema.",
+          "Los proveedores son suyos: KeyOnDuty los contacta, no los suministra ni garantiza su trabajo."
+        ]
+      },
+      {
+        "title": "Todos se mantienen informados",
+        "items": [
+          "Mensajes de texto con novedades para usted y el inquilino, además de un registro de cada solicitud.",
+          "Una aplicación para el teléfono con notificaciones de cada emergencia."
+        ]
+      },
+      {
+        "title": "Cómo se configura",
+        "items": [
+          "Comparta su número de KeyOnDuty para llamadas y mensajes de texto de mantenimiento, o desvíe el número que sus inquilinos ya usan.",
+          "Sin programas que aprender."
+        ]
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Precios",
+    "h1": "Precios mensuales simples",
+    "intro": "Un solo plan, desde USD {price}/mes (hasta {doors} unidades). El lanzamiento de KeyOnDuty es próximo: el precio se muestra a modo informativo.",
+    "tableCaption": "Precios de KeyOnDuty",
+    "detailsTitle": "Cómo funciona la facturación",
+    "details": [
+      "Facturación mensual. No hay cargo de instalación.",
+      "Los precios no incluyen impuestos aplicables.",
+      "No hay prueba gratuita: en su lugar, KeyOnDuty incluye una garantía de devolución de 14 días.",
+      "Cancele cuando quiera desde su cuenta.",
+      "Consulte nuestros [Términos](/terms) para ver la política completa."
+    ],
+    "questions": {
+      "title": "¿Preguntas? Contáctenos",
+      "text": "¿Quiere saber si KeyOnDuty es adecuado para sus propiedades en alquiler? Envíenos un mensaje, o reciba avisos del lanzamiento."
+    }
+  },
+  "whoItsFor": {
+    "eyebrow": "Para quién es",
+    "h1": "Para propietarios y pequeños administradores de propiedades",
+    "intro": "Propietarios independientes y pequeños administradores de propiedades, con desde unas pocas unidades hasta unas 150, que no tienen una línea de mantenimiento con personal y todavía reciben llamadas de sus inquilinos de noche, los fines de semana y cuando están de viaje.",
+    "handlesTitle": "Qué atiende",
+    "handlesIntro": "Emergencias y reparaciones de rutina, enviadas a su propio plomero, electricista o técnico de mantenimiento.",
+    "kinds": {
+      "emergency": "Emergencia",
+      "either": "Emergencia o rutina",
+      "routine": "De rutina"
+    },
+    "items": {
+      "leak": {
+        "name": "Fugas e inundaciones",
+        "kind": "emergency",
+        "text": "Una inundación se trata como emergencia. La IA hace las preguntas correctas, y KeyOnDuty contacta al plomero que usted eligió.",
+        "imageAlt": "Agua que gotea de una unión de tubería debajo del fregadero de la cocina sobre el piso del gabinete"
+      },
+      "heat": {
+        "name": "Falta de calefacción",
+        "kind": "emergency",
+        "text": "La falta de calefacción se trata como emergencia. KeyOnDuty contacta al proveedor que usted eligió para ese tipo de problema.",
+        "imageAlt": "Un termostato de pared con la pantalla apagada junto a una ventana escarchada en invierno"
+      },
+      "power": {
+        "name": "Problemas eléctricos",
+        "kind": "either",
+        "text": "La IA hace las preguntas correctas para distinguir una emergencia de una reparación de rutina. Ante cualquier riesgo para la vida, como un incendio, indica a quien llama que llame primero al 911.",
+        "imageAlt": "El haz de una linterna sobre un panel de interruptores abierto en un pasillo oscuro"
+      },
+      "repair": {
+        "name": "Reparaciones de rutina",
+        "kind": "routine",
+        "text": "Las reparaciones cotidianas van al técnico de mantenimiento que usted eligió, con mensajes de texto con novedades para usted y el inquilino y un registro de cada solicitud.",
+        "imageAlt": "Manos con guantes ajustando con un destornillador la bisagra de un gabinete de cocina"
+      }
+    },
+    "lifeSafety": {
+      "title": "Incendio, gas o riesgo para la vida: 911 primero",
+      "text": "KeyOnDuty no es un servicio de emergencias. En cualquier situación que implique incendio, gas o riesgo para la vida, la IA le indica a quien llama que llame al 911."
+    },
+    "fitTitle": "Es adecuado para usted si",
+    "fit": [
+      "Es propietario o administra unas pocas unidades, hasta unas {doors}.",
+      "No tiene una línea de mantenimiento con personal.",
+      "Todavía recibe llamadas de sus inquilinos de noche, los fines de semana y cuando está de viaje.",
+      "Tiene su propio plomero, electricista o técnico de mantenimiento a quien llamar."
+    ]
+  },
+  "faq": {
+    "eyebrow": "Preguntas",
+    "h1": "Preguntas frecuentes",
+    "intro": "Respuestas sobre KeyOnDuty, los inquilinos, los proveedores y los precios. ¿Algo más? [Contáctenos](/contact).",
+    "more": [
+      {
+        "id": "spanish",
+        "q": "¿Contesta en español?",
+        "a": "Sí. La IA contesta en inglés y en español."
+      },
+      {
+        "id": "recording",
+        "q": "¿Se graban las llamadas?",
+        "a": "Las llamadas pueden grabarse, y se les avisa a quienes llaman. La IA se identifica como un asistente que contesta en nombre de su propiedad."
+      },
+      {
+        "id": "routine",
+        "q": "¿Qué pasa con las solicitudes de rutina?",
+        "a": "La IA hace las preguntas correctas y separa las reparaciones de rutina de las emergencias. KeyOnDuty contacta al proveedor que usted eligió para ese tipo de problema y les envía a usted y al inquilino cada novedad por mensaje de texto. Cada solicitud queda registrada."
+      },
+      {
+        "id": "updates",
+        "q": "¿Cómo sabré lo que está pasando?",
+        "a": "Recibe mensajes de texto con novedades y un registro de cada solicitud, además de una aplicación para el teléfono con notificaciones de cada emergencia."
+      },
+      {
+        "id": "price",
+        "q": "¿Cuánto cuesta?",
+        "a": "Desde USD {price}/mes para hasta {doors} unidades, con facturación mensual y sin cargo de instalación. Consulte [Precios](/pricing)."
+      },
+      {
+        "id": "free-trial",
+        "q": "¿Hay una prueba gratuita?",
+        "a": "No. En su lugar, KeyOnDuty incluye una garantía de devolución de 14 días."
+      },
+      {
+        "id": "guarantee",
+        "q": "¿Puedo cancelar?",
+        "a": "Sí. Garantía de devolución de 14 días. Cancele cuando quiera desde su cuenta. Consulte nuestros [Términos](/terms)."
+      },
+      {
+        "id": "alerts",
+        "q": "¿Recibiré mensajes de texto sobre mis propiedades en alquiler?",
+        "a": "Solo si se suscribe a {smsProgram}: mensajes de texto de cuenta para propietarios y administradores de propiedades, como nuevas solicitudes de mantenimiento, solicitudes de emergencia, novedades de los proveedores y un resumen diario. La suscripción es opcional: consulte la [página de suscripción a SMS](/sms-opt-in) y nuestros [Términos de SMS](/sms-terms)."
+      },
+      {
+        "id": "tenant-data",
+        "q": "¿Qué pasa con la información de mis inquilinos?",
+        "a": "La información de los inquilinos y de los proveedores se procesa en su nombre para atender las solicitudes de mantenimiento y mantener a todos informados. Nunca la vendemos. Consulte nuestra [Política de Privacidad](/privacy)."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "h1": "Contáctenos",
+    "intro": "¿Preguntas sobre KeyOnDuty, los precios o el lanzamiento? Envíenos un mensaje y le responderemos por correo electrónico.",
+    "aside": {
+      "title": "Otras formas de comunicarse con nosotros",
+      "support": "Soporte: {supportEmail}",
+      "privacy": "Privacidad y solicitudes de datos: {privacyEmail}",
+      "phone": "Teléfono (EE. UU.): {supportPhone}",
+      "address": "Dirección postal",
+      "replyTime": "Respondemos por correo electrónico."
+    },
+    "form": {
+      "name": "Su nombre",
+      "email": "Correo electrónico",
+      "company": "Empresa (opcional)",
+      "phone": "Teléfono (opcional)",
+      "phoneHint": "Solo se usa para responder a este mensaje.",
+      "topic": "¿Sobre qué es?",
+      "topics": {
+        "sales": "Precios y lanzamiento",
+        "support": "Ayuda con mi cuenta",
+        "privacy": "Privacidad o solicitud de datos",
+        "partnership": "Alianza comercial",
+        "other": "Otro tema"
+      },
+      "message": "Mensaje",
+      "messagePlaceholder": "Cuéntenos sobre sus propiedades en alquiler y lo que necesita.",
+      "honeypot": "Deje este campo vacío",
+      "submit": "Enviar mensaje",
+      "privacyNote": "Usamos esta información solo para responderle. Consulte nuestra [Política de Privacidad](/privacy)."
+    },
+    "states": {
+      "sending": "Enviando…",
+      "success": {
+        "h2": "Gracias, recibimos su mensaje.",
+        "text": "Le responderemos a {email} por correo electrónico."
+      },
+      "errors": {
+        "name": "Escriba su nombre.",
+        "email": "Escriba una dirección de correo electrónico válida.",
+        "message": "Cuéntenos un poco más (al menos 10 caracteres).",
+        "phone": "Escriba un número de teléfono válido de EE. UU. o deje el campo vacío.",
+        "invalid": "Revise los campos marcados e intente de nuevo.",
+        "rateLimited": "Envió varios mensajes en poco tiempo. Espere unos minutos o escriba a {supportEmail}.",
+        "server": "Algo salió mal de nuestro lado. Intente de nuevo o escriba a {supportEmail}."
+      }
+    }
+  },
+  "smsOptIn": {
+    "eyebrow": "KeyOnDuty Alerts",
+    "h1": "Suscríbase a los mensajes de texto de KeyOnDuty Alerts",
+    "intro": "KeyOnDuty Alerts son mensajes de texto de cuenta de Vinci Intelligence LLC para propietarios y administradores de propiedades que usan KeyOnDuty: nuevas solicitudes de mantenimiento, solicitudes de emergencia, novedades de los proveedores y un resumen diario. La suscripción es opcional y no es necesaria para usar el producto.",
+    "programTitle": "Sobre el programa",
+    "program": [
+      "Programa: KeyOnDuty Alerts, de Vinci Intelligence LLC (KeyOnDuty).",
+      "Mensajes: alertas de cuenta sobre sus propiedades en alquiler, como nuevas solicitudes de mantenimiento, solicitudes de emergencia, novedades de los proveedores y un resumen diario.",
+      "Se envían solo al propietario o administrador de propiedades que se suscribe.",
+      "La frecuencia de los mensajes varía.",
+      "Pueden aplicarse tarifas de mensajes y datos.",
+      "Responda HELP para obtener ayuda o STOP para darse de baja.",
+      "El consentimiento no es una condición de compra."
+    ],
+    "form": {
+      "phone": "Número de teléfono celular (EE. UU.)",
+      "phoneHint": "Número de EE. UU. de 10 dígitos, por ejemplo (555) 123-4567.",
+      "email": "Correo electrónico (opcional)",
+      "submit": "Suscribirme a los mensajes de texto",
+      "submitHint": "Marque la casilla de arriba para continuar.",
+      "links": "Lea los [Términos de SMS](/sms-terms) y la [Política de Privacidad](/privacy)."
+    },
+    "states": {
+      "sending": "Enviando…",
+      "success": {
+        "h2": "Usted está suscrito a KeyOnDuty Alerts.",
+        "text": "Registramos su consentimiento para {phone}. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responda STOP en cualquier momento para darse de baja, o HELP para obtener ayuda."
+      },
+      "errors": {
+        "phone": "Escriba un número de celular válido de EE. UU. de 10 dígitos.",
+        "email": "Escriba una dirección de correo electrónico válida o deje el campo vacío.",
+        "consent": "Marque la casilla para dar su consentimiento.",
+        "invalid": "Revise los campos e intente de nuevo.",
+        "rateLimited": "Demasiados intentos en poco tiempo. Espere unos minutos e intente de nuevo.",
+        "server": "Algo salió mal de nuestro lado. Intente de nuevo o escriba a {supportEmail}."
+      }
+    },
+    "samplesTitle": "Mensajes de ejemplo",
+    "samples": [
+      "KeyOnDuty Alerts: Nueva solicitud de mantenimiento en [Propiedad], [Unidad]: [problema]. Detalles en la app. Responda HELP para obtener ayuda o STOP para darse de baja.",
+      "KeyOnDuty Alerts: EMERGENCIA en [Propiedad], [Unidad]: [problema]. Estamos contactando a [Proveedor] ahora. Detalles en la app. Responda STOP para darse de baja.",
+      "KeyOnDuty Alerts: [Proveedor] confirmó el trabajo en [Propiedad], [Unidad], hora estimada de llegada [hora]. Responda STOP para darse de baja.",
+      "KeyOnDuty Alerts: Hoy [Propiedad] tuvo [N] solicitudes, [N] emergencias. Resumen en la app. Responda STOP para darse de baja."
+    ]
+  },
+  "notFound": {
+    "h1": "Página no encontrada",
+    "text": "La página que busca no existe o se movió.",
+    "home": "Ir a la página de inicio",
+    "contact": "Contáctenos"
+  },
+  "legal": {
+    "updatedLabel": "Última actualización: {date}",
+    "translationNotice": "Esta es una traducción ofrecida para su comodidad. Si hay alguna diferencia, prevalece la versión en inglés."
+  }
+}

@@ -1,0 +1,69 @@
+# keyonduty.com: KeyOnDuty public website
+
+The public website of **KeyOnDuty**, a Vinci Intelligence product (Vinci Intelligence LLC,
+8 The Green, Suite A, Dover, DE 19901): a 24/7 maintenance line for landlords and small property
+managers. Tenants call or text one number; the AI separates real emergencies from routine
+requests, tells callers to dial 911 first when lives are at risk, dispatches the landlord's own
+vendor and keeps landlord and tenant updated by text (starting at USD 197/month, up to 150 doors).
+
+**Status: Coming soon.** The product cannot be bought yet; the site's calls to action are
+"Contact us" and "Get launch alerts" (the parent site's form). This repository is **the website
+only**: what the product does, how it works, who it is for, the price shown as information, FAQ,
+the legal and compliance pages (Terms, Privacy, SMS Terms, Acceptable Use, SMS opt-in, data
+deletion) and a Contact page, in English and Spanish (`/es`). It does not contain the product app,
+a signup or checkout, or any product backend.
+
+Scope, facts and contracts: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Structure
+
+```
+site/    Vue 3 + Vite + vite-ssg: prerendered static HTML, English + /es
+api/     website API (Fastify 5 + Knex + MariaDB): contact form and SMS opt-in records only
+shared/  plans.js (price shown as information), sample/ (sample call transcript)
+deploy/  apache/ (vhost body), shared-host/ (server kit, autodeploy), README.md
+docs/    briefs, brand assets, image sources, ARCHITECTURE.md
+```
+
+`site/` imports `shared/` through the Vite alias `@shared`.
+
+## Local development
+
+Requirements: Node 24, and for the API a MariaDB. The local one is the Docker container `kod-db`
+on 127.0.0.1:3432 (user `vinci_kod`, password `kod_dev_pw`, databases `vinci_kod` for development
+and `vinci_kod_test` for tests), for example:
+
+```bash
+docker run -d --name kod-db -p 127.0.0.1:3432:3306 \
+  -e MARIADB_ROOT_PASSWORD=kod_root_pw -e MARIADB_USER=vinci_kod -e MARIADB_PASSWORD=kod_dev_pw \
+  -e MARIADB_DATABASE=vinci_kod mariadb:11.8
+docker exec -i kod-db mariadb -uroot -pkod_root_pw \
+  -e "CREATE DATABASE IF NOT EXISTS vinci_kod_test; GRANT ALL ON vinci_kod_test.* TO 'vinci_kod'@'%';"
+```
+
+```bash
+# site
+cd site
+npm ci
+npm run dev          # http://localhost:5173
+npm test
+npm run lint
+npm run build        # prerendered pages in site/dist
+
+# api
+cd api
+npm ci
+cp .env.example .env # then point DB_* at 127.0.0.1:3432; keep EMAIL_PROVIDER=log
+npm run migrate
+npm run dev          # http://127.0.0.1:3032/api/health
+npm test             # uses the vinci_kod_test database
+npm run lint
+```
+
+## Deployment
+
+Production: https://keyonduty.com on the shared server srv1325093 (147.93.15.35), folder
+`/var/www/html/keyonduty`, API on 127.0.0.1:3032, MariaDB on 127.0.0.1:3432 (not yet live; see the
+status in `deploy/README.md`). Push to `main` = live: the server tests and builds each new commit
+and publishes it only if every gate passes. Everything about the server, the root helper, DNS and e-mail (SES) is in
+[`deploy/README.md`](deploy/README.md) and [`deploy/shared-host/README.md`](deploy/shared-host/README.md).

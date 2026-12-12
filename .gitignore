@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dev-dist/
+.vite-ssg-temp/
+coverage/
+.cache/
+.env
+.env.*
+!.env.example
+*.log
+logs/
+.DS_Store
+.local/
+storage/
+api/storage/
+__pycache__/

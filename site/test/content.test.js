@@ -1,0 +1,265 @@
+import { describe, expect, it } from 'vitest'
+import enMain from '../src/content/en.json'
+import esMain from '../src/content/es.json'
+import enLegal from '../src/content/legal/en.json'
+import esLegal from '../src/content/legal/es.json'
+import { collectStrings } from './helpers.js'
+import { GLOBAL_PARAMS, interpolate } from '../src/i18n/index.js'
+import { FALLBACK_CONSENT_TEXT, SMS_CONSENT_VERSION } from '../src/lib/smsConsent.js'
+import { PLAN } from '../../shared/plans.js'
+
+// Full copy tree per locale, as the site sees it on a legal route.
+const en = { ...enMain, legal: { ...enMain.legal, ...enLegal } }
+const es = { ...esMain, legal: { ...esMain.legal, ...esLegal } }
+
+const A2P_PARAGRAPH =
+  'We do not sell, rent or share mobile phone numbers, SMS opt-in data or consent with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties, except service providers that deliver the messages on our behalf.'
+
+/** Shape of a copy tree: object keys and array lengths, recursively. */
+function shape(node) {
+  if (Array.isArray(node)) return node.map(shape)
+  if (node && typeof node === 'object') {
+    return Object.fromEntries(
+      Object.keys(node)
+        .sort()
+        .map((k) => [k, shape(node[k])]),
+    )
+  }
+  return typeof node
+}
+
+const allStrings = [...collectStrings(en), ...collectStrings(es)]
+
+describe('copy files', () => {
+  it('English and Spanish have the same keys and list lengths', () => {
+    expect(shape(es)).toEqual(shape(en))
+  })
+
+  it('has no empty strings', () => {
+    for (const [key, value] of allStrings) expect(value.trim(), key).not.toBe('')
+  })
+
+  it('uses only known {placeholders}', () => {
+    const local = new Set(['date', 'year', 'email', 'phone', 'n'])
+    for (const [key, value] of allStrings) {
+      for (const [, name] of value.matchAll(/\{(\w+)\}/g)) {
+        expect(name in GLOBAL_PARAMS || local.has(name), `${key}: {${name}}`).toBe(true)
+      }
+    }
+  })
+
+  it('never hard-codes the domain (mailboxes come from config)', () => {
+    for (const [key, value] of allStrings) expect(value, key).not.toMatch(/keyonduty\.com/i)
+  })
+
+  it('has no TODO markers', () => {
+    for (const [key, value] of allStrings) expect(value, key).not.toMatch(/TODO/)
+  })
+})
+
+describe('A2P 10DLC wording', () => {
+  it('English privacy policy contains the mobile-data paragraph verbatim', () => {
+    const paragraphs = en.legal.privacy.sections.flatMap((s) => s.paragraphs || [])
+    expect(paragraphs).toContain(A2P_PARAGRAPH)
+  })
+
+  it('Spanish privacy policy contains an accurate translation', () => {
+    const text = es.legal.privacy.sections.flatMap((s) => s.paragraphs || []).join(' ')
+    expect(text).toContain(
+      'No vendemos, alquilamos ni compartimos números de teléfono móvil, datos de suscripción a SMS ni consentimientos con terceros o afiliados para fines de marketing o promocionales.',
+    )
+    expect(text).toContain(
+      'excepto con los proveedores de servicios que entregan los mensajes en nuestro nombre',
+    )
+  })
+
+  it('SMS terms cover every required item', () => {
+    const text = collectStrings(en.legal.smsTerms)
+      .map(([, v]) => v)
+      .join(' ')
+    for (const item of [
+      'KeyOnDuty Alerts',
+      'Message frequency varies.',
+      'Msg & data rates may apply.',
+      'Reply HELP for help, STOP to opt out.',
+      'Carriers are not liable for delayed or undelivered messages.',
+      '{supportEmail}',
+      '{supportPhone}',
+      '](/privacy)',
+      'Reply STOP to opt out',
+    ]) {
+      expect(text).toContain(item)
+    }
+  })
+
+  it('bundled SMS consent text matches the program and version', () => {
+    expect(SMS_CONSENT_VERSION).toBe('kod-sms-optin-v1')
+    for (const text of Object.values(FALLBACK_CONSENT_TEXT)) {
+      expect(text).toContain('KeyOnDuty Alerts')
+      expect(text).toMatch(/HELP/)
+      expect(text).toMatch(/STOP/)
+    }
+  })
+
+  it('interpolates the configured mailboxes', () => {
+    expect(interpolate('{privacyEmail}')).toMatch(/^privacy@/)
+    expect(interpolate('{supportEmail}')).toMatch(/^support@/)
+  })
+})
+
+describe('scope: no sales funnel wording', () => {
+  const FUNNEL =
+    /get started|sign up|signup|buy now|start (your|a|my)?\s*(free )?trial|book a demo|call me now|try (it )?(free|now|today)|empiece ahora|empieza ahora|reg[ií]strese|reg[ií]strate|compre ahora|compra ahora/i
+
+  it('no funnel CTA anywhere in the copy', () => {
+    for (const [key, value] of allStrings) expect(value, key).not.toMatch(FUNNEL)
+  })
+
+  it('"free trial" appears only to say there is none (or in the FAQ question)', () => {
+    for (const [key, value] of allStrings) {
+      if (/free trial|prueba gratis|prueba gratuita/i.test(value)) {
+        const isQuestion = /\.q$/.test(key) && value.trim().endsWith('?')
+        if (!isQuestion) expect(value, key).toMatch(/\bno\b/i)
+      }
+    }
+  })
+
+  it('the FAQ answers the free-trial question with "No."', () => {
+    const item = en.faq.more.find((q) => q.id === 'free-trial')
+    expect(item.q).toBe('Is there a free trial?')
+    expect(item.a.startsWith('No.')).toBe(true)
+  })
+
+  it('the only CTAs are Contact us and Get launch alerts (Coming soon)', () => {
+    expect(en.global.cta.contact).toBe('Contact us')
+    expect(en.global.cta.launchAlerts).toBe('Get launch alerts')
+    expect(en.global.status).toBe('Launching soon')
+  })
+
+  it('never states a launch date or month', () => {
+    const MONTHS =
+      /\b(January|February|March|April|May|June|July|August|September|October|November|December|Q[1-4]) (20\d\d)\b|\blaunch(es|ing)? (on|in) /i
+    for (const [key, value] of collectStrings(enMain)) expect(value, key).not.toMatch(MONTHS)
+  })
+
+  it('legal pages carry the required topics', () => {
+    const terms = collectStrings(en.legal.terms)
+      .map(([, v]) => v)
+      .join(' ')
+    expect(terms.includes('{price}') || terms.includes(`USD ${PLAN.priceUsd}`)).toBe(true)
+    for (const item of [
+      'There is no free trial.',
+      '14 days',
+      'Request refund',
+      'Cancel',
+      'recorded',
+      '/acceptable-use',
+      'KeyOnDuty Alerts',
+      'Delaware',
+    ]) {
+      expect(terms).toContain(item)
+    }
+    const deletion = collectStrings(en.legal.dataDeletion)
+      .map(([, v]) => v)
+      .join(' ')
+    expect(deletion).toContain('{privacyEmail}')
+    expect(deletion).toContain('30 days')
+  })
+
+  it('SMS Terms privacy section repeats the full A2P paragraph (en and es)', () => {
+    const last = (tree) => tree.legal.smsTerms.sections.at(-1).paragraphs.join(' ')
+    expect(last(en)).toContain(A2P_PARAGRAPH)
+    expect(last(es)).toContain(
+      'excepto con los proveedores de servicios que entregan los mensajes en nuestro nombre',
+    )
+  })
+
+  it('the general sharing clause carves out SMS opt-in data', () => {
+    for (const [tree, needle] of [
+      [en, 'This does not apply to mobile phone numbers, SMS opt-in data and consent'],
+      [es, 'Esto no se aplica a números de teléfono móvil'],
+    ]) {
+      const share = tree.legal.privacy.sections.find((s) =>
+        (s.paragraphs || []).some((p) => /merger|fusión/.test(p)),
+      )
+      expect(share.paragraphs.join(' ')).toContain(needle)
+    }
+  })
+
+  it('privacy policy covers business-customer account and billing data', () => {
+    const section = en.legal.privacy.sections.find(
+      (s) => s.h2 === 'Information about our business customers',
+    )
+    const text = section.list.join(' ')
+    for (const item of ['payment processor', 'full card numbers']) {
+      expect(text).toContain(item)
+    }
+  })
+
+  it('pricing says taxes are extra', () => {
+    expect(en.pricing.details).toContain('Prices exclude applicable taxes.')
+    expect(es.pricing.details).toContain('Los precios no incluyen impuestos aplicables.')
+  })
+})
+
+describe('product model (KeyOnDuty, spec v1.5 B4.1)', () => {
+  const TAGLINE = "Your rentals' maintenance line, answered day and night by call or text."
+  const SUMMARY =
+    'Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, dispatches your own vendor and keeps you and the tenant updated by text.'
+  const GOOD_TO_KNOW = [
+    'KeyOnDuty is not an emergency service. In any situation involving fire, gas or risk to life, the AI tells the caller to call 911.',
+    'The AI identifies itself as an assistant answering for your property. Calls may be recorded, and callers are told so.',
+    'Vendors are yours: KeyOnDuty contacts them, it does not supply them or guarantee their work.',
+    '14-day money-back guarantee. Cancel anytime from your account.',
+  ]
+
+  it('uses the spec tagline and summary', () => {
+    expect(en.home.hero.h1).toBe(TAGLINE)
+    expect(en.global.footer.tagline).toBe(TAGLINE)
+    expect(en.meta.home.description).toBe(SUMMARY)
+    expect(en.home.hero.sub).toBe(SUMMARY)
+  })
+
+  it('shows the four "Good to know" lines verbatim (Home/How it works) and in the FAQ', () => {
+    expect(en.shared.compliance.map((c) => c.text)).toEqual(GOOD_TO_KNOW)
+    const faq = [...en.shared.faq, ...en.faq.more].map((i) => i.a).join(' ')
+    for (const line of GOOD_TO_KNOW.slice(0, 3)) expect(faq).toContain(line)
+    expect(faq).toContain('14-day money-back guarantee. Cancel anytime from your account.')
+  })
+
+  it('lists the spec "What you get" items, the starting price and the doors note', () => {
+    expect(en.home.whatYouGet.items).toEqual([
+      'A maintenance line answered 24/7 by call and text',
+      'Emergency triage with a 911-first script for life-safety situations',
+      'Dispatch to your own vendors, by trade',
+      'Text updates to you and the tenant, plus a log of every request',
+      'A phone app with notifications for every emergency',
+    ])
+    expect(en.shared.plans.includes).toEqual(en.home.whatYouGet.items)
+    expect(en.shared.plans.startingAt).toBe('Starting at')
+    expect(PLAN.priceUsd).toBe(197)
+    expect(PLAN.maxDoors).toBe(150)
+    expect(interpolate(en.meta.pricing.description)).toContain('USD 197/month (up to 150 doors)')
+  })
+
+  it('labels the hero sample with the spec lines', () => {
+    const lines = en.home.hero.sampleCard.lines.map((l) => `${l.title} · ${l.detail}`)
+    expect(lines).toEqual([
+      'Tenant call · Unit 4B · 2:14 AM',
+      'AI answered · Water leak under the sink',
+      'Plumber dispatched · You and the tenant were texted',
+    ])
+    expect(en.home.hero.sampleCard.lines[1].tag).toBe('Urgent')
+  })
+
+  it('has no wording from the template products (Lead-to-Call)', () => {
+    const OLD =
+      /contractor|\btrades\b|HVAC|roofing|booking a job|booked|visit fee|visit-fee|calendar|Lead Ads|Meta Lead|Facebook Login|\b60\b|\b347\b|\b597\b|receptionist|\{(standardPrice|proPrice|standardCalls|proCalls|proNumbers|cadenceHours)\}/i
+    for (const [key, value] of collectStrings(enMain)) expect(value, key).not.toMatch(OLD)
+  })
+
+  it('never names retired product names or claims a free trial', () => {
+    const BANNED = /DoorLine|Hal-AI|CounselDesk|SubProof|ClaimLift|SubShield|try free/i
+    for (const [key, value] of collectStrings(enMain)) expect(value, key).not.toMatch(BANNED)
+  })
+})

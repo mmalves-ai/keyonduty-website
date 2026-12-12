@@ -1,0 +1,556 @@
+{
+  "global": {
+    "skipLink": "Skip to main content",
+    "logoAlt": "KeyOnDuty by Vinci Intelligence",
+    "homeLabel": "KeyOnDuty home",
+    "navLabel": "Main",
+    "nav": {
+      "howItWorks": "How it works",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "contact": "Contact"
+    },
+    "cta": {
+      "contact": "Contact us",
+      "launchAlerts": "Get launch alerts",
+      "launchAlertsHint": "(opens the Vinci Intelligence website)",
+      "howItWorks": "See how it works",
+      "pricing": "See pricing",
+      "whoItsFor": "See what it handles",
+      "faq": "Read all questions"
+    },
+    "language": {
+      "label": "Language",
+      "en": "English",
+      "es": "Español"
+    },
+    "sampleBadge": "Sample",
+    "footer": {
+      "tagline": "Your rentals' maintenance line, answered day and night by call or text.",
+      "productOf": "A Vinci Intelligence product",
+      "legalHeading": "Legal",
+      "companyHeading": "Product",
+      "contactHeading": "Contact",
+      "links": {
+        "terms": "Terms",
+        "privacy": "Privacy",
+        "smsTerms": "SMS Terms",
+        "acceptableUse": "Acceptable Use",
+        "smsOptIn": "SMS opt-in",
+        "dataDeletion": "Data deletion",
+        "contact": "Contact",
+        "howItWorks": "How it works",
+        "whoItsFor": "Who it's for",
+        "pricing": "Pricing",
+        "faq": "FAQ"
+      },
+      "support": "Support",
+      "phone": "Phone",
+      "privacyChoices": "Your privacy choices",
+      "copyright": "© {year} Vinci Intelligence LLC. All rights reserved."
+    },
+    "cookie": {
+      "label": "Cookie notice",
+      "text": "This site uses only the cookies it needs to work and to remember this choice. We do not use advertising cookies or sell your information. Global Privacy Control signals are honored as an opt-out.",
+      "gpc": "Your browser sends Global Privacy Control, so you are opted out of any non-essential cookies.",
+      "ok": "OK",
+      "optOut": "Opt out of non-essential cookies",
+      "more": "Privacy Policy"
+    },
+    "status": "Launching soon"
+  },
+  "meta": {
+    "home": {
+      "title": "KeyOnDuty | 24/7 maintenance line for landlords and small property managers",
+      "description": "Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, dispatches your own vendor and keeps you and the tenant updated by text."
+    },
+    "howItWorks": {
+      "title": "How it works | KeyOnDuty",
+      "description": "Give tenants one number. The AI sorts every request, separates emergencies from routine repairs, tells callers to call 911 first when lives are at risk and gets your own vendor on the job."
+    },
+    "pricing": {
+      "title": "Pricing | KeyOnDuty",
+      "description": "KeyOnDuty: starting at USD {price}/month (up to {doors} doors). Billed monthly, no setup fee, 14-day money-back guarantee, cancel anytime. Launching soon."
+    },
+    "whoItsFor": {
+      "title": "Who it's for | KeyOnDuty",
+      "description": "For independent landlords and small property managers with a few units up to about {doors} doors who still get tenant maintenance calls at night, on weekends and while traveling."
+    },
+    "faq": {
+      "title": "FAQ | KeyOnDuty",
+      "description": "Answers about KeyOnDuty: how tenants reach it, English and Spanish, AI disclosure and call recording, the 911 limit, your own vendors, pricing, the 14-day money-back guarantee and the launch."
+    },
+    "contact": {
+      "title": "Contact us | KeyOnDuty",
+      "description": "Questions about KeyOnDuty? Send us a message or email support. Privacy requests go to our privacy mailbox."
+    },
+    "smsOptIn": {
+      "title": "KeyOnDuty Alerts SMS opt-in | KeyOnDuty",
+      "description": "Opt in to KeyOnDuty Alerts, account text messages for landlords and property managers who use KeyOnDuty. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out."
+    },
+    "notFound": {
+      "title": "Page not found | KeyOnDuty",
+      "description": "The page you are looking for does not exist."
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "24/7 maintenance line for landlords and small property managers",
+      "h1": "Your rentals' maintenance line, answered day and night by call or text.",
+      "sub": "Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, dispatches your own vendor and keeps you and the tenant updated by text.",
+      "statusText": "KeyOnDuty is not available to buy yet. Get launch alerts or ask us anything.",
+      "trust": [
+        "14-day money-back guarantee",
+        "Cancel anytime",
+        "No setup fee",
+        "A Vinci Intelligence product"
+      ],
+      "imageAlt": "A phone glowing on a nightstand next to a set of house keys, with a rental duplex at night outside the window",
+      "sampleCard": {
+        "label": "Sample maintenance request",
+        "lines": [
+          {
+            "title": "Tenant call",
+            "detail": "Unit 4B · 2:14 AM"
+          },
+          {
+            "title": "AI answered",
+            "detail": "Water leak under the sink",
+            "tag": "Urgent"
+          },
+          {
+            "title": "Plumber dispatched",
+            "detail": "You and the tenant were texted"
+          }
+        ]
+      }
+    },
+    "product": {
+      "eyebrow": "The problem",
+      "title": "Maintenance emergencies don't keep office hours",
+      "paragraphs": [
+        "Maintenance emergencies arrive by phone, at any hour. A leak nobody answers at 2 a.m. becomes a ruined unit by morning. Human answering services are expensive, and the AI answering built into big property software only comes with the full software package.",
+        "KeyOnDuty gives your tenants one number for maintenance, by call or text, day and night. The AI identifies itself as an assistant answering for your property, sorts emergencies from routine repairs and gets your own vendor on the job."
+      ]
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "Three steps from a tenant's call to your vendor"
+    },
+    "whatYouGet": {
+      "eyebrow": "What you get",
+      "title": "Everything in one monthly plan",
+      "items": [
+        "A maintenance line answered 24/7 by call and text",
+        "Emergency triage with a 911-first script for life-safety situations",
+        "Dispatch to your own vendors, by trade",
+        "Text updates to you and the tenant, plus a log of every request",
+        "A phone app with notifications for every emergency"
+      ]
+    },
+    "handles": {
+      "eyebrow": "What it handles",
+      "title": "Emergencies and routine repairs",
+      "intro": "Emergencies (fire, gas, flooding, no heat) and routine repairs, dispatched to your own plumber, electrician or handyman. When lives are at risk, the AI tells the caller to call 911 first."
+    },
+    "sample": {
+      "eyebrow": "Sample call",
+      "title": "What a tenant call sounds like",
+      "intro": "An illustrative sample transcript, not a real tenant or a real call. It shows how the AI answers for your property, sorts the request and gets your vendor on the job.",
+      "property": "Property",
+      "propertyName": "[Your Property]",
+      "unit": "Unit",
+      "request": "Request",
+      "outcome": "Outcome",
+      "outcomes": {
+        "dispatched": "Plumber dispatched"
+      },
+      "urgency": {
+        "urgent": "Urgent",
+        "routine": "Routine"
+      },
+      "speakers": {
+        "agent": "AI assistant",
+        "caller": "Tenant"
+      },
+      "caption": "Sample data for illustration only."
+    },
+    "plans": {
+      "eyebrow": "Pricing",
+      "title": "One monthly plan, price in the open",
+      "intro": "Starting at USD {price}/month (up to {doors} doors). No setup fee and no long-term contract."
+    },
+    "guarantee": {
+      "eyebrow": "Guarantee",
+      "title": "14-day money-back guarantee",
+      "text": "If KeyOnDuty is not right for your rentals, ask for your money back within 14 days. Cancel anytime from your account. The full policy is in our [Terms](/terms)."
+    },
+    "compliance": {
+      "eyebrow": "Good to know",
+      "title": "Clear about what it is, and what it isn't",
+      "intro": "These rules are part of how KeyOnDuty works, not left to chance.",
+      "link": "Read more in the FAQ"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Common questions"
+    },
+    "contactCta": {
+      "title": "Questions about KeyOnDuty?",
+      "text": "KeyOnDuty is launching soon. Ask us anything about it, or get launch alerts so you hear when it's ready."
+    }
+  },
+  "shared": {
+    "steps": [
+      {
+        "title": "Give tenants one number",
+        "text": "Share your KeyOnDuty number for maintenance calls and texts, or forward the number they already use. No software to learn."
+      },
+      {
+        "title": "The AI sorts every request",
+        "text": "It asks the right questions, separates emergencies (fire, gas, flooding, no heat) from routine repairs, and in any situation with risk to life tells the caller to call 911 first."
+      },
+      {
+        "title": "Your vendor gets the job",
+        "text": "KeyOnDuty contacts the plumber, electrician or handyman you chose for that kind of problem, and texts you and the tenant every update."
+      }
+    ],
+    "compliance": [
+      {
+        "title": "Not an emergency service",
+        "text": "KeyOnDuty is not an emergency service. In any situation involving fire, gas or risk to life, the AI tells the caller to call 911."
+      },
+      {
+        "title": "Says it is an AI",
+        "text": "The AI identifies itself as an assistant answering for your property. Calls may be recorded, and callers are told so."
+      },
+      {
+        "title": "Your vendors, your choice",
+        "text": "Vendors are yours: KeyOnDuty contacts them, it does not supply them or guarantee their work."
+      },
+      {
+        "title": "Money-back guarantee",
+        "text": "14-day money-back guarantee. Cancel anytime from your account."
+      }
+    ],
+    "plans": {
+      "name": "KeyOnDuty",
+      "summary": "One plan for your rentals, billed monthly.",
+      "startingAt": "Starting at",
+      "currency": "USD",
+      "perMonth": "/month",
+      "doors": "Up to {doors} doors",
+      "status": "Shown for information. KeyOnDuty is not available to buy yet.",
+      "includesTitle": "What you get",
+      "includes": [
+        "A maintenance line answered 24/7 by call and text",
+        "Emergency triage with a 911-first script for life-safety situations",
+        "Dispatch to your own vendors, by trade",
+        "Text updates to you and the tenant, plus a log of every request",
+        "A phone app with notifications for every emergency"
+      ],
+      "note": "Billed monthly. No setup fee. 14-day money-back guarantee. Cancel anytime from your account."
+    },
+    "faq": [
+      {
+        "id": "how-tenants-reach",
+        "q": "How do tenants reach KeyOnDuty?",
+        "a": "Tenants call or text one number. Share your KeyOnDuty number for maintenance calls and texts, or forward the number they already use. No software to learn."
+      },
+      {
+        "id": "emergencies",
+        "q": "Is KeyOnDuty an emergency service?",
+        "a": "KeyOnDuty is not an emergency service. In any situation involving fire, gas or risk to life, the AI tells the caller to call 911. It separates emergencies (fire, gas, flooding, no heat) from routine repairs."
+      },
+      {
+        "id": "disclosure",
+        "q": "Does the AI say it is an AI?",
+        "a": "The AI identifies itself as an assistant answering for your property. Calls may be recorded, and callers are told so."
+      },
+      {
+        "id": "vendors",
+        "q": "Who does the repair work?",
+        "a": "Vendors are yours: KeyOnDuty contacts them, it does not supply them or guarantee their work. It contacts the plumber, electrician or handyman you chose for that kind of problem."
+      },
+      {
+        "id": "launch",
+        "q": "When can I use KeyOnDuty?",
+        "a": "KeyOnDuty is launching soon, and it is not available to buy yet. [Get launch alerts]({launchAlertsUrl}) to hear when it's ready, or [contact us](/contact) with any question."
+      }
+    ]
+  },
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "h1": "From a tenant's call to your vendor on the job",
+    "intro": "Tenants call or text one number, day or night. The AI sorts every request, and KeyOnDuty gets your own vendor on the job and keeps everyone updated by text.",
+    "stepsTitle": "The three steps",
+    "details": [
+      {
+        "title": "On every call and text",
+        "items": [
+          "The AI identifies itself as an assistant answering for your property.",
+          "Calls may be recorded, and callers are told so.",
+          "It answers in English and Spanish."
+        ]
+      },
+      {
+        "title": "Emergency or routine",
+        "items": [
+          "It asks the right questions to understand the problem.",
+          "It separates emergencies (fire, gas, flooding, no heat) from routine repairs."
+        ]
+      },
+      {
+        "title": "911 first",
+        "items": [
+          "In any situation with risk to life, the AI tells the caller to call 911 first.",
+          "KeyOnDuty is not an emergency service."
+        ]
+      },
+      {
+        "title": "Your vendor gets the job",
+        "items": [
+          "KeyOnDuty contacts the plumber, electrician or handyman you chose for that kind of problem.",
+          "Vendors are yours: KeyOnDuty contacts them, it does not supply them or guarantee their work."
+        ]
+      },
+      {
+        "title": "Everyone stays updated",
+        "items": [
+          "Text updates to you and the tenant, plus a log of every request.",
+          "A phone app with notifications for every emergency."
+        ]
+      },
+      {
+        "title": "Setting it up",
+        "items": [
+          "Share your KeyOnDuty number for maintenance calls and texts, or forward the number tenants already use.",
+          "No software to learn."
+        ]
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "h1": "Simple monthly pricing",
+    "intro": "One plan, starting at USD {price}/month (up to {doors} doors). KeyOnDuty is launching soon: the price is shown for information.",
+    "tableCaption": "KeyOnDuty pricing",
+    "detailsTitle": "How billing works",
+    "details": [
+      "Billed monthly. There is no setup fee.",
+      "Prices exclude applicable taxes.",
+      "There is no free trial: KeyOnDuty comes with a 14-day money-back guarantee instead.",
+      "Cancel anytime from your account.",
+      "See our [Terms](/terms) for the full policy."
+    ],
+    "questions": {
+      "title": "Questions? Contact us",
+      "text": "Want to know whether KeyOnDuty fits your rentals? Send us a message, or get launch alerts."
+    }
+  },
+  "whoItsFor": {
+    "eyebrow": "Who it's for",
+    "h1": "For landlords and small property managers",
+    "intro": "Independent landlords and small property managers with a few units up to about 150 doors who don't have a staffed maintenance line and still get tenant calls at night, on weekends and while traveling.",
+    "handlesTitle": "What it handles",
+    "handlesIntro": "Emergencies and routine repairs, dispatched to your own plumber, electrician or handyman.",
+    "kinds": {
+      "emergency": "Emergency",
+      "either": "Emergency or routine",
+      "routine": "Routine"
+    },
+    "items": {
+      "leak": {
+        "name": "Leaks and flooding",
+        "kind": "emergency",
+        "text": "Flooding is treated as an emergency. The AI asks the right questions, and KeyOnDuty contacts the plumber you chose.",
+        "imageAlt": "Water dripping from a pipe joint under a kitchen sink onto the cabinet floor"
+      },
+      "heat": {
+        "name": "No heat",
+        "kind": "emergency",
+        "text": "No heat is treated as an emergency. KeyOnDuty contacts the vendor you chose for that kind of problem.",
+        "imageAlt": "A wall thermostat with a blank display next to a frosted window in winter"
+      },
+      "power": {
+        "name": "Electrical problems",
+        "kind": "either",
+        "text": "The AI asks the right questions to tell an emergency from a routine repair. With any risk to life, such as fire, it tells the caller to call 911 first.",
+        "imageAlt": "A flashlight beam on an open breaker panel in a dark hallway"
+      },
+      "repair": {
+        "name": "Routine repairs",
+        "kind": "routine",
+        "text": "Everyday repairs go to the handyman you chose, with text updates to you and the tenant and a log of every request.",
+        "imageAlt": "Gloved hands tightening a kitchen cabinet hinge with a screwdriver"
+      }
+    },
+    "lifeSafety": {
+      "title": "Fire, gas or risk to life: 911 first",
+      "text": "KeyOnDuty is not an emergency service. In any situation involving fire, gas or risk to life, the AI tells the caller to call 911."
+    },
+    "fitTitle": "A good fit if you",
+    "fit": [
+      "Own or manage a few units, up to about {doors} doors.",
+      "Don't have a staffed maintenance line.",
+      "Still get tenant calls at night, on weekends and while traveling.",
+      "Have your own plumber, electrician or handyman to call."
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "h1": "Frequently asked questions",
+    "intro": "Answers about KeyOnDuty, tenants, vendors and pricing. Anything else? [Contact us](/contact).",
+    "more": [
+      {
+        "id": "spanish",
+        "q": "Does it answer in Spanish?",
+        "a": "Yes. The AI answers in English and Spanish."
+      },
+      {
+        "id": "recording",
+        "q": "Are calls recorded?",
+        "a": "Calls may be recorded, and callers are told so. The AI identifies itself as an assistant answering for your property."
+      },
+      {
+        "id": "routine",
+        "q": "What happens with routine requests?",
+        "a": "The AI asks the right questions and separates routine repairs from emergencies. KeyOnDuty contacts the vendor you chose for that kind of problem and texts you and the tenant every update. Every request is logged."
+      },
+      {
+        "id": "updates",
+        "q": "How will I know what's happening?",
+        "a": "You get text updates and a log of every request, plus a phone app with notifications for every emergency."
+      },
+      {
+        "id": "price",
+        "q": "How much does it cost?",
+        "a": "Starting at USD {price}/month for up to {doors} doors, billed monthly, with no setup fee. See [Pricing](/pricing)."
+      },
+      {
+        "id": "free-trial",
+        "q": "Is there a free trial?",
+        "a": "No. KeyOnDuty comes with a 14-day money-back guarantee instead."
+      },
+      {
+        "id": "guarantee",
+        "q": "Can I cancel?",
+        "a": "Yes. 14-day money-back guarantee. Cancel anytime from your account. See our [Terms](/terms)."
+      },
+      {
+        "id": "alerts",
+        "q": "Will I get text messages about my rentals?",
+        "a": "Only if you opt in to {smsProgram}: account text messages for landlords and property managers, such as new maintenance requests, emergency requests, vendor updates and a daily summary. Opting in is optional: see the [SMS opt-in page](/sms-opt-in) and our [SMS Terms](/sms-terms)."
+      },
+      {
+        "id": "tenant-data",
+        "q": "What happens to my tenants' information?",
+        "a": "Tenant and vendor information is processed on your behalf to handle maintenance requests and keep everyone updated. We never sell it. See our [Privacy Policy](/privacy)."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "h1": "Contact us",
+    "intro": "Questions about KeyOnDuty, pricing or the launch? Send us a message and we will reply by email.",
+    "aside": {
+      "title": "Other ways to reach us",
+      "support": "Support: {supportEmail}",
+      "privacy": "Privacy and data requests: {privacyEmail}",
+      "phone": "Phone (U.S.): {supportPhone}",
+      "address": "Mailing address",
+      "replyTime": "We reply by email."
+    },
+    "form": {
+      "name": "Your name",
+      "email": "Email",
+      "company": "Company (optional)",
+      "phone": "Phone (optional)",
+      "phoneHint": "Only used to reply to this message.",
+      "topic": "What is this about?",
+      "topics": {
+        "sales": "Pricing and launch",
+        "support": "Help with my account",
+        "privacy": "Privacy or data request",
+        "partnership": "Partnership",
+        "other": "Something else"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Tell us about your rentals and what you need.",
+      "honeypot": "Leave this field empty",
+      "submit": "Send message",
+      "privacyNote": "We use this information only to reply to you. See our [Privacy Policy](/privacy)."
+    },
+    "states": {
+      "sending": "Sending…",
+      "success": {
+        "h2": "Thanks, we got your message.",
+        "text": "We will reply to {email} by email."
+      },
+      "errors": {
+        "name": "Please enter your name.",
+        "email": "Please enter a valid email address.",
+        "message": "Please tell us a little more (at least 10 characters).",
+        "phone": "Please enter a valid U.S. phone number or leave it empty.",
+        "invalid": "Please check the highlighted fields and try again.",
+        "rateLimited": "You have sent several messages in a short time. Please wait a few minutes, or email {supportEmail}.",
+        "server": "Something went wrong on our side. Please try again, or email {supportEmail}."
+      }
+    }
+  },
+  "smsOptIn": {
+    "eyebrow": "KeyOnDuty Alerts",
+    "h1": "Opt in to KeyOnDuty Alerts text messages",
+    "intro": "KeyOnDuty Alerts are account text messages from Vinci Intelligence LLC for landlords and property managers who use KeyOnDuty: new maintenance requests, emergency requests, vendor updates and a daily summary. Opting in is optional and is not required to use the product.",
+    "programTitle": "About the program",
+    "program": [
+      "Program: KeyOnDuty Alerts, by Vinci Intelligence LLC (KeyOnDuty).",
+      "Messages: account alerts about your rentals, such as new maintenance requests, emergency requests, vendor updates and a daily summary.",
+      "Sent only to the landlord or property manager who opts in.",
+      "Message frequency varies.",
+      "Msg & data rates may apply.",
+      "Reply HELP for help, STOP to opt out.",
+      "Consent is not a condition of purchase."
+    ],
+    "form": {
+      "phone": "Mobile phone number (U.S.)",
+      "phoneHint": "10-digit U.S. number, for example (555) 123-4567.",
+      "email": "Email (optional)",
+      "submit": "Opt in to text messages",
+      "submitHint": "Check the box above to continue.",
+      "links": "Read the [SMS Terms](/sms-terms) and the [Privacy Policy](/privacy)."
+    },
+    "states": {
+      "sending": "Sending…",
+      "success": {
+        "h2": "You are opted in to KeyOnDuty Alerts.",
+        "text": "We recorded your consent for {phone}. Message frequency varies. Msg & data rates may apply. Reply STOP at any time to opt out, or HELP for help."
+      },
+      "errors": {
+        "phone": "Please enter a valid 10-digit U.S. mobile number.",
+        "email": "Please enter a valid email address or leave it empty.",
+        "consent": "Please check the box to give your consent.",
+        "invalid": "Please check the fields and try again.",
+        "rateLimited": "Too many attempts in a short time. Please wait a few minutes and try again.",
+        "server": "Something went wrong on our side. Please try again, or email {supportEmail}."
+      }
+    },
+    "samplesTitle": "Sample messages",
+    "samples": [
+      "KeyOnDuty Alerts: New maintenance request at [Property], [Unit]: [issue]. Details in the app. Reply HELP for help, STOP to opt out.",
+      "KeyOnDuty Alerts: EMERGENCY at [Property], [Unit]: [issue]. [Vendor] is being contacted now. Details in the app. Reply STOP to opt out.",
+      "KeyOnDuty Alerts: [Vendor] confirmed the job at [Property], [Unit], ETA [time]. Reply STOP to opt out.",
+      "KeyOnDuty Alerts: Today [Property] had [N] requests, [N] emergencies. Summary in the app. Reply STOP to opt out."
+    ]
+  },
+  "notFound": {
+    "h1": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "home": "Go to the home page",
+    "contact": "Contact us"
+  },
+  "legal": {
+    "updatedLabel": "Last updated: {date}",
+    "translationNotice": "This is a translation provided for convenience. If there is any difference, the English version prevails."
+  }
+}

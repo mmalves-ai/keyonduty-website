@@ -1,0 +1,42 @@
+{
+  "name": "keyonduty-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public website of KeyOnDuty, the 24/7 maintenance line for landlords and small property managers (Vinci Intelligence LLC). Vue 3 + Vite, prerendered with vite-ssg.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite-ssg build && node scripts/seo-files.mjs && node scripts/check-dist.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . && prettier --check .",
+    "lint:fix": "eslint . --fix && prettier --write .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@unhead/vue": "^3.5.5",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "beasties": "^0.5.7",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.1",
+    "vite-ssg": "^29.0.0",
+    "vitest": "^5.1.2"
+  }
+}

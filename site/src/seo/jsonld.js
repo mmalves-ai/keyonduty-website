@@ -1,0 +1,71 @@
+// JSON-LD builders. Organization is added on every page (App.vue); Product
+// with its one monthly Offer (starting price, information only) on the home and
+// pricing pages. Coming soon: the Offer carries no availability (not even
+// PreOrder). No ratings or reviews anywhere (brief rule: no invented ratings).
+import { CURRENCY, PLAN } from '@shared/plans.js'
+import { siteConfig } from '../../site.config.js'
+
+export function organizationJsonLd(config = siteConfig) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: config.legalName,
+    url: config.vinciUrl,
+    logo: `${config.siteUrl}/brand/logo-mark.png`,
+    email: config.supportEmail,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: config.address.street,
+      addressLocality: config.address.city,
+      addressRegion: config.address.region,
+      postalCode: config.address.postalCode,
+      addressCountry: config.address.country,
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: config.supportEmail,
+        ...(config.supportPhone ? { telephone: config.supportPhone } : {}),
+        areaServed: 'US',
+        availableLanguage: ['English', 'Spanish'],
+      },
+    ],
+  }
+}
+
+/**
+ * Product with one monthly Offer (starting price from shared/plans.js).
+ * @param {{ description: string, url: string, pricingUrl: string, config?: object }} opts
+ */
+export function productJsonLd({ description, url, pricingUrl, config = siteConfig }) {
+  const price = String(PLAN.priceUsd)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: config.siteName,
+    description,
+    url,
+    image: `${config.siteUrl}/og/og-default.png`,
+    brand: { '@type': 'Brand', name: config.siteName },
+    manufacturer: { '@type': 'Organization', name: config.legalName, url: config.vinciUrl },
+    category: '24/7 maintenance line',
+    offers: [
+      {
+        '@type': 'Offer',
+        name: config.siteName,
+        price,
+        priceCurrency: CURRENCY,
+        url: pricingUrl,
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price,
+          minPrice: price,
+          priceCurrency: CURRENCY,
+          unitCode: 'MON',
+          referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+        },
+      },
+    ],
+  }
+}
