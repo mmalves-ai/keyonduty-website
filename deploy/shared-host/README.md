@@ -3,8 +3,7 @@
 **Status: live at https://keyonduty.com since 12 Dec 2026** (Let's Encrypt via `vinci-site cert`; SES e-mail on; push to `main` = autodeploy). Done once: the folder `/var/www/html/keyonduty` exists
 (owned by `vinci`), root added the zone `keyonduty.com` to the helper, DNS `A` records point here,
 the SES identity `keyonduty.com` is verified (sa-east-1, production access, DKIM, MAIL FROM
-`mail.keyonduty.com`) and Cloudflare Email Routing (MX) receives `support@` / `privacy@`. Still to
-do: the "First installation" below, in order.
+`mail.keyonduty.com`) and Cloudflare Email Routing (MX) receives `support@` / `privacy@`.
 
 The server hosts other sites, among them leadtocall60.com (folder `/var/www/html/leadtocall`,
 ports 3021/3421, PM2 apps `l2c-*`, variables `L2C_*`) and vinci-intelligence.com (folder
