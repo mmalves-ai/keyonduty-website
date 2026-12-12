@@ -5,7 +5,7 @@ script without .py) and runs it with the same site shape the helper keeps in its
     python3 -I deploy/apache/check_bodies.py        exit 0 = every body accepted
 
 It also checks properties the body must keep (API proxy to 127.0.0.1:3032, 404 page, prerendered
-routes, cache and security headers, a CSP without third parties, an unconditional mod_remoteip
+routes, cache and security headers, a CSP whose only third parties are the Google Analytics hosts, an unconditional mod_remoteip
 block) so an edit cannot silently drop them, and that the validator refuses the body for a site
 without port 3032.
 """
@@ -49,13 +49,25 @@ def load_helper():
     return module
 
 
+# The only third parties the CSP may name: what gtag.js (Google Analytics 4) needs, per directive.
+_GA_COLLECT = {'https://*.google-analytics.com', 'https://www.googletagmanager.com'}
+CSP_THIRD_PARTIES = {
+    'script-src': {'https://www.googletagmanager.com'},
+    'connect-src': _GA_COLLECT | {'https://*.analytics.google.com'},
+    'img-src': _GA_COLLECT,
+}
+
+
 def check_csp(body):
     m = re.search(r'Content-Security-Policy "([^"]+)"', body)
     if not m:
         raise AssertionError('no Content-Security-Policy header')
-    hosts = re.findall(r'(?:https?:|wss?:)//\S+|\*\.\S+', m.group(1))
-    if hosts:
-        raise AssertionError(f'CSP allows third parties: {hosts}')
+    for directive in m.group(1).split(';'):
+        name, *sources = directive.split()
+        hosts = [s for s in sources if re.match(r'(?:https?:|wss?:)//|\*', s)]
+        extra = sorted(set(hosts) - CSP_THIRD_PARTIES.get(name, set()))
+        if extra or len(hosts) != len(set(hosts)):
+            raise AssertionError(f'CSP {name} allows third parties beyond Google Analytics: {extra or hosts}')
     if "default-src 'self'" not in m.group(1) or "frame-ancestors 'none'" not in m.group(1):
         raise AssertionError("CSP needs default-src 'self' and frame-ancestors 'none'")
 

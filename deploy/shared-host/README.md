@@ -1,9 +1,10 @@
 # keyonduty.com on the shared server (srv1325093, 147.93.15.35)
 
-**Status (12 Dec 2026): not yet live.** DNS `A` records already point here, the SES identity
-`keyonduty.com` is verified (sa-east-1, DKIM, MAIL FROM `mail.keyonduty.com`) and Cloudflare Email
-Routing receives `support@` / `privacy@`. Still to do, in order: root adds the zone (below), first
-installation, Deploy Key, first deployment, Apache + certificate, SES keys in `api/.env`.
+**Status (12 Dec 2026): not yet live.** Already done: the folder `/var/www/html/keyonduty` exists
+(owned by `vinci`), root added the zone `keyonduty.com` to the helper, DNS `A` records point here,
+the SES identity `keyonduty.com` is verified (sa-east-1, production access, DKIM, MAIL FROM
+`mail.keyonduty.com`) and Cloudflare Email Routing (MX) receives `support@` / `privacy@`. Still to
+do: the "First installation" below, in order.
 
 The server hosts other sites, among them leadtocall60.com (folder `/var/www/html/leadtocall`,
 ports 3021/3421, PM2 apps `l2c-*`, variables `L2C_*`) and vinci-intelligence.com (folder
@@ -20,11 +21,12 @@ all under `/var/www/html/keyonduty`), and shares only Apache (through the root h
   shared/      700  shared/ of the repo (plans, sample data), imported by the API at runtime
   runtime/     700  node (v24), mariadb (11.8), pm2: nothing global is used
   data/        700  MariaDB datadir
-  etc/         700  my.cnf, github_deploy_key (+ .pub), known_hosts.github, test-db.env, build.env,
-                    crontab.bak (crontab before install.sh last changed it)
+  etc/         700  my.cnf, test-db.env, build.env, crontab.bak (crontab before install.sh last
+                    changed it); only if switched to SSH: repo-url, github_deploy_key (+ .pub),
+                    known_hosts.github
   run/         700  PM2_HOME (run/pm2), MariaDB socket/pid, deploy state (run/deploy)
   logs/        700  PM2 out/err (pm2-logrotate: 10 MB x 14, gzip); autodeploy.log, boot.log,
-                    mariadb.err.log, mariadb-install-db.log (autodeploy.sh: 10 MB -> <name>.1.gz)
+                    mariadb.err.log, mariadb-install-db.log, retention.log (autodeploy.sh: 10 MB -> <name>.1.gz)
   bin/         700  env.sh, ecosystem.config.cjs, boot.sh, autodeploy.sh, notify.mjs, install.sh
   src/         700  clone of the repository used for tests and builds (autodeploy)
   tmp/         700  TMPDIR of every command of this project
@@ -41,14 +43,19 @@ Databases: `kod_site` (user `kod_site`, password in `api/.env`) and `kod_site_te
 `kod_site_test`, password in `etc/test-db.env`, used only by the autodeploy test gate).
 OS user `vinci` reaches MariaDB as admin through unix_socket (no password exists).
 
-Crontab of vinci (only these two lines belong to this project; the others are left alone):
+Crontab of vinci (only these three lines belong to this project; the others are left alone):
 
 ```
 @reboot /var/www/html/keyonduty/bin/boot.sh
 * * * * * /var/www/html/keyonduty/bin/autodeploy.sh >/dev/null 2>&1
+17 4 * * * /bin/bash -c '. /var/www/html/keyonduty/bin/env.sh && cd "$KOD_BASE/api" && date -u && exec flock -n "$KOD_BASE/run/retention.lock" node scripts/retention.js' >>/var/www/html/keyonduty/logs/retention.log 2>&1
 ```
 
 `boot.sh` starts the apps from `bin/ecosystem.config.cjs` in a clean environment (no `pm2 save`).
+The daily line (04:17 server time) is the retention job that enforces the periods stated in the
+Privacy Policy: it deletes contact messages older than `RETENTION_CONTACT_MONTHS` (24) and SMS
+consent records revoked more than `RETENTION_SMS_CONSENT_YEARS` (5) years ago (`api/.env`); output
+goes to `logs/retention.log` (rotated by `autodeploy.sh`).
 
 ## Files of this kit
 
@@ -67,23 +74,58 @@ Crontab of vinci (only these two lines belong to this project; the others are le
 
 ## First installation (as vinci)
 
-Once, as root: allow the zone in the helper (proof of ownership; `add-domain` refuses otherwise):
+Already in place: `/var/www/html/keyonduty` (owned by `vinci`), `keyonduty.com` in
+`/etc/vinci-site/zones`, DNS `A` records to 147.93.15.35, Cloudflare MX, SES identity verified
+with production access, and `main` pushed to the public GitHub repository. Then, as `vinci`:
 
 ```bash
-grep -qx keyonduty.com /etc/vinci-site/zones || echo keyonduty.com >> /etc/vinci-site/zones
-```
+# 1. Register the site with the root helper (accepts the existing folder owned by vinci).
+sudo vinci-site create keyonduty keyonduty
 
-Then, as vinci: `sudo vinci-site create keyonduty keyonduty` (folder `/var/www/html/keyonduty`,
-owned by vinci) and:
-
-```bash
+# 2. Clone main anonymously over HTTPS (public repository: no key, no token, no prompt).
 cd /var/www/html/keyonduty
-GIT_SSH_COMMAND="ssh -F /dev/null -i etc/github_deploy_key -o IdentitiesOnly=yes \
-  -o UserKnownHostsFile=etc/known_hosts.github -o StrictHostKeyChecking=yes" \
-  git clone git@github.com:mmalves-ai/keyonduty-website.git src     # if src/ is empty
+GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git -c credential.helper= -c core.hooksPath=/dev/null \
+  clone https://github.com/mmalves-ai/keyonduty-website.git src
+
+# 3. Bootstrap: folder tree, Node 24, MariaDB 11.8, PM2, databases, api/.env, crontab lines.
 bash src/deploy/shared-host/install.sh
-bin/autodeploy.sh --force                                              # first deployment
+
+# 4. First deployment: site tests + build, API tests, API release (migrations on the empty
+#    database, health check) and `vinci-site publish keyonduty` (the site is registered since step
+#    1; no vhost yet, so nothing is public). Expect "result":"ok".
+bin/autodeploy.sh --force
+cat run/deploy/status.json; tail -n 20 logs/autodeploy.log
+
+# 5. Domains (first = canonical, www 301s to it) and 6. the API port the vhost proxies to.
+sudo vinci-site add-domain keyonduty keyonduty.com
+sudo vinci-site add-domain keyonduty www.keyonduty.com
+sudo vinci-site add-port keyonduty 3032
+
+# 7. Publish the current site/dist (already done by step 4; harmless, and confirms it).
+sudo vinci-site publish keyonduty
+
+# 8. Validate, then apply the vhost body (apply refuses until something is published).
+sudo vinci-site check keyonduty < src/deploy/apache/keyonduty.body.conf
+sudo vinci-site apply keyonduty < src/deploy/apache/keyonduty.body.conf
+
+# 9. Certificate (Let's Encrypt; DNS already points here), then check.
+sudo vinci-site cert keyonduty
+sudo vinci-site show keyonduty
+curl -sI https://keyonduty.com/ | head -n1; curl -s https://keyonduty.com/api/health
 ```
+
+10. **SES keys**: put them in `api/.env` and restart the API (see "E-mail" below):
+    `EMAIL_PROVIDER=ses`, `AWS_ACCESS_KEY_ID=...`, `AWS_SECRET_ACCESS_KEY=...`, then
+    `(cd api && npm run ses:check)` and `pm2 restart kod-site-api`; `/api/health` then shows
+    `"email":"ses"`.
+
+Notes:
+
+- install.sh appends the three crontab lines at its very end, so the every-minute run may start the
+  first deployment before step 4; `--force` then waits for it (lock) and deploys again. Harmless.
+- If `check`/`apply` fails on `RemoteIPHeader`, `mod_remoteip` is not enabled yet: run
+  `sudo vinci-site enable-module remoteip` once and repeat step 8.
+- If step 4 fails, `run/deploy/last-run.log` has the full output; fix, push, or re-run `--force`.
 
 `install.sh` creates the folder tree and permissions, downloads Node 24 (nodejs.org) and MariaDB
 11.8 (archive.mariadb.org bintar), each checked against a checksum list whose release signature is
@@ -93,10 +135,10 @@ initialises MariaDB with unix_socket auth, starts `kod-mariadb` under the projec
 databases and users with random passwords, writes `api/.env` (from `api/.env.example`; generated
 `ENCRYPTION_KEY` and `IP_HASH_SALT`; `EMAIL_PROVIDER=log`, `AWS_REGION=sa-east-1`, the
 keyonduty.com sender and inboxes), `etc/test-db.env` and `etc/build.env`
-(all 600), installs pm2-logrotate and appends the two crontab lines (it stops if `crontab -l` fails
+(all 600), installs pm2-logrotate and appends the three crontab lines (it stops if `crontab -l` fails
 for any reason other than "no crontab", and saves the previous crontab in `etc/crontab.bak`).
-Re-running it is safe: it never
-regenerates an existing secret, `.env`, database or key.
+Nothing is installed globally and no shell variable is shared with the other sites. Re-running it
+is safe: it never regenerates an existing secret, `.env`, database or key.
 
 ## Day to day (as vinci)
 
@@ -114,10 +156,31 @@ Never run the global `/usr/local/bin/pm2`, `sudo pm2`, or anything in
 
 ## Continuous deployment: push to main = live
 
-The repository is private. The server reads it over SSH with a **read-only Deploy Key** of this
-repository only (GitHub > repo Settings > Deploy keys, "Allow write access" off):
-`etc/github_deploy_key` (+ `.pub`), with GitHub's host key pinned in `etc/known_hosts.github`
-(ED25519 `SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU`). Nothing goes in `~/.ssh`.
+### Repository access
+
+The repository is **public**: the server reads
+`https://github.com/mmalves-ai/keyonduty-website.git` anonymously over HTTPS, with
+`GIT_TERMINAL_PROMPT=0`, no credential helper (`-c credential.helper=`), no user or system git
+config, `core.hooksPath=/dev/null` and timeouts. There is no deploy key, token or password
+anywhere.
+
+If the repository is made **private** later, switch the server to SSH with a read-only Deploy Key
+*before* changing the visibility (otherwise deployments stop with "cannot read main" until then):
+
+```bash
+cd /var/www/html/keyonduty
+KOD_REPO_URL=git@github.com:mmalves-ai/keyonduty-website.git bash bin/install.sh
+#   writes etc/repo-url (read by autodeploy.sh), generates etc/github_deploy_key (+ .pub) and pins
+#   GitHub's host key in etc/known_hosts.github (ED25519 SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU)
+cat etc/github_deploy_key.pub   # GitHub > repo Settings > Deploy keys, "Allow write access" off
+bin/autodeploy.sh --force       # proves the SSH read works; then make the repository private
+```
+
+Nothing goes in `~/.ssh`. To go back to anonymous HTTPS:
+`KOD_REPO_URL=https://github.com/mmalves-ai/keyonduty-website.git bash bin/install.sh` (or delete
+`etc/repo-url`). `deploy.sh status` shows which URL the server uses.
+
+### What each run does
 
 `bin/autodeploy.sh` runs every minute (clean `env -i` environment, `flock`, one `git ls-remote`
 while `main` has not moved). When `main` has a new commit it:

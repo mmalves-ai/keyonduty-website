@@ -13,7 +13,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { PLAN, REFUND_WINDOW_DAYS } from '@shared/plans.js'
 import en from '../content/en.json'
-import { formatUsPhone, siteConfig } from '../../site.config.js'
+import { formatUsPhone, launchAlertsUrl, siteConfig } from '../../site.config.js'
 import {
   DEFAULT_LOCALE,
   LOCALES,
@@ -89,6 +89,11 @@ function lookup(source, key) {
   return node
 }
 
+/** Facts that depend on the locale (the launch-alert form in the page's language). */
+function localeParams(locale) {
+  return { launchAlertsUrl: launchAlertsUrl(siteConfig.vinciUrl, locale) }
+}
+
 export function interpolate(text, params) {
   if (typeof text !== 'string') return text
   const all = { ...GLOBAL_PARAMS, ...params }
@@ -97,11 +102,13 @@ export function interpolate(text, params) {
   )
 }
 
-function deepInterpolate(value) {
-  if (typeof value === 'string') return interpolate(value)
-  if (Array.isArray(value)) return value.map(deepInterpolate)
+function deepInterpolate(value, params) {
+  if (typeof value === 'string') return interpolate(value, params)
+  if (Array.isArray(value)) return value.map((v) => deepInterpolate(v, params))
   if (value && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, deepInterpolate(v)]))
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [k, deepInterpolate(v, params)]),
+    )
   }
   return value
 }
@@ -114,13 +121,13 @@ function rawValue(locale, key) {
 
 /** Raw value (string, array or object) for a key, English fallback, placeholders filled. */
 export function translateRaw(locale, key) {
-  return deepInterpolate(rawValue(locale, key))
+  return deepInterpolate(rawValue(locale, key), localeParams(locale))
 }
 
 /** String for a key. Missing keys return the key itself (and warn in dev). */
 export function translate(locale, key, params) {
   const value = rawValue(locale, key)
-  if (typeof value === 'string') return interpolate(value, params)
+  if (typeof value === 'string') return interpolate(value, { ...localeParams(locale), ...params })
   if (value === undefined && import.meta.env?.DEV) {
     console.warn(`[i18n] missing copy key "${key}" (${locale})`)
   }

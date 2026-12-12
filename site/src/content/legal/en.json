@@ -25,19 +25,19 @@
         "h2": "Plans, prices and payment",
         "paragraphs": [
           "The Service is offered as a monthly subscription starting at USD {price} per month for up to 150 doors (rental units), as described on our [Pricing](/pricing) page. There is no setup fee.",
-          "Payment is due when you subscribe and then monthly in advance on the same day of each month, charged to your payment method through our payment processor. **There is no free trial.** Prices do not include taxes, which are added where required. We may change prices with at least 30 days' notice by email; the new price applies from your next billing period after the notice."
+          "Payment is due when you subscribe and then monthly in advance on the same day of each month, charged to your payment method through our payment processor. Prices do not include taxes, which are added where required. We may change prices with at least 30 days' notice by email; the new price applies from your next billing period after the notice."
         ]
       },
       {
         "h2": "14-day money-back guarantee",
         "paragraphs": [
-          "If you are not satisfied, you may request a refund of your first payment within 14 days of your first subscription by using Request refund in Billing in your account. The refund is processed to your original payment method, no questions asked, and your subscription is canceled at the same time. The guarantee applies once per Customer, to the first payment only."
+          "If you are not satisfied, you may request a refund of your first monthly payment within 14 days of that payment, from your account or by email to {supportEmail}. The refund is made to your original payment method, no questions asked, and your subscription is canceled at the same time. The guarantee applies once per Customer, to the first monthly payment only."
         ]
       },
       {
         "h2": "Cancellation",
         "paragraphs": [
-          "Cancel anytime from your account, in Billing. Cancellation takes effect at the end of the current paid month and you will not be charged again. Apart from the 14-day money-back guarantee, payments already made are not refundable for partial months."
+          "Cancel anytime from your account. Cancellation takes effect at the end of the current paid month and you will not be charged again. Apart from the 14-day money-back guarantee, payments already made are not refundable for partial months."
         ]
       },
       {
@@ -143,7 +143,8 @@
         "list": [
           "Contact form: your name, email address, company, optional phone number, the topic you choose, your message, the page you sent it from, your browser user agent and a one-way hash of your IP address (for abuse prevention).",
           "SMS opt-in form: your mobile phone number, optional email address, and a record of your consent (the exact consent text and its version, date and time, IP address, browser user agent and the page URL).",
-          "Technical information: IP address, browser and device type, and pages visited, kept in server logs for security and troubleshooting."
+          "Technical information: IP address, browser and device type, and pages visited, kept in server logs for security and troubleshooting.",
+          "Analytics: unless you opt out, Google Analytics collects information about your visit: the pages you view and their titles, the page that referred you, approximate location derived from your IP address, browser and device type, screen size, language and the time of your visit, linked to a random identifier stored in cookies. See \"Cookies and Google Analytics\" below."
         ]
       },
       {
@@ -182,7 +183,7 @@
       {
         "h2": "How we share information",
         "paragraphs": [
-          "We do not sell personal information. We share it only with service providers that help us run the Site and the Service (hosting, telephone and text message delivery, voice, speech and AI processing, email delivery through Amazon SES and payment processing through Stripe), under contracts that limit their use of it; with the landlord or property manager whose property a request is about; with the vendor that landlord chose, limited to what the vendor needs for the job (such as the property, the unit, the problem and the tenant's contact details); when required by law; or as part of a merger, acquisition or sale of assets, with notice to you. This does not apply to mobile phone numbers, SMS opt-in data and consent, which are never shared except as described in \"Text messages (SMS)\" below."
+          "We do not sell personal information. We share it only with service providers that help us run the Site and the Service (hosting, site analytics through Google Analytics, provided by Google LLC, telephone and text message delivery, voice, speech and AI processing, email delivery through Amazon SES and payment processing through Stripe), under contracts that limit their use of it; with the landlord or property manager whose property a request is about; with the vendor that landlord chose, limited to what the vendor needs for the job (such as the property, the unit, the problem and the tenant's contact details); when required by law; or as part of a merger, acquisition or sale of assets, with notice to you. This does not apply to SMS opt-in data and consent, which are never shared except as described in \"Text messages (SMS)\" below; mobile phone numbers are never shared for marketing or promotional purposes."
         ]
       },
       {
@@ -193,9 +194,12 @@
         ]
       },
       {
-        "h2": "Cookies",
+        "h2": "Cookies and Google Analytics",
         "paragraphs": [
-          "The Site uses only cookies that are needed for it to work and to remember your cookie choice. It does not use advertising or analytics cookies. We honor Global Privacy Control signals as a request to opt out. You can review your choice with \"Your privacy choices\" in the footer."
+          "The Site uses cookies that are needed for it to work and to remember your cookie choice (kod_cookie_choice, kept for 12 months). It does not use advertising cookies.",
+          "We use Google Analytics 4, provided by Google LLC as our service provider (processor), to count visits and see which pages of the Site are useful. Google Analytics sets the first-party cookies _ga and _ga_<ID> (kept for up to 2 years) and collects the information described in \"Information we collect on the Site\". We do not use it for advertising: Google signals and ad personalization are turned off, and Google's advertising storage stays denied through Google Consent Mode.",
+          "Google Analytics loads only in your browser and only if you have not opted out. To opt out, choose \"Your privacy choices\" in the footer and then \"Opt out of analytics cookies\": Google Analytics stops and we delete its cookies from your browser. We honor Global Privacy Control signals as a request to opt out: when your browser sends one, Google Analytics does not load.",
+          "Google processes this information under its [Privacy Policy](https://policies.google.com/privacy) (see also [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites)). You can also block Google Analytics on every website with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout)."
         ]
       },
       {
@@ -245,7 +249,7 @@
       {
         "h2": "Program: KeyOnDuty Alerts",
         "paragraphs": [
-          "KeyOnDuty Alerts is a text message program of Vinci Intelligence LLC for landlords and property managers who use KeyOnDuty. You join it only by opting in on our [SMS opt-in page](/sms-opt-in) or in your account, with a checkbox that is unchecked by default. Consent is not a condition of purchase."
+          "KeyOnDuty Alerts is a text message program of Vinci Intelligence LLC for landlords and property managers who use KeyOnDuty. You join it only by opting in on our [SMS opt-in page](/sms-opt-in) or in your account, with a checkbox that is unchecked by default. When KeyOnDuty Alerts start, we will text you once to confirm; you are enrolled only after you reply YES. Consent is not a condition of purchase."
         ]
       },
       {
@@ -273,7 +277,7 @@
       {
         "h2": "Help and opt-out",
         "paragraphs": [
-          "Reply HELP for help, STOP to opt out. You can also reply STOPALL, UNSUBSCRIBE, CANCEL, END or QUIT to opt out. After you opt out, we send one message confirming it and no further messages. Reply START or UNSTOP to opt back in. Reply INFO for help."
+          "Reply HELP for help, STOP to opt out. You can also reply STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE or OPTOUT, or tell us by any other reasonable means, to opt out. After you opt out, we send one message confirming it and no further messages. Reply START or UNSTOP to opt back in. Reply INFO for help."
         ]
       },
       {
@@ -345,7 +349,7 @@
       {
         "h2": "Enforcement",
         "paragraphs": [
-          "We may investigate suspected violations and suspend or terminate accounts that break this policy, without refund where the violation is serious. Report abuse to {supportEmail}."
+          "We may investigate suspected violations and suspend or terminate accounts that break this policy, without refund where the violation is serious, apart from the 14-day money-back guarantee in our Terms. Report abuse to {supportEmail}."
         ]
       }
     ]

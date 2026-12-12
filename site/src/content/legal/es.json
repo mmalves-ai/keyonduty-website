@@ -25,19 +25,19 @@
         "h2": "Planes, precios y pago",
         "paragraphs": [
           "El Servicio se ofrece como suscripción mensual desde USD {price} al mes para hasta 150 unidades (unidades en alquiler), como se describe en nuestra página de [Precios](/pricing). No hay cargo de instalación.",
-          "El pago se cobra al suscribirse y luego mensualmente por adelantado, el mismo día de cada mes, en su método de pago a través de nuestro procesador de pagos. **No hay prueba gratuita.** Los precios no incluyen impuestos, que se agregan cuando corresponda. Podemos cambiar los precios con al menos 30 días de aviso por correo electrónico; el nuevo precio se aplica a partir de su siguiente período de facturación después del aviso."
+          "El pago se cobra al suscribirse y luego mensualmente por adelantado, el mismo día de cada mes, en su método de pago a través de nuestro procesador de pagos. Los precios no incluyen impuestos, que se agregan cuando corresponda. Podemos cambiar los precios con al menos 30 días de aviso por correo electrónico; el nuevo precio se aplica a partir de su siguiente período de facturación después del aviso."
         ]
       },
       {
         "h2": "Garantía de devolución de 14 días",
         "paragraphs": [
-          "Si no está satisfecho, puede pedir la devolución de su primer pago dentro de los 14 días posteriores a su primera suscripción con la opción Request refund (Solicitar devolución) en Facturación de su cuenta. La devolución se procesa a su método de pago original, sin preguntas, y su suscripción se cancela al mismo tiempo. La garantía se aplica una vez por Cliente y solo al primer pago."
+          "Si no está satisfecho, puede pedir la devolución de su primer pago mensual dentro de los 14 días posteriores a ese pago, desde su cuenta o por correo electrónico a {supportEmail}. La devolución se hace a su método de pago original, sin preguntas, y su suscripción se cancela al mismo tiempo. La garantía se aplica una vez por Cliente y solo al primer pago mensual."
         ]
       },
       {
         "h2": "Cancelación",
         "paragraphs": [
-          "Cancele cuando quiera desde su cuenta, en Facturación. La cancelación entra en vigor al final del mes pagado en curso y no se le volverá a cobrar. Aparte de la garantía de devolución de 14 días, los pagos ya realizados no son reembolsables por meses parciales."
+          "Cancele cuando quiera desde su cuenta. La cancelación entra en vigor al final del mes pagado en curso y no se le volverá a cobrar. Aparte de la garantía de devolución de 14 días, los pagos ya realizados no son reembolsables por meses parciales."
         ]
       },
       {
@@ -143,7 +143,8 @@
         "list": [
           "Formulario de contacto: su nombre, dirección de correo electrónico, empresa, número de teléfono opcional, el tema que elija, su mensaje, la página desde la que lo envió, el agente de usuario de su navegador y un hash unidireccional de su dirección IP (para prevenir abusos).",
           "Formulario de suscripción a SMS: su número de teléfono celular, una dirección de correo electrónico opcional y un registro de su consentimiento (el texto exacto del consentimiento y su versión, la fecha y la hora, la dirección IP, el agente de usuario del navegador y la URL de la página).",
-          "Información técnica: dirección IP, tipo de navegador y de dispositivo, y páginas visitadas, que se guardan en los registros del servidor por seguridad y para resolver problemas."
+          "Información técnica: dirección IP, tipo de navegador y de dispositivo, y páginas visitadas, que se guardan en los registros del servidor por seguridad y para resolver problemas.",
+          "Analítica: salvo que usted se excluya, Google Analytics recopila información sobre su visita: las páginas que ve y sus títulos, la página que lo trajo, la ubicación aproximada derivada de su dirección IP, el tipo de navegador y de dispositivo, el tamaño de pantalla, el idioma y la hora de su visita, vinculada a un identificador aleatorio guardado en cookies. Consulte \"Cookies y Google Analytics\" más abajo."
         ]
       },
       {
@@ -182,7 +183,7 @@
       {
         "h2": "Cómo compartimos la información",
         "paragraphs": [
-          "No vendemos información personal. Solo la compartimos con proveedores de servicios que nos ayudan a operar el Sitio y el Servicio (alojamiento, envío de llamadas telefónicas y mensajes de texto, procesamiento de voz, habla e IA, envío de correo electrónico a través de Amazon SES y procesamiento de pagos a través de Stripe), con contratos que limitan su uso; con el propietario o administrador de propiedades de la propiedad a la que se refiere una solicitud; con el proveedor que ese propietario eligió, limitado a lo que el proveedor necesita para el trabajo (como la propiedad, la unidad, el problema y los datos de contacto del inquilino); cuando la ley lo exige; o como parte de una fusión, adquisición o venta de activos, con aviso a usted. Esto no se aplica a números de teléfono móvil, datos de suscripción a SMS ni consentimientos, que nunca se comparten salvo como se describe en \"Mensajes de texto (SMS)\" más abajo."
+          "No vendemos información personal. Solo la compartimos con proveedores de servicios que nos ayudan a operar el Sitio y el Servicio (alojamiento, analítica del Sitio mediante Google Analytics, prestado por Google LLC, envío de llamadas telefónicas y mensajes de texto, procesamiento de voz, habla e IA, envío de correo electrónico a través de Amazon SES y procesamiento de pagos a través de Stripe), con contratos que limitan su uso; con el propietario o administrador de propiedades de la propiedad a la que se refiere una solicitud; con el proveedor que ese propietario eligió, limitado a lo que el proveedor necesita para el trabajo (como la propiedad, la unidad, el problema y los datos de contacto del inquilino); cuando la ley lo exige; o como parte de una fusión, adquisición o venta de activos, con aviso a usted. Esto no se aplica a datos de suscripción a SMS ni consentimientos, que nunca se comparten salvo como se describe en \"Mensajes de texto (SMS)\" más abajo; los números de teléfono móvil nunca se comparten con fines de marketing o promocionales."
         ]
       },
       {
@@ -193,9 +194,12 @@
         ]
       },
       {
-        "h2": "Cookies",
+        "h2": "Cookies y Google Analytics",
         "paragraphs": [
-          "El Sitio usa solo las cookies necesarias para funcionar y para recordar su elección sobre cookies. No usa cookies publicitarias ni de analítica. Respetamos la señal Global Privacy Control como una solicitud de exclusión. Puede revisar su elección con \"Sus opciones de privacidad\" al pie de la página."
+          "El Sitio usa las cookies necesarias para funcionar y para recordar su elección sobre cookies (kod_cookie_choice, que se guarda durante 12 meses). No usa cookies publicitarias.",
+          "Usamos Google Analytics 4, prestado por Google LLC como nuestro proveedor de servicios (encargado del tratamiento), para contar visitas y ver qué páginas del Sitio son útiles. Google Analytics crea las cookies propias _ga y _ga_<ID> (que se guardan hasta 2 años) y recopila la información descrita en \"Información que recopilamos en el Sitio\". No la usamos para publicidad: las señales de Google y la personalización de anuncios están desactivadas, y el almacenamiento publicitario de Google permanece denegado mediante el Modo de consentimiento de Google.",
+          "Google Analytics se carga solo en su navegador y solo si usted no se ha excluido. Para excluirse, elija \"Sus opciones de privacidad\" al pie de la página y luego \"Excluirme de cookies de analítica\": Google Analytics se detiene y borramos sus cookies de su navegador. Respetamos la señal Global Privacy Control como una solicitud de exclusión: cuando su navegador la envía, Google Analytics no se carga.",
+          "Google trata esta información según su [Política de Privacidad](https://policies.google.com/privacy) (consulte también [cómo usa Google la información de los sitios que usan sus servicios](https://policies.google.com/technologies/partner-sites)). También puede bloquear Google Analytics en todos los sitios web con el [complemento de inhabilitación de Google Analytics para navegadores](https://tools.google.com/dlpage/gaoptout)."
         ]
       },
       {
@@ -247,7 +251,7 @@
       {
         "h2": "Programa: KeyOnDuty Alerts",
         "paragraphs": [
-          "KeyOnDuty Alerts es un programa de mensajes de texto de Vinci Intelligence LLC para propietarios y administradores de propiedades que usan KeyOnDuty. Usted se une solo si se suscribe en nuestra [página de suscripción a SMS](/sms-opt-in) o en su cuenta, con una casilla que está desmarcada de forma predeterminada. El consentimiento no es una condición de compra."
+          "KeyOnDuty Alerts es un programa de mensajes de texto de Vinci Intelligence LLC para propietarios y administradores de propiedades que usan KeyOnDuty. Usted se une solo si se suscribe en nuestra [página de suscripción a SMS](/sms-opt-in) o en su cuenta, con una casilla que está desmarcada de forma predeterminada. Cuando comiencen las KeyOnDuty Alerts, le enviaremos un mensaje de texto una sola vez para confirmar; queda inscrito solo después de responder YES. El consentimiento no es una condición de compra."
         ]
       },
       {
@@ -277,7 +281,7 @@
       {
         "h2": "Ayuda y baja",
         "paragraphs": [
-          "Responda HELP para obtener ayuda o STOP para darse de baja. También puede responder STOPALL, UNSUBSCRIBE, CANCEL, END o QUIT para darse de baja. Después de darse de baja, le enviamos un mensaje de confirmación y ningún mensaje más. Responda START o UNSTOP para volver a suscribirse. Responda INFO para obtener ayuda."
+          "Responda HELP para obtener ayuda o STOP para darse de baja. También puede responder STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE u OPTOUT, o avisarnos por cualquier otro medio razonable, para darse de baja. Después de darse de baja, le enviamos un mensaje de confirmación y ningún mensaje más. Responda START o UNSTOP para volver a suscribirse. Responda INFO para obtener ayuda."
         ]
       },
       {
@@ -349,7 +353,7 @@
       {
         "h2": "Cumplimiento",
         "paragraphs": [
-          "Podemos investigar posibles infracciones y suspender o terminar las cuentas que incumplan esta política, sin devolución cuando la infracción sea grave. Denuncie abusos a {supportEmail}."
+          "Podemos investigar posibles infracciones y suspender o terminar las cuentas que incumplan esta política, sin devolución cuando la infracción sea grave, salvo la garantía de devolución de 14 días de nuestros Términos. Denuncie abusos a {supportEmail}."
         ]
       }
     ]

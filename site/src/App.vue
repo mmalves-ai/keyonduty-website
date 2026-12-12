@@ -1,6 +1,7 @@
 <script setup>
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { useHead } from '@unhead/vue'
+import { useRouter } from 'vue-router'
 import { useCopy } from './i18n/index.js'
 import { siteConfig } from '../site.config.js'
 import { organizationJsonLd } from './seo/jsonld.js'
@@ -12,6 +13,7 @@ import SiteFooter from './components/SiteFooter.vue'
 const CookieBanner = defineAsyncComponent(() => import('./components/CookieBanner.vue'))
 
 const { t, langTag } = useCopy()
+const router = useRouter()
 const overlays = ref(false)
 
 useHead({
@@ -20,8 +22,19 @@ useHead({
   script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(organizationJsonLd()) }],
 })
 
+// Google Analytics 4 (opt-out model, see lib/analytics.js): browser only, at
+// idle after hydration, in its own chunk. The dev server stays silent unless
+// VITE_GA_ID is set.
+function startAnalytics() {
+  if (!siteConfig.gaMeasurementId || (import.meta.env.DEV && !import.meta.env.VITE_GA_ID)) return
+  import('./lib/analytics.js').then((m) => m.startAnalytics(router))
+}
+
 onMounted(() => {
-  const show = () => (overlays.value = true)
+  const show = () => {
+    overlays.value = true
+    startAnalytics()
+  }
   if ('requestIdleCallback' in window) window.requestIdleCallback(show, { timeout: 1500 })
   else window.setTimeout(show, 200)
 })

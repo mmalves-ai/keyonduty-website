@@ -36,9 +36,15 @@ export function organizationJsonLd(config = siteConfig) {
 
 /**
  * Product with one monthly Offer (starting price from shared/plans.js).
- * @param {{ description: string, url: string, pricingUrl: string, config?: object }} opts
+ * @param {{ description: string, url: string, pricingUrl: string, category?: string, config?: object }} opts
  */
-export function productJsonLd({ description, url, pricingUrl, config = siteConfig }) {
+export function productJsonLd({
+  description,
+  url,
+  pricingUrl,
+  category = '24/7 maintenance line',
+  config = siteConfig,
+}) {
   const price = String(PLAN.priceUsd)
   return {
     '@context': 'https://schema.org',
@@ -49,7 +55,7 @@ export function productJsonLd({ description, url, pricingUrl, config = siteConfi
     image: `${config.siteUrl}/og/og-default.png`,
     brand: { '@type': 'Brand', name: config.siteName },
     manufacturer: { '@type': 'Organization', name: config.legalName, url: config.vinciUrl },
-    category: '24/7 maintenance line',
+    category,
     offers: [
       {
         '@type': 'Offer',

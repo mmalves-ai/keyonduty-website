@@ -1,7 +1,10 @@
 #!/bin/bash
 # Continuous deployment of keyonduty.com (public website) on the shared server: whatever is on
 # GitHub main goes live. Run every minute by user vinci's crontab; silent and cheap while main has
-# not moved (one `git ls-remote`).
+# not moved (one `git ls-remote`). The repository is public and is read anonymously over HTTPS
+# (no deploy key, token or credential helper); etc/repo-url, written by
+# `KOD_REPO_URL=... bin/install.sh`, switches to SSH with the read-only Deploy Key if it is made
+# private later.
 #
 #   bin/autodeploy.sh            deploy main if it changed since the last deploy
 #   bin/autodeploy.sh --force    deploy main now: everything, even if deployed or marked failed
@@ -30,7 +33,8 @@ set -uo pipefail
 # shellcheck source=env.sh
 . /var/www/html/keyonduty/bin/env.sh
 
-REPO_URL="git@github.com:mmalves-ai/keyonduty-website.git"   # private repo
+REPO_URL_DEFAULT="https://github.com/mmalves-ai/keyonduty-website.git"   # public repo: anonymous HTTPS
+REPO_URL_FILE="$KOD_BASE/etc/repo-url"   # optional one-line override (install.sh KOD_REPO_URL=...)
 BRANCH=main
 SRC="$KOD_BASE/src"
 STATE="$KOD_BASE/run/deploy"
@@ -76,12 +80,12 @@ notify() {   # e-mail the owner (best effort; needs SES working)
 }
 
 # Logs that pm2-logrotate does not cover (it rotates only PM2's out/err files): this script's own
-# log, boot.sh's and MariaDB's error log (written by mariadbd itself, log-error in my.cnf). Each one
+# log, boot.sh's, the retention job's and MariaDB's error log (written by mariadbd itself, log-error in my.cnf). Each one
 # over LOG_MAX_BYTES becomes <name>.1.gz (one generation kept, the older one is dropped).
 LOG_MAX_BYTES=$(( 10 * 1024 * 1024 ))
 rotate_logs() {
   local f size
-  for f in "$LOG" "$LOG_DIR/boot.log" "$LOG_DIR/mariadb.err.log" "$LOG_DIR/mariadb-install-db.log"; do
+  for f in "$LOG" "$LOG_DIR/boot.log" "$LOG_DIR/mariadb.err.log" "$LOG_DIR/mariadb-install-db.log" "$LOG_DIR/retention.log"; do
     size=$(stat -c %s "$f" 2>/dev/null) || continue
     [ "$size" -gt "$LOG_MAX_BYTES" ] || continue
     mv -f "$f" "$f.1" && gzip -f "$f.1" || continue
@@ -106,12 +110,26 @@ site_publish() {   # site_publish: publish site/dist and record the state; 1 = n
   touch "$SITE_REGISTERED"; rm -f "$SITE_UNPUBLISHED"
 }
 
-GIT=(git -c advice.detachedHead=false -c protocol.version=2 -c core.hooksPath=/dev/null)
+REPO_URL=$REPO_URL_DEFAULT
+[ -s "$REPO_URL_FILE" ] && REPO_URL=$(head -n1 "$REPO_URL_FILE" | tr -d '[:space:]')
+if ! [[ "$REPO_URL" =~ ^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)mmalves-ai/keyonduty-website(\.git)?$ ]]; then
+  warn_once repourl "etc/repo-url holds an unexpected URL ($(printf '%s' "$REPO_URL" | cut -c1-120)); nothing deployed"
+  [ "$FORCE" = 1 ] && { echo "autodeploy: unexpected repository URL in etc/repo-url" >&2; exit 1; }
+  exit 0
+fi
+# Never a prompt, a credential helper or user/system git config (insteadOf, hooks); stalled
+# transfers abort (lowSpeed) and every network command also runs under `timeout`.
+GIT=(git -c advice.detachedHead=false -c protocol.version=2 -c core.hooksPath=/dev/null -c credential.helper=
+  -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=60)
 export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
-# Read-only GitHub Deploy Key of this repository and GitHub's pinned host key, both in etc/
-# (nothing in ~/.ssh). GitHub ED25519 host key: SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
-export GIT_SSH_COMMAND="ssh -F /dev/null -i $KOD_BASE/etc/github_deploy_key -o IdentitiesOnly=yes \
+case $REPO_URL in
+  git@*|ssh://*)
+    # Private repository: read-only GitHub Deploy Key of this repository and GitHub's pinned host
+    # key, both in etc/ (nothing in ~/.ssh). ED25519 host key: SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU
+    export GIT_SSH_COMMAND="ssh -F /dev/null -i $KOD_BASE/etc/github_deploy_key -o IdentitiesOnly=yes \
 -o UserKnownHostsFile=$KOD_BASE/etc/known_hosts.github -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=15"
+    ;;
+esac
 
 # --- 1. Has main moved? ----------------------------------------------------------------------
 LS_ERR="$STATE/ls-remote.err"
@@ -204,9 +222,13 @@ if [ -d "$SRC/.git" ]; then
   find "$SRC/.git/refs" -name '*.lock' -type f -delete 2>/dev/null
 fi
 if [ ! -d "$SRC/.git" ]; then
+  rmdir "$SRC" 2>/dev/null   # git clones only into a missing or empty folder (install.sh makes it)
   step "clone" timeout 300 "${GIT[@]}" clone --quiet --no-checkout "$REPO_URL" "$SRC" || fail "git clone"
 fi
-step "fetch" timeout 300 "${GIT[@]}" -C "$SRC" fetch --quiet --prune origin \
+# Always from REPO_URL (not whatever origin src/ was cloned from), so etc/repo-url takes effect.
+"${GIT[@]}" -C "$SRC" remote set-url origin "$REPO_URL" 2>/dev/null \
+  || "${GIT[@]}" -C "$SRC" remote add origin "$REPO_URL" 2>/dev/null
+step "fetch" timeout 300 "${GIT[@]}" -C "$SRC" fetch --quiet --prune --no-tags "$REPO_URL" \
   "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" || fail "git fetch"
 "${GIT[@]}" -C "$SRC" cat-file -e "$REMOTE_SHA^{commit}" 2>/dev/null || fail "commit $SHORT not found after fetch"
 step "checkout" "${GIT[@]}" -C "$SRC" checkout --quiet --force --detach "$REMOTE_SHA" || fail "git checkout"

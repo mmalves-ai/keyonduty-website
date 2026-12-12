@@ -64,6 +64,7 @@ npm run lint
 
 Production: https://keyonduty.com on the shared server srv1325093 (147.93.15.35), folder
 `/var/www/html/keyonduty`, API on 127.0.0.1:3032, MariaDB on 127.0.0.1:3432 (not yet live; see the
-status in `deploy/README.md`). Push to `main` = live: the server tests and builds each new commit
-and publishes it only if every gate passes. Everything about the server, the root helper, DNS and e-mail (SES) is in
+status in `deploy/README.md`). Push to `main` = live: the server reads this public repository
+anonymously over HTTPS (no deploy key or token), tests and builds each new commit and publishes it
+only if every gate passes. Everything about the server, the root helper, DNS and e-mail (SES) is in
 [`deploy/README.md`](deploy/README.md) and [`deploy/shared-host/README.md`](deploy/shared-host/README.md).

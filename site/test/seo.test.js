@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { buildRobots, buildSitemap } from '../scripts/seo-files.mjs'
 import { organizationJsonLd, productJsonLd } from '../src/seo/jsonld.js'
 import { alternateLinks } from '../src/composables/usePageHead.js'
-import { resolveConfig, siteConfig } from '../site.config.js'
+import { launchAlertsUrl, resolveConfig, siteConfig } from '../site.config.js'
 import production from '../config/production.json'
 
 describe('config', () => {
@@ -19,6 +19,9 @@ describe('config', () => {
       VITE_SITE_URL: 'https://staging.example.com/',
       VITE_SUPPORT_PHONE: '+15555550100',
     }
+    expect(launchAlertsUrl('https://v.example/', 'es')).toBe(
+      'https://v.example/es/notify?product=keyonduty',
+    )
     expect(resolveConfig(env)).toMatchObject({
       siteUrl: 'https://staging.example.com',
       supportPhone: '+15555550100',
@@ -60,6 +63,8 @@ describe('JSON-LD', () => {
     expect(data.offers[0].priceSpecification).toMatchObject({ unitCode: 'MON', minPrice: '197' })
     expect(JSON.stringify(data)).not.toMatch(/aggregateRating|review|availability|PreOrder/i)
     expect(data.name).toBe('KeyOnDuty')
+    const es = productJsonLd({ description: 'd', url: 'u', pricingUrl: 'p', category: 'c' })
+    expect(es.category).toBe('c')
   })
 
   it('Organization is Vinci Intelligence LLC in Dover, DE', () => {

@@ -1,7 +1,6 @@
 // Cookie notice (ARCHITECTURE section 3: opt-out model, Global Privacy Control
-// respected). This site loads no analytics or advertising tags, so the notice
-// only informs and records the visitor's choice; the choice would gate any
-// future non-essential tag (none is configured).
+// respected). The only non-essential tag is Google Analytics 4 (lib/analytics.js),
+// which runs only while nonEssentialAllowed() is true; no advertising tags.
 //
 // - Choice stored in the first-party cookie "kod_cookie_choice" ("ok" | "optout"),
 //   12 months.

@@ -10,7 +10,8 @@ import { maskEmail } from '../src/lib/mask.js';
 import { toUsE164 } from '../src/lib/phone.js';
 import { loggerOptions } from '../src/logger.js';
 import { createMailer } from '../src/services/mailer.js';
-import { contactNotification } from '../src/services/emailTemplates.js';
+import { readFileSync } from 'node:fs';
+import { contactNotification, TOPICS } from '../src/services/emailTemplates.js';
 
 const KEY = '00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff';
 const OTHER_KEY = 'ff'.repeat(32);
@@ -202,6 +203,20 @@ describe('origin helpers', async () => {
   });
 });
 
+describe('contact topics', () => {
+  // The acknowledgement names the topic as the visitor saw it in the contact form.
+  for (const locale of ['en', 'es']) {
+    test(`labels match the contact form (${locale})`, () => {
+      const content = JSON.parse(
+        readFileSync(new URL(`../../site/src/content/${locale}.json`, import.meta.url), 'utf8'),
+      );
+      const form = content.contact.form.topics;
+      assert.deepEqual(Object.keys(TOPICS), Object.keys(form));
+      for (const [key, labels] of Object.entries(TOPICS)) assert.equal(labels[locale], form[key], key);
+    });
+  }
+});
+
 describe('email subject hygiene', async () => {
   const { oneLine } = await import('../src/services/emailTemplates.js');
   test('control characters in the notification subject become spaces', () => {
@@ -215,7 +230,7 @@ describe('email subject hygiene', async () => {
         locale: 'en',
       },
     });
-    assert.equal(subject, '[KeyOnDuty contact] Sales: Maria Bcc: x y');
+    assert.equal(subject, '[KeyOnDuty contact] Pricing: Maria Bcc: x y');
     assert.equal(oneLine('\tA\nB '), 'A B');
   });
 });

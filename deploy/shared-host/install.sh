@@ -11,7 +11,12 @@
 # (folder vinciintelligence, ports 3027/3427), their PM2 daemons or their crontab lines.
 #
 # Code source, first match wins: the checkout this script sits in, the existing clone in src/, or
-# a fresh clone of GitHub main with etc/github_deploy_key (read-only Deploy Key).
+# a fresh clone of GitHub main. The repository is public: it is read anonymously over HTTPS
+# (no deploy key, no token, no credential helper). If it is made private later, switch to SSH with
+# a read-only Deploy Key: `KOD_REPO_URL=git@github.com:mmalves-ai/keyonduty-website.git bash
+# bin/install.sh` writes etc/repo-url (read by autodeploy.sh too) and generates
+# etc/github_deploy_key; KOD_REPO_URL=<the https URL> switches back. Without KOD_REPO_URL the
+# saved etc/repo-url, else the public HTTPS URL, is used.
 # Optional overrides: KOD_NODE_VERSION (default: latest v24.x), KOD_MARIADB_VERSION (default:
 # latest 11.8.x on archive.mariadb.org).
 #
@@ -25,7 +30,8 @@ BASE=/var/www/html/keyonduty
 OWNER=vinci
 NODE_VERSION="${KOD_NODE_VERSION:-}"
 MARIADB_VERSION="${KOD_MARIADB_VERSION:-}"
-REPO_URL="git@github.com:mmalves-ai/keyonduty-website.git"
+REPO_URL_DEFAULT="https://github.com/mmalves-ai/keyonduty-website.git"   # public: anonymous HTTPS
+REPO_URL_FILE="$BASE/etc/repo-url"   # optional override, one line (written by KOD_REPO_URL=...)
 GITHUB_HOST_KEY='github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl'
 GITHUB_HOST_FP='SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU'
 DB_PORT=3432
@@ -36,6 +42,9 @@ TEST_DB_USER=kod_site_test
 SITE_URL=https://keyonduty.com
 CRON_BOOT="@reboot $BASE/bin/boot.sh"
 CRON_DEPLOY="* * * * * $BASE/bin/autodeploy.sh >/dev/null 2>&1"
+# Daily retention job (api/scripts/retention.js: contact messages > 24 months, SMS consents revoked
+# > 5 years), in the project environment, never two at once; output appended to logs/retention.log.
+CRON_RETENTION="17 4 * * * /bin/bash -c '. $BASE/bin/env.sh && cd \"\$KOD_BASE/api\" && date -u && exec flock -n \"\$KOD_BASE/run/retention.lock\" node scripts/retention.js' >>$BASE/logs/retention.log 2>&1"
 PM2_VERSION=7.1.4             # pinned: the process supervisor is never an unreviewed @latest
 PM2_LOGROTATE_VERSION=3.0.1
 HOST_FILES=(env.sh boot.sh ecosystem.config.cjs autodeploy.sh notify.mjs install.sh)
@@ -46,7 +55,7 @@ die() { printf 'install: %s\n' "$*" >&2; exit 1; }
 
 case "${1:-}" in
   '') ;;
-  -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
+  -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
   *) die "unknown argument $1 (usage: install.sh)" ;;
 esac
 
@@ -54,7 +63,19 @@ esac
 [ "$(id -un)" = "$OWNER" ] || die "run as user $OWNER (you are $(id -un))"
 [ -d "$BASE" ] || die "$BASE does not exist: run \`sudo vinci-site create keyonduty keyonduty\` first"
 [ -O "$BASE" ] || die "$BASE is not owned by $OWNER"
-for tool in curl tar xz gzip sha256sum openssl git rsync flock crontab ssh-keygen awk gpg gpgv; do
+
+# Repository URL: KOD_REPO_URL (saved to etc/repo-url below), else etc/repo-url, else public HTTPS.
+REPO_URL="${KOD_REPO_URL:-}"
+[ -n "$REPO_URL" ] || { [ -s "$REPO_URL_FILE" ] && REPO_URL=$(head -n1 "$REPO_URL_FILE" | tr -d '[:space:]'); }
+REPO_URL=${REPO_URL:-$REPO_URL_DEFAULT}
+[[ "$REPO_URL" =~ ^(https://github\.com/|git@github\.com:|ssh://git@github\.com/)mmalves-ai/keyonduty-website(\.git)?$ ]] \
+  || die "unexpected repository URL $REPO_URL (https://github.com/... or git@github.com:... of mmalves-ai/keyonduty-website)"
+REPO_SSH=0
+case $REPO_URL in git@*|ssh://*) REPO_SSH=1 ;; esac
+
+TOOLS=(curl tar xz gzip sha256sum openssl git rsync flock crontab awk gpg gpgv timeout)
+[ "$REPO_SSH" = 0 ] || TOOLS+=(ssh ssh-keygen)
+for tool in "${TOOLS[@]}"; do
   command -v "$tool" >/dev/null || die "missing system tool: $tool"
 done
 
@@ -70,23 +91,31 @@ for d in "${PRIVATE[@]}"; do mkdir -p "$BASE/$d"; chmod 700 "$BASE/$d"; done
 mkdir -p "$BASE/run/deploy" "$BASE/runtime/npm-cache"
 info "$BASE ready (public: site/ 755; ${PRIVATE[*]}: 700)"
 
-# --- 2. GitHub Deploy Key + pinned host key --------------------------------------------------
-say "GitHub Deploy Key"
-if [ ! -f "$BASE/etc/github_deploy_key" ]; then
+# --- 2. Repository access: anonymous HTTPS (public), or SSH Deploy Key + pinned host key -----
+say "Repository access"
+if [ -n "${KOD_REPO_URL:-}" ]; then
+  printf '%s\n' "$REPO_URL" >"$REPO_URL_FILE.tmp" && chmod 600 "$REPO_URL_FILE.tmp" && mv -f "$REPO_URL_FILE.tmp" "$REPO_URL_FILE"
+  info "saved etc/repo-url ($REPO_URL): used by bin/autodeploy.sh from its next run"
+fi
+if [ "$REPO_SSH" = 0 ]; then
+  info "$REPO_URL: public repository, read anonymously over HTTPS (no deploy key, no token)"
+elif [ ! -f "$BASE/etc/github_deploy_key" ]; then
   ssh-keygen -q -t ed25519 -N '' -C "vinci@srv1325093 keyonduty-website deploy (read-only)" -f "$BASE/etc/github_deploy_key"
   info "generated etc/github_deploy_key: add etc/github_deploy_key.pub to GitHub (see the end)"
 else
   info "kept etc/github_deploy_key"
 fi
-chmod 600 "$BASE/etc/github_deploy_key"
-if [ ! -s "$BASE/etc/known_hosts.github" ]; then
-  printf '%s\n' "$GITHUB_HOST_KEY" >"$BASE/etc/known_hosts.github"
-  info "wrote etc/known_hosts.github"
+if [ "$REPO_SSH" = 1 ]; then
+  chmod 600 "$BASE/etc/github_deploy_key"
+  if [ ! -s "$BASE/etc/known_hosts.github" ]; then
+    printf '%s\n' "$GITHUB_HOST_KEY" >"$BASE/etc/known_hosts.github"
+    info "wrote etc/known_hosts.github"
+  fi
+  chmod 600 "$BASE/etc/known_hosts.github"
+  ssh-keygen -lf "$BASE/etc/known_hosts.github" | grep -qF "$GITHUB_HOST_FP" \
+    || die "etc/known_hosts.github does not hold GitHub's ED25519 key $GITHUB_HOST_FP"
+  info "GitHub host key pinned ($GITHUB_HOST_FP)"
 fi
-chmod 600 "$BASE/etc/known_hosts.github"
-ssh-keygen -lf "$BASE/etc/known_hosts.github" | grep -qF "$GITHUB_HOST_FP" \
-  || die "etc/known_hosts.github does not hold GitHub's ED25519 key $GITHUB_HOST_FP"
-info "GitHub host key pinned ($GITHUB_HOST_FP)"
 
 # --- 3. Code checkout (kit files and api/.env.example) --------------------------------------
 say "Code"
@@ -96,11 +125,24 @@ if [ -f "$SELF_DIR/../../deploy/shared-host/env.sh" ] && [ -f "$SELF_DIR/../../d
 elif [ -f "$BASE/src/deploy/shared-host/env.sh" ]; then
   REPO="$BASE/src"
 else
-  export GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -F /dev/null -i $BASE/etc/github_deploy_key -o IdentitiesOnly=yes \
+  # No prompt, no credential helper, no user/system git config (insteadOf, hooks): an anonymous
+  # read of the public repository, or the Deploy Key when REPO_URL is an SSH URL.
+  export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+  if [ "$REPO_SSH" = 1 ]; then
+    export GIT_SSH_COMMAND="ssh -F /dev/null -i $BASE/etc/github_deploy_key -o IdentitiesOnly=yes \
 -o UserKnownHostsFile=$BASE/etc/known_hosts.github -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=15"
+    hint="is etc/github_deploy_key.pub added to the repository's Deploy keys?"
+  else
+    hint="is the repository public and github.com reachable over HTTPS?"
+  fi
+  # An empty repository (nothing pushed yet) answers ls-remote with no refs: exit code 2.
+  rc=0; timeout 60 git -c credential.helper= ls-remote --exit-code "$REPO_URL" refs/heads/main >/dev/null || rc=$?
+  [ "$rc" = 2 ] && die "main not pushed yet to $REPO_URL: push main first, then run this again"
+  [ "$rc" = 0 ] || die "cannot read $REPO_URL ($hint)"
   rmdir "$BASE/src" 2>/dev/null || true
-  git -c core.hooksPath=/dev/null clone --quiet --branch main "$REPO_URL" "$BASE/src" \
-    || die "cannot clone $REPO_URL (is etc/github_deploy_key.pub added to the repository's Deploy keys?)"
+  timeout 300 git -c credential.helper= -c core.hooksPath=/dev/null -c http.lowSpeedLimit=1000 \
+    -c http.lowSpeedTime=60 clone --quiet --branch main "$REPO_URL" "$BASE/src" \
+    || die "cannot clone $REPO_URL ($hint)"
   chmod 700 "$BASE/src"
   REPO="$BASE/src"
 fi
@@ -336,7 +378,8 @@ if [ ! -f "$BUILDENV" ]; then
 VITE_SITE_URL=$SITE_URL
 # Optional, empty = not shown / not loaded:
 # VITE_SUPPORT_PHONE=
-# An analytics id here also needs its hosts added to the CSP in deploy/apache/keyonduty.body.conf.
+# VITE_GA_ID=G-XXXXXXX overrides gaMeasurementId of site/config/production.json (the CSP already
+# allows the gtag.js hosts; no other analytics host is allowed).
 BUILDEOF
   info "created (VITE_SITE_URL=$SITE_URL)"
 else
@@ -356,7 +399,7 @@ else
   info "installed (10 MB x 14, gzip)"
 fi
 
-# --- 11. Crontab (adds this project's two lines, keeps every other line) ---------------------
+# --- 11. Crontab (adds this project's three lines, keeps every other line) ---------------------
 say "crontab"
 # Only "no crontab for vinci" means empty: any other error of `crontab -l` must stop here, or
 # `crontab -` below would replace the whole crontab (other sites' lines included) with ours.
@@ -365,13 +408,13 @@ if ! current=$(crontab -l 2>"$DL/crontab.err"); then
   current=
 fi
 new=$current
-for line in "$CRON_BOOT" "$CRON_DEPLOY"; do
+for line in "$CRON_BOOT" "$CRON_DEPLOY" "$CRON_RETENTION"; do
   grep -qxF -- "$line" <<<"$current" || new=$(printf '%s\n%s' "$new" "$line")
 done
 if [ "$new" != "$current" ]; then
   printf '%s\n' "$current" >"$BASE/etc/crontab.bak"; chmod 600 "$BASE/etc/crontab.bak"
   printf '%s\n' "$new" | sed '/./,$!d' | crontab -
-  info "added the lines missing from: $CRON_BOOT / $CRON_DEPLOY (previous crontab: etc/crontab.bak)"
+  info "added the lines missing from: $CRON_BOOT / $CRON_DEPLOY / $CRON_RETENTION (previous crontab: etc/crontab.bak)"
 else
   info "already present"
 fi
@@ -381,9 +424,8 @@ cat <<NEXT
 
 == Done. Next steps (details: deploy/shared-host/README.md and deploy/README.md)
 
-1. GitHub Deploy Key (read-only) of mmalves-ai/keyonduty-website, if not added yet:
-     $(cat "$BASE/etc/github_deploy_key.pub" 2>/dev/null)
-2. First deployment (tests + build + API release; site/dist is built but not public yet):
+1. Repository: $REPO_URL$([ "$REPO_SSH" = 1 ] && printf '\n   GitHub Deploy Key (read-only) of mmalves-ai/keyonduty-website, if not added yet:\n     %s' "$(cat "$BASE/etc/github_deploy_key.pub" 2>/dev/null)" || printf ' (public, anonymous HTTPS: nothing to add on GitHub)')
+2. First deployment (tests + build + API release + \`vinci-site publish\`; no vhost yet, so not public):
      $BASE/bin/autodeploy.sh --force
 3. Apache vhost and certificate (once, in this order: apply refuses until something is published;
    add-domain needs keyonduty.com in /etc/vinci-site/zones, added once by root):
@@ -396,7 +438,8 @@ cat <<NEXT
      sudo vinci-site apply keyonduty < $REPO/deploy/apache/keyonduty.body.conf
      sudo vinci-site cert keyonduty
 4. E-mail: api/.env has EMAIL_PROVIDER=log (nothing is sent). The SES identity keyonduty.com is
-   verified in sa-east-1: set EMAIL_PROVIDER=ses, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY in $APIENV, then
+   verified in sa-east-1 (production access): set EMAIL_PROVIDER=ses, AWS_ACCESS_KEY_ID,
+   AWS_SECRET_ACCESS_KEY in $APIENV, then
    . $BASE/bin/env.sh && pm2 restart kod-site-api
 
    . $BASE/bin/env.sh && pm2 ls      # this project's apps only

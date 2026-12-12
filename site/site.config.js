@@ -1,8 +1,9 @@
 // Site facts and build-time configuration.
 //
-// Domains, mailboxes and the support phone are configuration, never code: they
-// come from config/production.json, and the Vite env can override the site URL
-// and the phone at build time (VITE_SITE_URL, VITE_SUPPORT_PHONE).
+// Domains, mailboxes, the support phone and the analytics id are configuration,
+// never code: they come from config/production.json, and the Vite env can
+// override the site URL, the phone and the Google Analytics id at build time
+// (VITE_SITE_URL, VITE_SUPPORT_PHONE, VITE_GA_ID).
 //
 // Loaded by the browser bundle (import.meta.env) and by the Node build scripts
 // (process.env), so it must not import anything from Vue.
@@ -27,14 +28,26 @@ export function resolveConfig(env = {}, prod = production) {
     privacyEmail: prod.privacyEmail,
     supportPhone: clean(env.VITE_SUPPORT_PHONE) || clean(prod.supportPhone) || null,
     vinciUrl,
+    // Google Analytics 4 measurement id (public "G-..." id); null = no analytics.
+    gaMeasurementId: gaId(env.VITE_GA_ID) || gaId(prod.gaMeasurementId) || null,
     // The parent site's launch-alert form, with KeyOnDuty preselected (Coming soon CTA).
     launchAlertsUrl: launchAlertsUrl(vinciUrl),
   }
 }
 
-/** "https://vinci.example" -> "https://vinci.example/notify?product=keyonduty". */
-export function launchAlertsUrl(vinciUrl) {
-  return `${clean(vinciUrl)}/notify?product=keyonduty`
+/** A well-formed GA4 measurement id ("G-XXXXXXX"), else "". */
+export function gaId(value) {
+  const id = clean(value).toUpperCase()
+  return /^G-[A-Z0-9]{4,20}$/.test(id) ? id : ''
+}
+
+/**
+ * "https://vinci.example" -> "https://vinci.example/notify?product=keyonduty"
+ * ("es" -> ".../es/notify?product=keyonduty": the parent site's Spanish form).
+ */
+export function launchAlertsUrl(vinciUrl, locale = 'en') {
+  const prefix = locale === 'es' ? '/es' : ''
+  return `${clean(vinciUrl)}${prefix}/notify?product=keyonduty`
 }
 
 export const siteConfig = {
@@ -55,7 +68,7 @@ export const siteConfig = {
   // Same-origin API (Apache proxies /api/ to 127.0.0.1:3032; the dev server proxies too).
   apiBase: '/api',
   // "Last updated" date of the legal pages.
-  legalUpdated: '2026-12-11',
+  legalUpdated: '2026-12-12',
 }
 
 /** One-line postal address. */

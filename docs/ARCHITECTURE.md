@@ -119,7 +119,10 @@ people, no addresses beyond "Unit 4B". One English sample, one Spanish sample.
 Footer on every page: Terms, Privacy, SMS Terms, Acceptable Use, SMS opt-in, Data deletion,
 Contact, Vinci Intelligence LLC + address, support email, U.S. phone when set,
 "A Vinci Intelligence product". Header CTA: "Contact us". Cookie banner (opt-out model, GPC
-respected); no analytics/pixel unless an id is configured. Sitemap, robots, canonical, hreflang
+respected). Analytics: Google Analytics 4 only (config `gaMeasurementId`, env `VITE_GA_ID`),
+gtag.js injected from the bundle after hydration unless the visitor opted out or sends GPC,
+Consent Mode v2 with ad storage always denied, Google signals off, manual `page_view` per route,
+disclosed in Privacy; no other tracker or pixel. Sitemap, robots, canonical, hreflang
 en/es/x-default, OG image `og/og-default.png`, JSON-LD Organization (+ Product with one Offer at
 USD 197/month as the starting price, information only, `availability: PreOrder` is NOT allowed
 either: omit availability). Lighthouse mobile ≥ 90 (target 95+), axe zero violations.
@@ -207,10 +210,12 @@ Server srv1325093 (147.93.15.35), user `vinci`, everything under `/var/www/html/
 isolated like the sibling (own Node 24, MariaDB 11.8, PM2 in `runtime/`; nothing global).
 Ports: API 127.0.0.1:**3032**, MariaDB 127.0.0.1:**3432** (3021-3031 are reserved for other
 Vinci products; 3021/3421 leadtocall, 3027/3427 corporate). PM2 apps: `kod-mariadb`,
-`kod-site-api`. Shell variables prefixed `KOD_`. Push to GitHub `main`
-(`git@github.com:mmalves-ai/keyonduty-website.git`) = autodeploy (cron every minute): site tests
-+ build gate, API tests on the test db, API snapshot/rollback, then
-`sudo -n vinci-site publish keyonduty`. Apache vhost + certificate via the root helper: site
+`kod-site-api`. Shell variables prefixed `KOD_`. Push to GitHub `main` = autodeploy (cron every
+minute): site tests + build gate, API tests on the test db, API snapshot/rollback, then
+`sudo -n vinci-site publish keyonduty`. The server reads the public repository anonymously over
+HTTPS (`https://github.com/mmalves-ai/keyonduty-website.git`); if the repository is made private,
+`KOD_REPO_URL=git@github.com:mmalves-ai/keyonduty-website.git bash bin/install.sh` switches it to
+SSH with a read-only Deploy Key. Apache vhost + certificate via the root helper: site
 `keyonduty`, folder `keyonduty`, domains `keyonduty.com` (canonical) + `www.keyonduty.com` (301).
 Never touch `/var/www/html/leadtocall` or `/var/www/html/vinciintelligence`.
 
@@ -225,3 +230,5 @@ Never touch `/var/www/html/leadtocall` or `/var/www/html/vinciintelligence`.
    translation notice, English prevails), like the sibling site.
 4. Ports 3032/3432 (outside the reserved 3021-3031 range).
 5. Logo designed as vector SVG (no final logo files exist); photos generated with `gpt-image-2`.
+6. Google Analytics 4 (owner request, 12 Dec 2026): direct gtag.js, no Google Tag Manager, under the
+   site's U.S. opt-out model (loads unless opted out or GPC); CSP allows only the gtag hosts.

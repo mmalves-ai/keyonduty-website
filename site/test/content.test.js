@@ -115,19 +115,16 @@ describe('scope: no sales funnel wording', () => {
     for (const [key, value] of allStrings) expect(value, key).not.toMatch(FUNNEL)
   })
 
-  it('"free trial" appears only to say there is none (or in the FAQ question)', () => {
+  it('"free trial" never appears anywhere (brief Part C item 10)', () => {
     for (const [key, value] of allStrings) {
-      if (/free trial|prueba gratis|prueba gratuita/i.test(value)) {
-        const isQuestion = /\.q$/.test(key) && value.trim().endsWith('?')
-        if (!isQuestion) expect(value, key).toMatch(/\bno\b/i)
-      }
+      expect(value, key).not.toMatch(/free trial|prueba gratis|prueba gratuita/i)
     }
   })
 
-  it('the FAQ answers the free-trial question with "No."', () => {
-    const item = en.faq.more.find((q) => q.id === 'free-trial')
-    expect(item.q).toBe('Is there a free trial?')
-    expect(item.a.startsWith('No.')).toBe(true)
+  it('the FAQ answers the money-back question with the 14-day guarantee', () => {
+    const item = en.faq.more.find((q) => q.id === 'money-back')
+    expect(item.q).toBe('Can I get my money back?')
+    expect(item.a).toContain('14-day money-back guarantee')
   })
 
   it('the only CTAs are Contact us and Get launch alerts (Coming soon)', () => {
@@ -148,9 +145,9 @@ describe('scope: no sales funnel wording', () => {
       .join(' ')
     expect(terms.includes('{price}') || terms.includes(`USD ${PLAN.priceUsd}`)).toBe(true)
     for (const item of [
-      'There is no free trial.',
       '14 days',
-      'Request refund',
+      'first monthly payment',
+      '{supportEmail}',
       'Cancel',
       'recorded',
       '/acceptable-use',
@@ -159,6 +156,8 @@ describe('scope: no sales funnel wording', () => {
     ]) {
       expect(terms).toContain(item)
     }
+    // The guarantee stays generic: no promise of a specific in-app refund button.
+    expect(terms).not.toMatch(/Request refund/)
     const deletion = collectStrings(en.legal.dataDeletion)
       .map(([, v]) => v)
       .join(' ')
@@ -176,8 +175,8 @@ describe('scope: no sales funnel wording', () => {
 
   it('the general sharing clause carves out SMS opt-in data', () => {
     for (const [tree, needle] of [
-      [en, 'This does not apply to mobile phone numbers, SMS opt-in data and consent'],
-      [es, 'Esto no se aplica a números de teléfono móvil'],
+      [en, 'This does not apply to SMS opt-in data and consent'],
+      [es, 'Esto no se aplica a datos de suscripción a SMS ni consentimientos'],
     ]) {
       const share = tree.legal.privacy.sections.find((s) =>
         (s.paragraphs || []).some((p) => /merger|fusión/.test(p)),

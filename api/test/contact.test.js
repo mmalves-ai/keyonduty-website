@@ -49,7 +49,7 @@ describe('POST /api/contact', () => {
     assert.equal(notification.to, 'support@site.test');
     assert.equal(notification.replyTo, 'maria@example.com');
     assert.equal(notification.from, 'KeyOnDuty <no-reply@site.test>');
-    assert.equal(notification.subject, '[KeyOnDuty contact] Sales: Maria Silva');
+    assert.equal(notification.subject, '[KeyOnDuty contact] Pricing: Maria Silva');
     assert.match(notification.text, /how the plan works/);
     assert.match(notification.text, /Phone: \+14155550123/);
     assert.match(notification.html, /^<!DOCTYPE html>/);
@@ -59,7 +59,7 @@ describe('POST /api/contact', () => {
     assert.equal(ack.subject, 'We received your message');
     assert.match(ack.text, /^Hello,\n\nThanks for contacting KeyOnDuty\./);
     assert.ok(!ack.text.includes('Maria') && !ack.html.includes('Maria'), 'no visitor text in the ack');
-    assert.match(ack.text, /"Sales question"/);
+    assert.match(ack.text, /"Pricing and launch"/);
     assert.match(ack.text, /KeyOnDuty, a Vinci Intelligence product/);
     assert.match(ack.text, /Vinci Intelligence LLC · 8 The Green, Suite A, Dover, DE 19901, United States/);
     assert.ok(ack.html.includes('<p>Hello,</p>'));
@@ -76,7 +76,7 @@ describe('POST /api/contact', () => {
     assert.match(ack.text, /le responderemos/);
     assert.match(ack.text, /Si usted no envió este mensaje, puede ignorar este correo\./);
     assert.ok(!/\b(tu|te|enviaste|puedes|comunicarte)\b/.test(ack.text), 'formal register only');
-    assert.match(ack.text, /"Soporte"/);
+    assert.match(ack.text, /"Preguntas sobre el producto"/);
     assert.match(ack.text, /KeyOnDuty, un producto de Vinci Intelligence/);
     assert.ok(ack.html.includes('lang="es"'));
     const [row] = await ctx.db('contact_messages');

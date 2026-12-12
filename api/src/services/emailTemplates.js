@@ -9,11 +9,15 @@ export const LEGAL_ADDRESS = '8 The Green, Suite A, Dover, DE 19901, United Stat
 // KeyOnDuty palette (ARCHITECTURE.md section 5): navy-900, mint-200 accent on dark, teal-600 links.
 const BRAND = { primary: '#101b31', accent: '#9ee5d3', link: '#136d64', gray: '#4a5568' };
 
-/** Topic keys and their labels per locale (the contact form uses the same keys). */
+/**
+ * Topic keys and their labels per locale. The labels are the contact form's own labels
+ * (site/src/content/{en,es}.json, contact.form.topics), so the acknowledgement names the topic
+ * exactly as the visitor chose it; a test keeps both in step. `short` tags the inbox subject.
+ */
 export const TOPICS = {
-  sales: { en: 'Sales question', es: 'Pregunta de ventas', short: 'Sales' },
-  support: { en: 'Support', es: 'Soporte', short: 'Support' },
-  privacy: { en: 'Privacy request', es: 'Solicitud de privacidad', short: 'Privacy' },
+  sales: { en: 'Pricing and launch', es: 'Precios y lanzamiento', short: 'Pricing' },
+  support: { en: 'Questions about the product', es: 'Preguntas sobre el producto', short: 'Product' },
+  privacy: { en: 'Privacy or data request', es: 'Privacidad o solicitud de datos', short: 'Privacy' },
   partnership: { en: 'Partnership', es: 'Alianza comercial', short: 'Partnership' },
   other: { en: 'Something else', es: 'Otro tema', short: 'Other' },
 };

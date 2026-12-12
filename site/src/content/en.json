@@ -51,10 +51,10 @@
     },
     "cookie": {
       "label": "Cookie notice",
-      "text": "This site uses only the cookies it needs to work and to remember this choice. We do not use advertising cookies or sell your information. Global Privacy Control signals are honored as an opt-out.",
-      "gpc": "Your browser sends Global Privacy Control, so you are opted out of any non-essential cookies.",
+      "text": "This site uses cookies it needs to work and to remember this choice, and Google Analytics cookies to count visits and see which pages are useful. We do not use advertising cookies or sell your information. You can opt out of analytics at any time; Global Privacy Control signals are honored as an opt-out.",
+      "gpc": "Your browser sends Global Privacy Control, so you are opted out of analytics cookies.",
       "ok": "OK",
-      "optOut": "Opt out of non-essential cookies",
+      "optOut": "Opt out of analytics cookies",
       "more": "Privacy Policy"
     },
     "status": "Launching soon"
@@ -62,7 +62,8 @@
   "meta": {
     "home": {
       "title": "KeyOnDuty | 24/7 maintenance line for landlords and small property managers",
-      "description": "Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, dispatches your own vendor and keeps you and the tenant updated by text."
+      "description": "Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, dispatches your own vendor and keeps you and the tenant updated by text.",
+      "category": "24/7 maintenance line"
     },
     "howItWorks": {
       "title": "How it works | KeyOnDuty",
@@ -178,7 +179,7 @@
     "plans": {
       "eyebrow": "Pricing",
       "title": "One monthly plan, price in the open",
-      "intro": "Starting at USD {price}/month (up to {doors} doors). No setup fee and no long-term contract."
+      "intro": "Starting at USD {price}/month (up to {doors} doors). Billed monthly, no setup fee."
     },
     "guarantee": {
       "eyebrow": "Guarantee",
@@ -339,7 +340,7 @@
     "details": [
       "Billed monthly. There is no setup fee.",
       "Prices exclude applicable taxes.",
-      "There is no free trial: KeyOnDuty comes with a 14-day money-back guarantee instead.",
+      "KeyOnDuty comes with a 14-day money-back guarantee.",
       "Cancel anytime from your account.",
       "See our [Terms](/terms) for the full policy."
     ],
@@ -428,9 +429,9 @@
         "a": "Starting at USD {price}/month for up to {doors} doors, billed monthly, with no setup fee. See [Pricing](/pricing)."
       },
       {
-        "id": "free-trial",
-        "q": "Is there a free trial?",
-        "a": "No. KeyOnDuty comes with a 14-day money-back guarantee instead."
+        "id": "money-back",
+        "q": "Can I get my money back?",
+        "a": "Yes. KeyOnDuty comes with a 14-day money-back guarantee. Cancel anytime from your account."
       },
       {
         "id": "guarantee",
@@ -470,7 +471,7 @@
       "topic": "What is this about?",
       "topics": {
         "sales": "Pricing and launch",
-        "support": "Help with my account",
+        "support": "Questions about the product",
         "privacy": "Privacy or data request",
         "partnership": "Partnership",
         "other": "Something else"
@@ -524,7 +525,7 @@
       "sending": "Sending…",
       "success": {
         "h2": "You are opted in to KeyOnDuty Alerts.",
-        "text": "We recorded your consent for {phone}. Message frequency varies. Msg & data rates may apply. Reply STOP at any time to opt out, or HELP for help."
+        "text": "We recorded your consent for {phone}. When KeyOnDuty Alerts start, we will text you once to confirm; you are enrolled only after you reply YES. Message frequency varies. Msg & data rates may apply. Reply STOP at any time to opt out, or HELP for help."
       },
       "errors": {
         "phone": "Please enter a valid 10-digit U.S. mobile number.",
