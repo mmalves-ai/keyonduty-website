@@ -1,6 +1,6 @@
 # keyonduty.com on the shared server (srv1325093, 147.93.15.35)
 
-**Status (12 Dec 2026): not yet live.** Already done: the folder `/var/www/html/keyonduty` exists
+**Status: live at https://keyonduty.com since 12 Dec 2026** (Let's Encrypt via `vinci-site cert`; SES e-mail on; push to `main` = autodeploy). Done once: the folder `/var/www/html/keyonduty` exists
 (owned by `vinci`), root added the zone `keyonduty.com` to the helper, DNS `A` records point here,
 the SES identity `keyonduty.com` is verified (sa-east-1, production access, DKIM, MAIL FROM
 `mail.keyonduty.com`) and Cloudflare Email Routing (MX) receives `support@` / `privacy@`. Still to

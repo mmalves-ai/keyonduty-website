@@ -1,8 +1,7 @@
 # Deployment of keyonduty.com
 
-**Status (12 Dec 2026): not yet live.** The kit below is ready; the first installation on the
-server and the Apache/certificate steps are still to be run (in order below, details in
-[`shared-host/README.md`](shared-host/README.md)).
+**Status: live at https://keyonduty.com since 12 Dec 2026** (Let's Encrypt via `vinci-site cert`; SES e-mail on; push to `main` = autodeploy). The first-installation steps below are kept for a rebuild; details in
+[`shared-host/README.md`](shared-host/README.md).
 
 The public website (prerendered static pages from `site/`) and its small API (`api/`: contact
 form and SMS opt-in records only) run on the shared server srv1325093 (147.93.15.35), isolated
