@@ -12,8 +12,9 @@
     },
     "cta": {
       "contact": "Contact us",
-      "launchAlerts": "Get launch alerts",
-      "launchAlertsHint": "(opens the Vinci Intelligence website)",
+      "getStarted": "Get started",
+      "login": "Log in",
+      "demo": "Try the live demo",
       "howItWorks": "See how it works",
       "pricing": "See pricing",
       "whoItsFor": "See what it handles",
@@ -56,8 +57,7 @@
       "ok": "OK",
       "optOut": "Opt out of analytics cookies",
       "more": "Privacy Policy"
-    },
-    "status": "Launching soon"
+    }
   },
   "meta": {
     "home": {
@@ -71,7 +71,7 @@
     },
     "pricing": {
       "title": "Pricing | KeyOnDuty",
-      "description": "KeyOnDuty: starting at USD {price}/month (up to {doors} doors). Billed monthly, no setup fee, 14-day money-back guarantee, cancel anytime. Launching soon."
+      "description": "KeyOnDuty: starting at USD {price}/month (up to {doors} doors). Billed monthly, no setup fee, 14-day money-back guarantee, cancel anytime. Get started online."
     },
     "whoItsFor": {
       "title": "Who it's for | KeyOnDuty",
@@ -79,7 +79,7 @@
     },
     "faq": {
       "title": "FAQ | KeyOnDuty",
-      "description": "Answers about KeyOnDuty: how tenants reach it, English and Spanish, AI disclosure and call recording, the 911 limit, your own vendors, pricing, the 14-day money-back guarantee and the launch."
+      "description": "Answers about KeyOnDuty: how tenants reach it, English and Spanish, AI disclosure and call recording, the 911 limit, your own vendors, pricing, the 14-day money-back guarantee and how to get started."
     },
     "contact": {
       "title": "Contact us | KeyOnDuty",
@@ -99,7 +99,7 @@
       "eyebrow": "24/7 maintenance line for landlords and small property managers",
       "h1": "Your rentals' maintenance line, answered day and night by call or text.",
       "sub": "Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, dispatches your own vendor and keeps you and the tenant updated by text.",
-      "statusText": "KeyOnDuty is not available to buy yet. Get launch alerts or ask us anything.",
+      "haveAccount": "Already a customer?",
       "trust": [
         "14-day money-back guarantee",
         "Cancel anytime",
@@ -140,7 +140,7 @@
     },
     "whatYouGet": {
       "eyebrow": "What you get",
-      "title": "Everything in one monthly plan",
+      "title": "Everything in your monthly plan",
       "items": [
         "A maintenance line answered 24/7 by call and text",
         "Emergency triage with a 911-first script for life-safety situations",
@@ -178,7 +178,7 @@
     },
     "plans": {
       "eyebrow": "Pricing",
-      "title": "One monthly plan, price in the open",
+      "title": "Monthly pricing, in the open",
       "intro": "Starting at USD {price}/month (up to {doors} doors). Billed monthly, no setup fee."
     },
     "guarantee": {
@@ -197,8 +197,8 @@
       "title": "Common questions"
     },
     "contactCta": {
-      "title": "Questions about KeyOnDuty?",
-      "text": "KeyOnDuty is launching soon. Ask us anything about it, or get launch alerts so you hear when it's ready."
+      "title": "Give your rentals a maintenance line that answers",
+      "text": "Create your account online, set up your number and your vendors, and share the number with your tenants. Questions first? Contact us, or try the live demo and be the tenant."
     }
   },
   "shared": {
@@ -236,12 +236,11 @@
     ],
     "plans": {
       "name": "KeyOnDuty",
-      "summary": "One plan for your rentals, billed monthly.",
+      "summary": "Your rentals' maintenance line, billed monthly.",
       "startingAt": "Starting at",
       "currency": "USD",
       "perMonth": "/month",
       "doors": "Up to {doors} doors",
-      "status": "Shown for information. KeyOnDuty is not available to buy yet.",
       "includesTitle": "What you get",
       "includes": [
         "A maintenance line answered 24/7 by call and text",
@@ -274,9 +273,9 @@
         "a": "Vendors are yours: KeyOnDuty contacts them, it does not supply them or guarantee their work. It contacts the plumber, electrician or handyman you chose for that kind of problem."
       },
       {
-        "id": "launch",
-        "q": "When can I use KeyOnDuty?",
-        "a": "KeyOnDuty is launching soon, and it is not available to buy yet. [Get launch alerts]({launchAlertsUrl}) to hear when it's ready, or [contact us](/contact) with any question."
+        "id": "get-started",
+        "q": "How do I get started?",
+        "a": "[Create your account]({signupUrl}) online and choose your plan. Already a customer? [Log in]({loginUrl}). Want to hear it first? [Try the live demo]({demoUrl}), or [contact us](/contact) with any question."
       }
     ]
   },
@@ -334,7 +333,7 @@
   "pricing": {
     "eyebrow": "Pricing",
     "h1": "Simple monthly pricing",
-    "intro": "One plan, starting at USD {price}/month (up to {doors} doors). KeyOnDuty is launching soon: the price is shown for information.",
+    "intro": "Starting at USD {price}/month (up to {doors} doors). Billed monthly, no setup fee, 14-day money-back guarantee.",
     "tableCaption": "KeyOnDuty pricing",
     "detailsTitle": "How billing works",
     "details": [
@@ -346,7 +345,7 @@
     ],
     "questions": {
       "title": "Questions? Contact us",
-      "text": "Want to know whether KeyOnDuty fits your rentals? Send us a message, or get launch alerts."
+      "text": "Want to know whether KeyOnDuty fits your rentals? Get started online, send us a message, or try the live demo."
     }
   },
   "whoItsFor": {
@@ -453,7 +452,7 @@
   "contact": {
     "eyebrow": "Contact",
     "h1": "Contact us",
-    "intro": "Questions about KeyOnDuty, pricing or the launch? Send us a message and we will reply by email.",
+    "intro": "Questions about KeyOnDuty, pricing or getting started? Send us a message and we will reply by email.",
     "aside": {
       "title": "Other ways to reach us",
       "support": "Support: {supportEmail}",
@@ -470,7 +469,7 @@
       "phoneHint": "Only used to reply to this message.",
       "topic": "What is this about?",
       "topics": {
-        "sales": "Pricing and launch",
+        "sales": "Pricing and plans",
         "support": "Questions about the product",
         "privacy": "Privacy or data request",
         "partnership": "Partnership",

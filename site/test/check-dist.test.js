@@ -9,12 +9,21 @@ import {
   checkDist,
   forbiddenScripts,
   htmlFileFor,
-  launchAlertsProblems,
+  appLinkProblems,
   localAssetRefs,
+  missingAppLinks,
   requiredFiles,
 } from '../scripts/check-dist.mjs'
 
 let dir
+
+const CFG = { appUrl: 'https://app.keyonduty.com', landingUrl: 'https://go.keyonduty.com' }
+const HOME_EN =
+  '<a href="https://app.keyonduty.com/signup">G</a><a href="https://app.keyonduty.com/login">L</a>' +
+  '<a href="https://go.keyonduty.com/#demo">D</a>'
+const HOME_ES =
+  '<a href="https://app.keyonduty.com/signup?plan=standard&amp;lang=es">G</a>' +
+  '<a href="https://app.keyonduty.com/login?lang=es">L</a><a href="https://go.keyonduty.com/es/#demo">D</a>'
 
 function write(file, content = '<html></html>') {
   const path = join(dir, file)
@@ -28,6 +37,8 @@ function completeDist() {
   const a2p = `<p>${A2P_SENTENCE} ${A2P_SENTENCE_2}</p>`
   write('privacy/index.html', a2p)
   write('sms-terms/index.html', a2p)
+  write('index.html', HOME_EN)
+  write('es/index.html', HOME_ES)
 }
 
 afterEach(() => {
@@ -36,13 +47,19 @@ afterEach(() => {
 })
 
 describe('check-dist', () => {
-  it('flags launch-alert links in the wrong language', () => {
-    const en = '<a href="https://v.example/notify?product=keyonduty">x</a>'
-    const es = '<a href="https://v.example/es/notify?product=keyonduty">x</a>'
-    expect(launchAlertsProblems('index.html', en)).toEqual([])
-    expect(launchAlertsProblems('es/index.html', es)).toEqual([])
-    expect(launchAlertsProblems('es/faq/index.html', en)).toHaveLength(1)
-    expect(launchAlertsProblems('pricing/index.html', es)).toHaveLength(1)
+  it('flags app and demo links in the wrong language, and retired launch-alert links', () => {
+    expect(appLinkProblems('index.html', HOME_EN, CFG)).toEqual([])
+    expect(appLinkProblems('es/index.html', HOME_ES, CFG)).toEqual([])
+    expect(appLinkProblems('es/faq/index.html', HOME_EN, CFG)).toHaveLength(3)
+    expect(appLinkProblems('pricing/index.html', HOME_ES, CFG)).toHaveLength(3)
+    const notify = '<a href="https://v.example/notify?product=keyonduty">x</a>'
+    expect(appLinkProblems('index.html', notify, CFG)).toHaveLength(1)
+  })
+
+  it('requires Get started, Log in and the demo on the home pages', () => {
+    expect(missingAppLinks('index.html', HOME_EN, CFG)).toEqual([])
+    expect(missingAppLinks('es/index.html', HOME_ES, CFG)).toEqual([])
+    expect(missingAppLinks('index.html', '<a href="/contact">C</a>', CFG)).toHaveLength(3)
   })
 
   it('maps paths to nested index files and a single 404.html', () => {

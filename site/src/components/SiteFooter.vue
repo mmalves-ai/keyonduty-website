@@ -3,6 +3,7 @@ import { useCopy } from '@/i18n/index.js'
 import { formatAddress, formatUsPhone, siteConfig } from '../../site.config.js'
 import { openPrivacyChoices } from '@/lib/consent.js'
 import BrandLogo from './BrandLogo.vue'
+import AppLink from './AppLink.vue'
 
 const { t, lp } = useCopy()
 
@@ -46,6 +47,9 @@ const year = __BUILD_YEAR__
           <li v-for="item in PRODUCT" :key="item.key">
             <RouterLink :to="lp(item.path)">{{ t(`global.footer.links.${item.key}`) }}</RouterLink>
           </li>
+          <li><AppLink kind="signup" variant="" /></li>
+          <li><AppLink kind="login" variant="" /></li>
+          <li><AppLink kind="demo" variant="" /></li>
         </ul>
       </nav>
 

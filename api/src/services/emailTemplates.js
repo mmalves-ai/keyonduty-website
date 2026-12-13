@@ -15,7 +15,7 @@ const BRAND = { primary: '#101b31', accent: '#9ee5d3', link: '#136d64', gray: '#
  * exactly as the visitor chose it; a test keeps both in step. `short` tags the inbox subject.
  */
 export const TOPICS = {
-  sales: { en: 'Pricing and launch', es: 'Precios y lanzamiento', short: 'Pricing' },
+  sales: { en: 'Pricing and plans', es: 'Precios y planes', short: 'Pricing' },
   support: { en: 'Questions about the product', es: 'Preguntas sobre el producto', short: 'Product' },
   privacy: { en: 'Privacy or data request', es: 'Privacidad o solicitud de datos', short: 'Privacy' },
   partnership: { en: 'Partnership', es: 'Alianza comercial', short: 'Partnership' },

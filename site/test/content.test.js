@@ -107,11 +107,42 @@ describe('A2P 10DLC wording', () => {
   })
 })
 
-describe('scope: no sales funnel wording', () => {
-  const FUNNEL =
-    /get started|sign up|signup|buy now|start (your|a|my)?\s*(free )?trial|book a demo|call me now|try (it )?(free|now|today)|empiece ahora|empieza ahora|reg[ií]strese|reg[ií]strate|compre ahora|compra ahora/i
+describe('scope: the site sells through the product app', () => {
+  it('no "coming soon" or launch-alert wording is left in either language', () => {
+    const PRELAUNCH =
+      /coming soon|launching soon|launch alert|not available to buy|pr[oó]ximamente|se lanzar[aá]|lanzamiento|todav[ií]a no est[aá] disponible/i
+    for (const [key, value] of allStrings) expect(value, key).not.toMatch(PRELAUNCH)
+  })
 
-  it('no funnel CTA anywhere in the copy', () => {
+  it('the CTAs are Get started, Log in, the live demo and Contact us', () => {
+    expect(en.global.cta).toMatchObject({
+      getStarted: 'Get started',
+      login: 'Log in',
+      demo: 'Try the live demo',
+      contact: 'Contact us',
+    })
+    expect(es.global.cta).toMatchObject({
+      getStarted: 'Comenzar',
+      login: 'Iniciar sesión',
+      demo: 'Pruebe la demo en vivo',
+      contact: 'Contáctenos',
+    })
+    expect(en.global.status).toBeUndefined()
+    expect(en.global.cta.launchAlerts).toBeUndefined()
+  })
+
+  it('the FAQ explains how to get started with the app links, in both languages', () => {
+    for (const tree of [en, es]) {
+      const item = tree.shared.faq.find((q) => q.id === 'get-started')
+      expect(item.a).toContain('({signupUrl})')
+      expect(item.a).toContain('({loginUrl})')
+      expect(item.a).toContain('({demoUrl})')
+    }
+  })
+
+  it('no other purchase wording than the app CTAs (no "buy now", no demo booking)', () => {
+    const FUNNEL =
+      /buy now|start (your|a|my)?\s*(free )?trial|book a demo|call me now|try (it )?(free|now|today)|compre ahora|compra ahora/i
     for (const [key, value] of allStrings) expect(value, key).not.toMatch(FUNNEL)
   })
 
@@ -125,12 +156,6 @@ describe('scope: no sales funnel wording', () => {
     const item = en.faq.more.find((q) => q.id === 'money-back')
     expect(item.q).toBe('Can I get my money back?')
     expect(item.a).toContain('14-day money-back guarantee')
-  })
-
-  it('the only CTAs are Contact us and Get launch alerts (Coming soon)', () => {
-    expect(en.global.cta.contact).toBe('Contact us')
-    expect(en.global.cta.launchAlerts).toBe('Get launch alerts')
-    expect(en.global.status).toBe('Launching soon')
   })
 
   it('never states a launch date or month', () => {

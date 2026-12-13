@@ -95,8 +95,13 @@ function line(f, text, size, x, baseline, color) {
 }
 const taglines = ["Your rentals' maintenance line,", 'answered day and night', 'by call or text.']
 const ogText = taglines.map((t, i) => line(regular, t, 40, 64, 330 + i * 54, WHITE)).join('\n')
-const badge = `<rect x="64" y="500" width="236" height="48" rx="24" fill="none" stroke="${MINT}" stroke-width="2"/>` +
-  line(regular, 'Launching soon', 24, 92, 532, MINT)
+// Badge: the starting price (was "Launching soon" until the site linked to the app, 13 Dec 2026).
+const BADGE = 'Starting at USD 197/month'
+const badgeWidth = Math.round(
+  regular.layout(BADGE).glyphs.reduce((w, g) => w + g.advanceWidth * (24 / regular.unitsPerEm) - 0.24, 0) + 56,
+)
+const badge = `<rect x="64" y="500" width="${badgeWidth}" height="48" rx="24" fill="none" stroke="${MINT}" stroke-width="2"/>` +
+  line(regular, BADGE, 24, 92, 532, MINT)
 const ogSvg = svg(1200, 630, `<rect width="1200" height="630" fill="${NAVY}"/>
 <g transform="translate(64 120) scale(.42)">${files.dark.s.replace(/^<svg[^>]*>|<\/svg>\s*$/g, '').replace(/<title>.*?<\/title>/, '')}</g>
 ${ogText}

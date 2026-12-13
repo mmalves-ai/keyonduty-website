@@ -6,12 +6,16 @@ managers. Tenants call or text one number; the AI separates real emergencies fro
 requests, tells callers to dial 911 first when lives are at risk, dispatches the landlord's own
 vendor and keeps landlord and tenant updated by text (starting at USD 197/month, up to 150 doors).
 
-**Status: Coming soon.** The product cannot be bought yet; the site's calls to action are
-"Contact us" and "Get launch alerts" (the parent site's form). This repository is **the website
-only**: what the product does, how it works, who it is for, the price shown as information, FAQ,
-the legal and compliance pages (Terms, Privacy, SMS Terms, Acceptable Use, SMS opt-in, data
-deletion) and a Contact page, in English and Spanish (`/es`). It does not contain the product app,
-a signup or checkout, or any product backend.
+**Status: on sale through the product app (owner decision of 13 Dec 2026).** The site's calls to action
+point to the product: "Get started" → `https://app.keyonduty.com/signup` (pricing card:
+`?plan=standard`; Spanish pages add `lang=es`), "Log in" → `https://app.keyonduty.com/login`, and
+"Try the live demo" → `https://go.keyonduty.com/#demo` (Spanish: `/es/#demo`), plus "Contact us".
+This repository is still **the website only**: what the product does, how it works, who it is for,
+the price, FAQ, the legal and compliance pages (Terms, Privacy, SMS Terms, Acceptable Use, SMS
+opt-in, data deletion) and a Contact page, in English and Spanish (`/es`). Signup, checkout and the
+product itself live in the app (`keyonduty-app`); this repository has no signup, checkout or
+product backend of its own. The app and landing URLs are configuration (`site/config/production.json`
+`appUrl` / `landingUrl`, env `VITE_APP_URL` / `VITE_LANDING_URL`).
 
 Scope, facts and contracts: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
@@ -20,7 +24,7 @@ Scope, facts and contracts: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 ```
 site/    Vue 3 + Vite + vite-ssg: prerendered static HTML, English + /es
 api/     website API (Fastify 5 + Knex + MariaDB): contact form and SMS opt-in records only
-shared/  plans.js (price shown as information), sample/ (sample call transcript)
+shared/  plans.js (price shown = the app's Standard plan), sample/ (sample call transcript)
 deploy/  apache/ (vhost body), shared-host/ (server kit, autodeploy), README.md
 docs/    briefs, brand assets, image sources, ARCHITECTURE.md
 ```

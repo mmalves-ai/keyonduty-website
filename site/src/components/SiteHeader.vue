@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { useCopy } from '@/i18n/index.js'
 import { LOCALES, localizePath, splitLocalePath } from '@/router/paths.js'
 import BrandLogo from './BrandLogo.vue'
+import AppLink from './AppLink.vue'
 
 const route = useRoute()
 const { t, lp, locale } = useCopy()
@@ -41,6 +42,9 @@ const languages = computed(() =>
           <li v-for="item in NAV" :key="item.key">
             <RouterLink :to="lp(item.path)">{{ t(`global.nav.${item.key}`) }}</RouterLink>
           </li>
+          <li class="site-header__login">
+            <AppLink kind="login" variant="" />
+          </li>
         </ul>
       </nav>
 
@@ -58,9 +62,7 @@ const languages = computed(() =>
             </RouterLink>
           </li>
         </ul>
-        <RouterLink :to="lp('/contact')" class="btn btn--primary site-header__cta">
-          {{ t('global.cta.contact') }}
-        </RouterLink>
+        <AppLink kind="signup" class="site-header__cta" />
       </div>
     </div>
   </header>
@@ -125,8 +127,9 @@ const languages = computed(() =>
   padding-left: 0;
 }
 
-/* Small screens: the four links share one full row (Spanish labels are
-   longer) and wrap instead of hiding off-screen on very narrow phones. */
+/* Small screens: the links (incl. "Log in" to the app) share one full row
+   (Spanish labels are longer) and wrap instead of hiding off-screen on very
+   narrow phones. */
 .site-header__nav ul {
   flex-wrap: wrap;
   justify-content: space-between;
@@ -172,18 +175,29 @@ const languages = computed(() =>
   min-height: 44px;
   padding: 0.5rem 0.9rem;
   font-size: var(--fs-14);
+  white-space: nowrap;
 }
 
-/* Narrow phones (up to 399px, which covers the common 360-390px widths):
-   "Contact" stays in the nav row; the duplicate header button ("Contáctenos"
-   is one unbreakable word) would push the row past the screen edge. */
-@media (max-width: 399px) {
+/* "Log in" goes to the product app: set apart from the site's own pages on
+   wide screens (one header row from 1100px: five links plus the button need
+   the room, the Spanish labels are longer). */
+@media (min-width: 1100px) {
+  .site-header__login {
+    margin-left: var(--space-2);
+    padding-left: var(--space-2);
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+/* Very narrow phones (up to 359px): the "Get started" button would push the
+   logo row past the screen edge; the hero and the closing band still have it. */
+@media (max-width: 359px) {
   .site-header__cta {
     display: none;
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
   .site-header__inner {
     grid-template-columns: auto 1fr auto;
     grid-template-areas: 'logo nav actions';

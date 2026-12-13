@@ -59,7 +59,7 @@ describe('POST /api/contact', () => {
     assert.equal(ack.subject, 'We received your message');
     assert.match(ack.text, /^Hello,\n\nThanks for contacting KeyOnDuty\./);
     assert.ok(!ack.text.includes('Maria') && !ack.html.includes('Maria'), 'no visitor text in the ack');
-    assert.match(ack.text, /"Pricing and launch"/);
+    assert.match(ack.text, /"Pricing and plans"/);
     assert.match(ack.text, /KeyOnDuty, a Vinci Intelligence product/);
     assert.match(ack.text, /Vinci Intelligence LLC · 8 The Green, Suite A, Dover, DE 19901, United States/);
     assert.ok(ack.html.includes('<p>Hello,</p>'));

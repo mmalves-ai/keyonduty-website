@@ -2,6 +2,7 @@
 // the same route meta (locale, basePath) as in the prerendered site.
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { mount, flushPromises } from '@vue/test-utils'
+import { createHead } from '@unhead/vue/client'
 import { routes } from '../src/router/routes.js'
 import { loadRouteCopy } from '../src/i18n/index.js'
 
@@ -15,7 +16,8 @@ export async function mountAt(component, path = '/', options = {}) {
   await router.isReady()
   const wrapper = mount(component, {
     attachTo: document.body,
-    global: { plugins: [router] },
+    // A head instance too, so whole pages (usePageHead) can be mounted.
+    global: { plugins: [router, createHead()] },
     ...options,
   })
   await flushPromises()

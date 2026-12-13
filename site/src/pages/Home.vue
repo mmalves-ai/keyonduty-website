@@ -12,7 +12,7 @@ import PlansTable from '@/components/PlansTable.vue'
 import ComplianceList from '@/components/ComplianceList.vue'
 import FaqList from '@/components/FaqList.vue'
 import ContactCta from '@/components/ContactCta.vue'
-import LaunchAlertsLink from '@/components/LaunchAlertsLink.vue'
+import AppLink from '@/components/AppLink.vue'
 import RichText from '@/components/RichText.js'
 
 const { t, tm, lp } = useCopy()
@@ -30,14 +30,12 @@ const faqItems = computed(() => tm('shared.faq') || [])
           <h1 id="hero-title" class="hero__title">{{ t('home.hero.h1') }}</h1>
           <p class="hero__sub">{{ t('home.hero.sub') }}</p>
           <div class="hero__actions">
-            <RouterLink :to="lp('/contact')" class="btn btn--primary">
-              {{ t('global.cta.contact') }}
-            </RouterLink>
-            <LaunchAlertsLink />
+            <AppLink kind="signup" />
+            <AppLink kind="demo" variant="secondary" />
           </div>
-          <p class="hero__status">
-            <span class="status-chip">{{ t('global.status') }}</span>
-            <span class="hero__status-text">{{ t('home.hero.statusText') }}</span>
+          <p class="hero__account">
+            {{ t('home.hero.haveAccount') }}
+            <AppLink kind="login" variant="" />
           </p>
           <ul class="hero__trust">
             <li v-for="(item, index) in tm('home.hero.trust')" :key="index">{{ item }}</li>
@@ -243,14 +241,14 @@ const faqItems = computed(() => tm('shared.faq') || [])
   color: var(--color-accent-dark);
 }
 
-.hero__status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-  margin-top: var(--space-5);
+.hero__account {
+  margin-top: var(--space-4);
   font-size: var(--fs-14);
   color: var(--color-text-muted);
+}
+
+.hero__account a {
+  font-weight: 600;
 }
 
 .hero__visual {

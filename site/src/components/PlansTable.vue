@@ -1,8 +1,10 @@
 <script setup>
-// The single monthly plan as information (Coming soon, nothing to buy): "Starting
-// at" price and the doors note from shared/plans.js, "What you get" and the billing note.
+// The monthly plan: "Starting at" price and the doors note from shared/plans.js
+// (= the app's Standard plan), "What you get", the billing note and "Get started"
+// (product app signup with plan=standard preselected).
 import { PLAN } from '@shared/plans.js'
 import { useCopy } from '@/i18n/index.js'
+import AppLink from './AppLink.vue'
 
 defineProps({
   headingLevel: { type: Number, default: 3 },
@@ -25,10 +27,6 @@ const { t, tm } = useCopy()
         <span class="plans__period">{{ t('shared.plans.perMonth') }}</span>
         <span class="plans__doors">{{ t('shared.plans.doors') }}</span>
       </p>
-      <p class="plans__status">
-        <span class="status-chip">{{ t('global.status') }}</span>
-        <span>{{ t('shared.plans.status') }}</span>
-      </p>
       <p class="plans__includes">{{ t('shared.plans.includesTitle') }}</p>
       <ul class="check-list">
         <li v-for="(item, index) in tm('shared.plans.includes')" :key="index">
@@ -36,6 +34,9 @@ const { t, tm } = useCopy()
         </li>
       </ul>
       <p class="plans__note">{{ t('shared.plans.note') }}</p>
+      <p class="plans__action">
+        <AppLink kind="signup" :plan="PLAN.appPlan" class="plans__cta" />
+      </p>
     </article>
   </div>
 </template>
@@ -87,13 +88,8 @@ const { t, tm } = useCopy()
   font-weight: 600;
 }
 
-.plans__status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-  font-size: var(--fs-14);
-  color: var(--color-text-muted);
+.plans__cta {
+  width: 100%;
 }
 
 .plans__includes {

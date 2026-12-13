@@ -1,13 +1,17 @@
 // Single source of truth for the price shown on the website (Vinci Intelligence website spec
-// v1.5, Part B4.2, owner decision 11 Dec 2026). Information only: the website sells nothing.
-// One monthly plan, "Starting at USD 197/month (up to 150 doors)". No tiers, no usage limits, no setup fee, no
-// annual plan, no free trial; 14-day money-back guarantee.
+// v1.5, Part B4.2, owner decision 11 Dec 2026). The website does not sell by itself: its
+// "Get started" buttons open the product app's signup (app.keyonduty.com/signup?plan=...).
+// One monthly plan shown, "Starting at USD 197/month (up to 150 doors)" = the app's Standard
+// plan (keyonduty-app shared/constants.js PLANS.standard: priceUsd 197, limits.doors 150).
+// No setup fee, no annual plan, no free trial; 14-day money-back guarantee.
 
 export const CURRENCY = "USD";
 export const REFUND_WINDOW_DAYS = 14;
 
 export const PLAN = Object.freeze({
   id: "keyonduty",
+  // The app plan this price is (signup ?plan=standard preselects it).
+  appPlan: "standard",
   priceUsd: 197,
   // A starting price: copy always says "Starting at", never a flat or final price.
   startingAt: true,

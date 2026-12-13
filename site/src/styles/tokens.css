@@ -62,7 +62,7 @@
 
   --container-max: 72rem;
   --gutter: var(--space-5);
-  /* Sticky header height: two rows (logo/actions + nav) below 900px. Used by
+  /* Sticky header height: two rows (logo/actions + nav) below 1100px. Used by
      scroll-padding-top and by the router's anchor offset (src/main.js). */
   --header-height: 7.5rem;
 
@@ -76,8 +76,9 @@
   --z-banner: 80;
 }
 
-/* Narrowest phones: the Spanish nav row wraps to two lines. */
-@media (max-width: 399px) {
+/* Narrow phones: the Spanish nav row (five links, incl. "Iniciar sesión")
+   wraps to two lines. */
+@media (max-width: 479px) {
   :root {
     --header-height: 9rem;
   }
@@ -89,15 +90,14 @@
   }
 }
 
-@media (min-width: 900px) {
-  :root {
-    --header-height: 4rem;
-  }
-}
-
 @media (min-width: 1024px) {
   :root {
     --section-pad: var(--space-16);
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
     --header-height: 4.5rem;
   }
 }

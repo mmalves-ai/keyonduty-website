@@ -1,7 +1,7 @@
 // JSON-LD builders. Organization is added on every page (App.vue); Product
-// with its one monthly Offer (starting price, information only) on the home and
-// pricing pages. Coming soon: the Offer carries no availability (not even
-// PreOrder). No ratings or reviews anywhere (brief rule: no invented ratings).
+// with its one monthly Offer (starting price = the app's Standard plan) on the home
+// and pricing pages. The product is on sale through the app's signup, so the Offer
+// is InStock. No ratings or reviews anywhere (brief rule: no invented ratings).
 import { CURRENCY, PLAN } from '@shared/plans.js'
 import { siteConfig } from '../../site.config.js'
 
@@ -62,6 +62,7 @@ export function productJsonLd({
         name: config.siteName,
         price,
         priceCurrency: CURRENCY,
+        availability: 'https://schema.org/InStock',
         url: pricingUrl,
         priceSpecification: {
           '@type': 'UnitPriceSpecification',

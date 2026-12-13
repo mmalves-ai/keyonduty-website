@@ -12,8 +12,9 @@
     },
     "cta": {
       "contact": "Contáctenos",
-      "launchAlerts": "Reciba avisos del lanzamiento",
-      "launchAlertsHint": "(abre el sitio web de Vinci Intelligence)",
+      "getStarted": "Comenzar",
+      "login": "Iniciar sesión",
+      "demo": "Pruebe la demo en vivo",
       "howItWorks": "Vea cómo funciona",
       "pricing": "Vea los precios",
       "whoItsFor": "Vea qué atiende",
@@ -56,8 +57,7 @@
       "ok": "Aceptar",
       "optOut": "Excluirme de cookies de analítica",
       "more": "Política de Privacidad"
-    },
-    "status": "Próximamente"
+    }
   },
   "meta": {
     "home": {
@@ -71,7 +71,7 @@
     },
     "pricing": {
       "title": "Precios | KeyOnDuty",
-      "description": "KeyOnDuty: desde USD {price}/mes (hasta {doors} unidades). Facturación mensual, sin cargo de instalación, garantía de devolución de 14 días, cancele cuando quiera. Próximamente."
+      "description": "KeyOnDuty: desde USD {price}/mes (hasta {doors} unidades). Facturación mensual, sin cargo de instalación, garantía de devolución de 14 días, cancele cuando quiera. Comience en línea."
     },
     "whoItsFor": {
       "title": "Para quién es | KeyOnDuty",
@@ -79,7 +79,7 @@
     },
     "faq": {
       "title": "Preguntas frecuentes | KeyOnDuty",
-      "description": "Respuestas sobre KeyOnDuty: cómo lo contactan los inquilinos, inglés y español, aviso de IA y grabación de llamadas, el límite del 911, sus propios proveedores, precios, la garantía de devolución de 14 días y el lanzamiento."
+      "description": "Respuestas sobre KeyOnDuty: cómo lo contactan los inquilinos, inglés y español, aviso de IA y grabación de llamadas, el límite del 911, sus propios proveedores, precios, la garantía de devolución de 14 días y cómo comenzar."
     },
     "contact": {
       "title": "Contáctenos | KeyOnDuty",
@@ -99,7 +99,7 @@
       "eyebrow": "Línea de mantenimiento 24/7 para propietarios y pequeños administradores de propiedades",
       "h1": "La línea de mantenimiento de sus propiedades en alquiler, atendida de día y de noche por llamada o mensaje de texto.",
       "sub": "Los inquilinos llaman o envían un mensaje de texto a un solo número. La IA separa las emergencias reales de las solicitudes de rutina, indica a quien llama que marque primero al 911 cuando hay vidas en riesgo, envía a su propio proveedor y los mantiene informados a usted y al inquilino por mensaje de texto.",
-      "statusText": "KeyOnDuty todavía no está disponible para comprar. Reciba avisos del lanzamiento o pregúntenos lo que quiera.",
+      "haveAccount": "¿Ya es cliente?",
       "trust": [
         "Garantía de devolución de 14 días",
         "Cancele cuando quiera",
@@ -140,7 +140,7 @@
     },
     "whatYouGet": {
       "eyebrow": "Lo que obtiene",
-      "title": "Todo en un solo plan mensual",
+      "title": "Todo incluido en su plan mensual",
       "items": [
         "Una línea de mantenimiento atendida 24/7 por llamada y mensaje de texto",
         "Clasificación de emergencias con un guion de 911 primero para situaciones de riesgo para la vida",
@@ -178,7 +178,7 @@
     },
     "plans": {
       "eyebrow": "Precios",
-      "title": "Un solo plan mensual, con el precio a la vista",
+      "title": "Precios mensuales, a la vista",
       "intro": "Desde USD {price}/mes (hasta {doors} unidades). Facturación mensual, sin cargo de instalación."
     },
     "guarantee": {
@@ -197,8 +197,8 @@
       "title": "Preguntas frecuentes"
     },
     "contactCta": {
-      "title": "¿Preguntas sobre KeyOnDuty?",
-      "text": "KeyOnDuty se lanzará pronto. Pregúntenos lo que quiera, o reciba avisos del lanzamiento para enterarse cuando esté listo."
+      "title": "Dele a sus propiedades una línea de mantenimiento que responde",
+      "text": "Cree su cuenta en línea, configure su número y sus proveedores, y comparta el número con sus inquilinos. ¿Tiene preguntas antes? Contáctenos, o pruebe la demo en vivo y sea el inquilino."
     }
   },
   "shared": {
@@ -236,12 +236,11 @@
     ],
     "plans": {
       "name": "KeyOnDuty",
-      "summary": "Un solo plan para sus propiedades en alquiler, con facturación mensual.",
+      "summary": "La línea de mantenimiento de sus propiedades en alquiler, con facturación mensual.",
       "startingAt": "Desde",
       "currency": "USD",
       "perMonth": "/mes",
       "doors": "Hasta {doors} unidades",
-      "status": "Se muestra a modo informativo. KeyOnDuty todavía no está disponible para comprar.",
       "includesTitle": "Lo que obtiene",
       "includes": [
         "Una línea de mantenimiento atendida 24/7 por llamada y mensaje de texto",
@@ -274,9 +273,9 @@
         "a": "Los proveedores son suyos: KeyOnDuty los contacta, no los suministra ni garantiza su trabajo. Contacta al plomero, electricista o técnico de mantenimiento que usted eligió para ese tipo de problema."
       },
       {
-        "id": "launch",
-        "q": "¿Cuándo puedo usar KeyOnDuty?",
-        "a": "KeyOnDuty se lanzará pronto, y todavía no está disponible para comprar. [Reciba avisos del lanzamiento]({launchAlertsUrl}) para enterarse cuando esté listo, o [contáctenos](/contact) con cualquier pregunta."
+        "id": "get-started",
+        "q": "¿Cómo comienzo?",
+        "a": "[Cree su cuenta]({signupUrl}) en línea y elija su plan. ¿Ya es cliente? [Inicie sesión]({loginUrl}). ¿Quiere escucharlo antes? [Pruebe la demo en vivo]({demoUrl}), o [contáctenos](/contact) con cualquier pregunta."
       }
     ]
   },
@@ -334,7 +333,7 @@
   "pricing": {
     "eyebrow": "Precios",
     "h1": "Precios mensuales simples",
-    "intro": "Un solo plan, desde USD {price}/mes (hasta {doors} unidades). KeyOnDuty se lanzará pronto: el precio se muestra a modo informativo.",
+    "intro": "Desde USD {price}/mes (hasta {doors} unidades). Facturación mensual, sin cargo de instalación, garantía de devolución de 14 días.",
     "tableCaption": "Precios de KeyOnDuty",
     "detailsTitle": "Cómo funciona la facturación",
     "details": [
@@ -346,7 +345,7 @@
     ],
     "questions": {
       "title": "¿Preguntas? Contáctenos",
-      "text": "¿Quiere saber si KeyOnDuty es adecuado para sus propiedades en alquiler? Envíenos un mensaje, o reciba avisos del lanzamiento."
+      "text": "¿Quiere saber si KeyOnDuty es adecuado para sus propiedades en alquiler? Comience en línea, envíenos un mensaje o pruebe la demo en vivo."
     }
   },
   "whoItsFor": {
@@ -453,7 +452,7 @@
   "contact": {
     "eyebrow": "Contacto",
     "h1": "Contáctenos",
-    "intro": "¿Preguntas sobre KeyOnDuty, los precios o el lanzamiento? Envíenos un mensaje y le responderemos por correo electrónico.",
+    "intro": "¿Preguntas sobre KeyOnDuty, los precios o cómo comenzar? Envíenos un mensaje y le responderemos por correo electrónico.",
     "aside": {
       "title": "Otras formas de comunicarse con nosotros",
       "support": "Soporte: {supportEmail}",
@@ -470,7 +469,7 @@
       "phoneHint": "Solo se usa para responder a este mensaje.",
       "topic": "¿Sobre qué es?",
       "topics": {
-        "sales": "Precios y lanzamiento",
+        "sales": "Precios y planes",
         "support": "Preguntas sobre el producto",
         "privacy": "Privacidad o solicitud de datos",
         "partnership": "Alianza comercial",

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { buildRobots, buildSitemap } from '../scripts/seo-files.mjs'
 import { organizationJsonLd, productJsonLd } from '../src/seo/jsonld.js'
 import { alternateLinks } from '../src/composables/usePageHead.js'
-import { launchAlertsUrl, resolveConfig, siteConfig } from '../site.config.js'
+import { appLinks, resolveConfig, siteConfig } from '../site.config.js'
 import production from '../config/production.json'
 
 describe('config', () => {
@@ -13,15 +13,26 @@ describe('config', () => {
       siteUrl: production.siteUrl,
       supportPhone: null,
       vinciUrl: production.vinciUrl,
-      launchAlertsUrl: `${production.vinciUrl}/notify?product=keyonduty`,
+      appUrl: 'https://app.keyonduty.com',
+      landingUrl: 'https://go.keyonduty.com',
     })
     const env = {
       VITE_SITE_URL: 'https://staging.example.com/',
       VITE_SUPPORT_PHONE: '+15555550100',
     }
-    expect(launchAlertsUrl('https://v.example/', 'es')).toBe(
-      'https://v.example/es/notify?product=keyonduty',
-    )
+    expect(
+      appLinks('es', { appUrl: 'https://app.example', landingUrl: 'https://go.example' }),
+    ).toEqual({
+      signupUrl: 'https://app.example/signup?lang=es',
+      loginUrl: 'https://app.example/login?lang=es',
+      demoUrl: 'https://go.example/es/#demo',
+    })
+    expect(
+      resolveConfig({
+        VITE_APP_URL: 'https://app.staging/',
+        VITE_LANDING_URL: 'https://go.staging',
+      }),
+    ).toMatchObject({ appUrl: 'https://app.staging', landingUrl: 'https://go.staging' })
     expect(resolveConfig(env)).toMatchObject({
       siteUrl: 'https://staging.example.com',
       supportPhone: '+15555550100',
@@ -61,7 +72,8 @@ describe('JSON-LD', () => {
     expect(data.description).toBe('d')
     expect(data.offers.map((o) => [o.price, o.priceCurrency])).toEqual([['197', 'USD']])
     expect(data.offers[0].priceSpecification).toMatchObject({ unitCode: 'MON', minPrice: '197' })
-    expect(JSON.stringify(data)).not.toMatch(/aggregateRating|review|availability|PreOrder/i)
+    expect(JSON.stringify(data)).not.toMatch(/aggregateRating|review|PreOrder/i)
+    expect(data.offers[0].availability).toBe('https://schema.org/InStock')
     expect(data.name).toBe('KeyOnDuty')
     const es = productJsonLd({ description: 'd', url: 'u', pricingUrl: 'p', category: 'c' })
     expect(es.category).toBe('c')

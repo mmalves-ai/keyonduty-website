@@ -1,9 +1,11 @@
 {
-  "_note": "Production configuration of the public website (configuration, not code). site.config.js reads it and lets VITE_SITE_URL / VITE_SUPPORT_PHONE / VITE_GA_ID override it at build time. gaMeasurementId is the public Google Analytics 4 id: gtag.js loads only in the browser, after hydration, unless the visitor opted out or sends Global Privacy Control. supportPhone stays null until a U.S. support number exists: it is rendered only when set.",
+  "_note": "Production configuration of the public website (configuration, not code). site.config.js reads it and lets VITE_SITE_URL / VITE_SUPPORT_PHONE / VITE_GA_ID / VITE_APP_URL / VITE_LANDING_URL override it at build time. appUrl is the product app (Log in, Get started = appUrl/signup); landingUrl is the product landing page that hosts the live demo (#demo). gaMeasurementId is the public Google Analytics 4 id: gtag.js loads only in the browser, after hydration, unless the visitor opted out or sends Global Privacy Control. supportPhone stays null until a U.S. support number exists: it is rendered only when set.",
   "siteUrl": "https://keyonduty.com",
   "supportEmail": "support@keyonduty.com",
   "privacyEmail": "privacy@keyonduty.com",
   "supportPhone": null,
   "vinciUrl": "https://vinci-intelligence.com",
+  "appUrl": "https://app.keyonduty.com",
+  "landingUrl": "https://go.keyonduty.com",
   "gaMeasurementId": "G-HS9PJH7HBJ"
 }

@@ -1,28 +1,41 @@
 # keyonduty.com: website architecture (current phase)
 
-## 0. Scope of this repository (decision of 12 Dec 2026, see §8)
+## 0. Scope of this repository (decision of 12 Dec 2026, updated 13 Dec 2026, see §8)
 
 This repository is the **public website of KeyOnDuty**, a Vinci Intelligence product, and nothing
 else. It follows the shape of the sibling product site `leadtocall60.com`
 (`/home/mmalves/workspace/vinci-intelligence/lead-to-call-website`, in production since
 7 Dec 2026), from which it was cloned and adapted.
 
-**Product status: Coming soon** ("Launching soon"; never a launch day or month). The product
-cannot be bought yet. The site must never say or imply that KeyOnDuty is live, available,
-"answering calls today", or that anyone can sign up now.
+**Product status: on sale through the product app** (owner decision of 13 Dec 2026; until then
+the site was "Coming soon" with "Contact us" and "Get launch alerts", both retired except Contact).
+The site links to the app; it still sells nothing by itself.
 
 - IN scope: an institutional product website (what KeyOnDuty does, how it works, who it is for,
-  what it handles, the price shown as information, FAQ incl. AI disclosure, call recording and
-  the 911 limit), the legal and compliance pages (Terms, Privacy, SMS Terms, Acceptable Use, SMS
-  opt-in page, data deletion), a Contact page, English + Spanish (`/es`), and a **small website
-  API** that only serves the website's own forms (contact messages, SMS opt-in consent records).
-- OUT of scope: the product app, signup, checkout, any product backend (call answering, numbers,
-  triage, vendor dispatch, texts to tenants or vendors). Do not build, stub or link any of it.
-  No "Get started", "Buy", "Sign up", "Start", "Try", "Book a demo", "Talk to sales" or demo-call
-  CTA anywhere.
-- CTAs allowed: **"Contact us"** → `/contact` (header + pages) and **"Get launch alerts"** →
-  `https://vinci-intelligence.com/notify?product=keyonduty` (the parent site's launch-alert
-  form, preselects KeyOnDuty; build the URL from config `vinciUrl`, never hard-code the domain).
+  what it handles, the price, FAQ incl. AI disclosure, call recording and the 911 limit), the
+  legal and compliance pages (Terms, Privacy, SMS Terms, Acceptable Use, SMS opt-in page, data
+  deletion), a Contact page, English + Spanish (`/es`), **links to the product app and to the live
+  demo**, and a **small website API** that only serves the website's own forms (contact messages,
+  SMS opt-in consent records).
+- OUT of scope: the product app itself, signup, checkout, any product backend (call answering,
+  numbers, triage, vendor dispatch, texts to tenants or vendors). Do not build or stub any of it
+  here: the site **links** to the app (`keyonduty-app`, https://app.keyonduty.com) and to its
+  landing (https://go.keyonduty.com).
+- CTAs (all URLs from config, never hard-coded in components or copy: `appUrl` / `landingUrl` in
+  `site/config/production.json`, env `VITE_APP_URL` / `VITE_LANDING_URL`; helpers `signupUrl`,
+  `loginUrl`, `demoUrl`, `appLinks` in `site/site.config.js`, component `AppLink.vue`, copy
+  placeholders `{signupUrl}`, `{loginUrl}`, `{demoUrl}`):
+  - **"Get started"** / "Comenzar" → `{appUrl}/signup` (header button, hero, closing band, footer);
+    the pricing card → `{appUrl}/signup?plan=standard`. The app's signup contract: `plan=standard|pro`
+    (anything else opens as Standard) and `lang=es` from Spanish pages (English adds nothing).
+  - **"Log in"** / "Iniciar sesión" → `{appUrl}/login` (`?lang=es` on `/es` pages): header nav,
+    hero line "Already a customer?", footer, FAQ.
+  - **"Try the live demo"** / "Pruebe la demo en vivo" → `{landingUrl}/#demo` (`{landingUrl}/es/#demo`
+    on `/es` pages): the landing's "Be the tenant. We'll call you." section.
+  - **"Contact us"** → `/contact` (nav, closing band, FAQ).
+  The post-build gate (`scripts/check-dist.mjs`) fails when an app or demo link is in the other
+  language, when a home page lacks the signup, login or demo link, or when a retired
+  `/notify?product=keyonduty` launch-alert link is left.
 
 Why the legal pages matter now: Meta (ads landing review, Business Verification: public Privacy,
 Terms and data-deletion URLs), Twilio A2P 10DLC (Privacy with the exact mobile-data paragraph,
@@ -43,9 +56,9 @@ Use this wording; do not add facts. Paraphrase only for headings and short conne
 | Category / audience | "24/7 maintenance line" for "Landlords and small property managers" |
 | Tagline | "Your rentals' maintenance line, answered day and night by call or text." |
 | Summary | "Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, dispatches your own vendor and keeps you and the tenant updated by text." |
-| Price (information only) | from `shared/plans.js`: "Starting at USD 197/month (up to 150 doors)", monthly, no setup fee, no free trial, 14-day money-back guarantee, cancel anytime from the account. No tiers, minute limits, add-ons or integrations exist: do not invent any |
+| Price | from `shared/plans.js`: "Starting at USD 197/month (up to 150 doors)" = the app's **Standard** plan (`keyonduty-app/shared/constants.js` `PLANS.standard`: 197, 150 doors), monthly, no setup fee, no free trial, 14-day money-back guarantee, cancel anytime from the account. The app also sells **Pro** (USD 347/month, up to 500 doors), chosen on the signup page; the site does not list Pro or the app's usage allowances yet (owner to decide). Do not invent add-ons or integrations |
 | Languages | the AI answers in English and Spanish; site in English (default) and Spanish `/es` |
-| Status | Coming soon: "Launching soon". Never a date or month |
+| Status | On sale through the app (Get started → app signup). No "Coming soon" wording |
 
 **Who it's for:** "Independent landlords and small property managers with a few units up to about
 150 doors who don't have a staffed maintenance line and still get tenant calls at night, on
@@ -107,25 +120,25 @@ people, no addresses beyond "Unit 4B". One English sample, one Spanish sample.
 
 | Path | Page | Notes |
 |---|---|---|
-| `/` | Home | hero (photo `hero-night`), problem, 3 steps, what you get, what it handles (teaser), sample, price, guarantee + Good to know, compliance teaser, FAQ teaser, CTA band (Contact us + Get launch alerts) |
+| `/` | Home | hero (photo `hero-night`), problem, 3 steps, what you get, what it handles (teaser), sample, price, guarantee + Good to know, compliance teaser, FAQ teaser, CTA band (Get started + Contact us + Try the live demo); hero: Get started + Try the live demo, "Already a customer? Log in" |
 | `/how-it-works` | How it works | 3 steps in detail, emergency vs routine triage, 911-first, vendor dispatch, text updates, Good to know |
-| `/pricing` | Pricing | one plan "Starting at USD 197/month (up to 150 doors)", What you get, billing details (monthly, no setup fee, 14-day money-back, cancel from the account), "Launching soon" note, "Questions? Contact us" |
+| `/pricing` | Pricing | one plan "Starting at USD 197/month (up to 150 doors)", What you get, billing details (monthly, no setup fee, 14-day money-back, cancel from the account), "Get started" on the card (`signup?plan=standard`), "Questions? Contact us" band |
 | `/who-its-for` | Who it's for (replaces the template's `/trades`) | landlords and small PMs (few units up to about 150 doors), what it handles: emergencies (fire, gas, flooding, no heat → 911 first when life is at risk) and routine repairs, dispatched to your own plumber, electrician or handyman; request-type cards with photos `request-leak`, `request-heat`, `request-power`, `request-repair`; "A good fit if you" list |
-| `/faq` | FAQ | incl. how tenants reach it (one number, call or text, or forwarding), English/Spanish, AI disclosure, recording notice, 911 limit, vendors are yours, what happens with routine requests, price and doors, guarantee and cancellation, when it launches ("Launching soon"; get launch alerts) |
+| `/faq` | FAQ | incl. how tenants reach it (one number, call or text, or forwarding), English/Spanish, AI disclosure, recording notice, 911 limit, vendors are yours, what happens with routine requests, price and doors, guarantee and cancellation, how to get started (`get-started`: signup, login, live demo, contact) |
 | `/contact` | Contact | contact form = the CTA; topics sales/support/privacy/partnership/other |
 | `/terms`, `/privacy`, `/sms-terms`, `/sms-opt-in`, `/acceptable-use`, `/data-deletion` | Legal / compliance | see §4 |
 | `/404` | Not found | English only |
 
 Footer on every page: Terms, Privacy, SMS Terms, Acceptable Use, SMS opt-in, Data deletion,
-Contact, Vinci Intelligence LLC + address, support email, U.S. phone when set,
-"A Vinci Intelligence product". Header CTA: "Contact us". Cookie banner (opt-out model, GPC
+Contact, Get started, Log in, Try the live demo, Vinci Intelligence LLC + address, support email,
+U.S. phone when set, "A Vinci Intelligence product". Header: nav (How it works, Pricing, FAQ,
+Contact, Log in) + "Get started" button (one row from 1100px, two rows below). Cookie banner (opt-out model, GPC
 respected). Analytics: Google Analytics 4 only (config `gaMeasurementId`, env `VITE_GA_ID`),
 gtag.js injected from the bundle after hydration unless the visitor opted out or sends GPC,
 Consent Mode v2 with ad storage always denied, Google signals off, manual `page_view` per route,
 disclosed in Privacy; no other tracker or pixel. Sitemap, robots, canonical, hreflang
 en/es/x-default, OG image `og/og-default.png`, JSON-LD Organization (+ Product with one Offer at
-USD 197/month as the starting price, information only, `availability: PreOrder` is NOT allowed
-either: omit availability). Lighthouse mobile ≥ 90 (target 95+), axe zero violations.
+USD 197/month as the starting price, `availability: InStock` since the site links to the app's signup). Lighthouse mobile ≥ 90 (target 95+), axe zero violations.
 
 ## 4. SMS program and legal pages
 
@@ -224,8 +237,10 @@ Never touch `/var/www/html/leadtocall` or `/var/www/html/vinciintelligence`.
 1. The brief handed over (`docs/website (v1.5).md`) is the corporate-site brief; keyonduty.com is
    built as the **KeyOnDuty product site** from its Part B4.1 facts, in the proven shape of
    leadtocall60.com.
-2. Status "Coming soon": CTAs are "Contact us" and "Get launch alerts" (parent site form). No
-   purchase path.
+2. (12 Dec) Status "Coming soon": CTAs "Contact us" and "Get launch alerts". **Superseded on
+   13 Dec 2026** by the owner: the site points to the app (Get started, Log in, live demo, see §0);
+   launch alerts and every "Launching soon" wording were removed (copy, plan card, FAQ, JSON-LD,
+   OG image badge, now "Starting at USD 197/month").
 3. Spanish `/es` is published (machine translation reviewed for meaning; legal pages carry the
    translation notice, English prevails), like the sibling site.
 4. Ports 3032/3432 (outside the reserved 3021-3031 range).

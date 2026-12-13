@@ -4,8 +4,10 @@
 // sentences of brief section 0c), or when a prerendered HTML file carries a
 // third-party script or an inline executable script (Google Analytics is
 // injected from the bundle in the browser only, after the consent rules ran),
-// or when a launch-alert link points to the parent site's form in the other
-// language (es/ pages must link /es/notify, English pages /notify).
+// or when a link to the product app (Get started, Log in) or to the live demo
+// opens it in the other language (es/ pages must add lang=es to app links and
+// use the landing's /es/ page; English pages neither), or when a home page lacks
+// the Get started, Log in or demo link, or when a retired launch-alert link remains.
 //
 // A2P readiness: the Twilio campaign needs a U.S. support phone on /sms-terms.
 // Until one is configured (supportPhone / VITE_SUPPORT_PHONE) the build only
@@ -15,6 +17,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { prerenderPaths } from '../src/router/paths.js'
+import { siteConfig } from '../site.config.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const TEXT = new Set([
@@ -50,14 +53,39 @@ export function forbiddenScripts(html) {
 }
 
 /**
- * Launch-alert links in the wrong language: Spanish pages (es/...) must link the
- * parent site's /es/notify form, English pages its /notify form.
+ * Links to the product app and to the live demo in the wrong language. Spanish pages
+ * (es/...) must open the app with lang=es and the landing's /es/ page; English pages
+ * neither. A retired launch-alert link (".../notify?product=keyonduty") is always a problem.
  */
-export function launchAlertsProblems(rel, html) {
+export function appLinkProblems(rel, html, config = siteConfig) {
   const spanish = rel.startsWith('es/')
-  return [...html.matchAll(/href="[^"]*?(\/es)?\/notify\?product=keyonduty"/g)]
-    .filter(([, es]) => Boolean(es) !== spanish)
-    .map(([tag]) => `launch-alert link in the wrong language in ${rel}: ${tag}`)
+  const problems = []
+  for (const [, raw] of html.matchAll(/href="([^"]*)"/g)) {
+    const href = raw.replace(/&amp;/g, '&')
+    if (/\/notify\?product=keyonduty/.test(href)) {
+      problems.push(`retired launch-alert link in ${rel}: ${href}`)
+    } else if (config.appUrl && href.startsWith(`${config.appUrl}/`)) {
+      const es = new URL(href).searchParams.get('lang') === 'es'
+      if (es !== spanish) problems.push(`app link in the wrong language in ${rel}: ${href}`)
+    } else if (config.landingUrl && href.startsWith(`${config.landingUrl}/`)) {
+      const es = new URL(href).pathname.startsWith('/es/')
+      if (es !== spanish) problems.push(`demo link in the wrong language in ${rel}: ${href}`)
+    }
+  }
+  return problems
+}
+
+/** Home pages must offer Get started (app signup), Log in (app login) and the live demo. */
+export function missingAppLinks(rel, html, config = siteConfig) {
+  const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map(([, h]) => h.replace(/&amp;/g, '&'))
+  const wanted = {
+    signup: (h) => h.startsWith(`${config.appUrl}/signup`),
+    login: (h) => h.startsWith(`${config.appUrl}/login`),
+    demo: (h) => h.startsWith(`${config.landingUrl}/`) && h.endsWith('#demo'),
+  }
+  return Object.entries(wanted)
+    .filter(([, test]) => !hrefs.some(test))
+    .map(([name]) => `${rel} has no ${name} link`)
 }
 
 /** dist-relative HTML file for a prerendered path ("/es/faq" -> "es/faq/index.html"). */
@@ -140,9 +168,9 @@ export function checkDist(dist) {
   }
   for (const file of walk(dist).filter((f) => extname(f) === '.html')) {
     const rel = relative(dist, file).split('\\').join('/')
-    for (const problem of launchAlertsProblems(rel, readFileSync(file, 'utf8'))) {
-      errors.push(problem)
-    }
+    const html = readFileSync(file, 'utf8')
+    errors.push(...appLinkProblems(rel, html))
+    if (rel === 'index.html' || rel === 'es/index.html') errors.push(...missingAppLinks(rel, html))
   }
   for (const page of ['privacy/index.html', 'sms-terms/index.html']) {
     const file = join(dist, page)

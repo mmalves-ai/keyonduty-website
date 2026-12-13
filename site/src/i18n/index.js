@@ -13,7 +13,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { PLAN, REFUND_WINDOW_DAYS } from '@shared/plans.js'
 import en from '../content/en.json'
-import { formatUsPhone, launchAlertsUrl, siteConfig } from '../../site.config.js'
+import { appLinks, formatUsPhone, siteConfig } from '../../site.config.js'
 import {
   DEFAULT_LOCALE,
   LOCALES,
@@ -40,7 +40,7 @@ export const GLOBAL_PARAMS = Object.freeze({
   supportPhone: siteConfig.supportPhone ? formatUsPhone(siteConfig.supportPhone) : null,
   price: PLAN.priceUsd,
   doors: PLAN.maxDoors,
-  launchAlertsUrl: siteConfig.launchAlertsUrl,
+  ...appLinks('en'),
   refundDays: REFUND_WINDOW_DAYS,
 })
 
@@ -89,9 +89,9 @@ function lookup(source, key) {
   return node
 }
 
-/** Facts that depend on the locale (the launch-alert form in the page's language). */
+/** Facts that depend on the locale (app signup/login and the live demo in the page's language). */
 function localeParams(locale) {
-  return { launchAlertsUrl: launchAlertsUrl(siteConfig.vinciUrl, locale) }
+  return appLinks(locale)
 }
 
 export function interpolate(text, params) {

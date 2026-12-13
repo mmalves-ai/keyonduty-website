@@ -2,8 +2,9 @@
 //
 // Domains, mailboxes, the support phone and the analytics id are configuration,
 // never code: they come from config/production.json, and the Vite env can
-// override the site URL, the phone and the Google Analytics id at build time
-// (VITE_SITE_URL, VITE_SUPPORT_PHONE, VITE_GA_ID).
+// override the site URL, the phone, the Google Analytics id, the product app and
+// the product landing at build time (VITE_SITE_URL, VITE_SUPPORT_PHONE, VITE_GA_ID,
+// VITE_APP_URL, VITE_LANDING_URL).
 //
 // Loaded by the browser bundle (import.meta.env) and by the Node build scripts
 // (process.env), so it must not import anything from Vue.
@@ -30,8 +31,9 @@ export function resolveConfig(env = {}, prod = production) {
     vinciUrl,
     // Google Analytics 4 measurement id (public "G-..." id); null = no analytics.
     gaMeasurementId: gaId(env.VITE_GA_ID) || gaId(prod.gaMeasurementId) || null,
-    // The parent site's launch-alert form, with KeyOnDuty preselected (Coming soon CTA).
-    launchAlertsUrl: launchAlertsUrl(vinciUrl),
+    // The product app (Log in, Get started) and the product landing (live demo).
+    appUrl: clean(env.VITE_APP_URL) || clean(prod.appUrl),
+    landingUrl: clean(env.VITE_LANDING_URL) || clean(prod.landingUrl),
   }
 }
 
@@ -41,13 +43,41 @@ export function gaId(value) {
   return /^G-[A-Z0-9]{4,20}$/.test(id) ? id : ''
 }
 
+// App plans the signup page accepts (?plan=standard|pro; anything else opens as standard).
+export const APP_PLANS = Object.freeze(['standard', 'pro'])
+
 /**
- * "https://vinci.example" -> "https://vinci.example/notify?product=keyonduty"
- * ("es" -> ".../es/notify?product=keyonduty": the parent site's Spanish form).
+ * Product app signup (the app's contract: ?plan=standard|pro, and ?lang=es from Spanish
+ * pages; English is the app's default and adds nothing).
+ *   signupUrl('https://app.example')                         -> https://app.example/signup
+ *   signupUrl('https://app.example', { plan: 'standard', locale: 'es' })
+ *                                     -> https://app.example/signup?plan=standard&lang=es
  */
-export function launchAlertsUrl(vinciUrl, locale = 'en') {
-  const prefix = locale === 'es' ? '/es' : ''
-  return `${clean(vinciUrl)}${prefix}/notify?product=keyonduty`
+export function signupUrl(appUrl, { plan, locale = 'en' } = {}) {
+  const params = new URLSearchParams()
+  if (APP_PLANS.includes(plan)) params.set('plan', plan)
+  if (locale === 'es') params.set('lang', 'es')
+  const query = params.toString()
+  return `${clean(appUrl)}/signup${query ? `?${query}` : ''}`
+}
+
+/** Product app login: https://app.example/login (Spanish pages add ?lang=es). */
+export function loginUrl(appUrl, locale = 'en') {
+  return `${clean(appUrl)}/login${locale === 'es' ? '?lang=es' : ''}`
+}
+
+/** Live demo on the product landing: https://go.example/#demo (Spanish: /es/#demo). */
+export function demoUrl(landingUrl, locale = 'en') {
+  return `${clean(landingUrl)}${locale === 'es' ? '/es/' : '/'}#demo`
+}
+
+/** All the outbound product links for a page language. */
+export function appLinks(locale = 'en', config = siteConfig) {
+  return {
+    signupUrl: signupUrl(config.appUrl, { locale }),
+    loginUrl: loginUrl(config.appUrl, locale),
+    demoUrl: demoUrl(config.landingUrl, locale),
+  }
 }
 
 export const siteConfig = {
