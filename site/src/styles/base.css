@@ -125,8 +125,10 @@ textarea {
   padding-inline: var(--gutter);
 }
 
-.container--narrow {
-  max-width: 48rem;
+/* Narrow reading measure, left-aligned to the same edge as every other section
+   (a centered narrow column made the page zig-zag between sections). */
+.container--narrow > * {
+  max-width: 44rem;
 }
 
 .section {
@@ -258,6 +260,16 @@ textarea {
   color: var(--color-primary);
 }
 
+/* Navy button: consent choices (the amber primary stays for sign-up calls to action). */
+.btn--navy {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn--navy:hover {
+  background: var(--color-primary-700);
+}
+
 .btn--secondary {
   background: transparent;
   border-color: var(--color-primary);
@@ -314,6 +326,9 @@ textarea {
 /* Forms */
 .field {
   display: grid;
+  /* Fields side by side in a two-column row keep their own height (a hint line
+     under one input must not stretch the other). */
+  align-content: start;
   gap: var(--space-1);
 }
 
@@ -331,7 +346,8 @@ textarea {
   width: 100%;
   min-height: 48px;
   padding: 0.65rem 0.85rem;
-  border: 1.5px solid #94a3b8;
+  /* #64748b: 4.8:1 on white (WCAG 1.4.11 asks 3:1 for input borders). */
+  border: 1.5px solid #64748b;
   border-radius: var(--radius-sm);
   background: var(--color-white);
   font-size: var(--fs-16);

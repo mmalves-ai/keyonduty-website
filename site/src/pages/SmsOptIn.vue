@@ -3,8 +3,9 @@ import { useCopy } from '@/i18n/index.js'
 import { usePageHead } from '@/composables/usePageHead.js'
 import PageIntro from '@/components/PageIntro.vue'
 import SmsOptInForm from '@/components/SmsOptInForm.vue'
+import RichText from '@/components/RichText.js'
 
-const { t, tm } = useCopy()
+const { t, tm, lp } = useCopy()
 usePageHead()
 </script>
 
@@ -24,7 +25,13 @@ usePageHead()
             {{ t('smsOptIn.programTitle') }}
           </h2>
           <ul class="check-list">
-            <li v-for="(item, index) in tm('smsOptIn.program')" :key="index">{{ item }}</li>
+            <RichText
+              v-for="(item, index) in tm('smsOptIn.program')"
+              :key="index"
+              tag="li"
+              :text="item"
+              :localize="lp"
+            />
           </ul>
           <h3 class="sms__samples-title">{{ t('smsOptIn.samplesTitle') }}</h3>
           <ul class="sms__samples">

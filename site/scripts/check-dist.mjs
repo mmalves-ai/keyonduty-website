@@ -161,7 +161,7 @@ export function requiredFiles() {
     'favicon.ico',
     'sitemap.xml',
     'robots.txt',
-    'og/og-default-v2.png',
+    'og/og-default-v2.jpg',
     'brand/icons/icon-maskable-512-v2.png',
   ]
 }

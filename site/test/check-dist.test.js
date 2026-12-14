@@ -149,13 +149,13 @@ describe('localAssetRefs', () => {
 describe('brand asset references', () => {
   it('collects absolute same-origin images (og:image, JSON-LD) but not page links or other hosts', () => {
     const html =
-      '<meta property="og:image" content="https://keyonduty.com/og/og-default-v2.png">' +
+      '<meta property="og:image" content="https://keyonduty.com/og/og-default-v2.jpg">' +
       '<script type="application/ld+json">{"logo":"https://keyonduty.com/brand/logo-mark-v2.png"}</script>' +
       '<link rel="canonical" href="https://keyonduty.com/pricing">' +
       '<meta name="twitter:image" content="https://cdn.example.com/x.png">'
     expect(localAssetRefs(html, 'https://keyonduty.com').sort()).toEqual([
       '/brand/logo-mark-v2.png',
-      '/og/og-default-v2.png',
+      '/og/og-default-v2.jpg',
     ])
   })
 

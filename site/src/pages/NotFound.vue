@@ -12,8 +12,8 @@ usePageHead({ noindex: true })
       <h1 id="nf-title">{{ t('notFound.h1') }}</h1>
       <p class="not-found__text">{{ t('notFound.text') }}</p>
       <div class="not-found__actions">
-        <RouterLink :to="lp('/')" class="btn btn--secondary">{{ t('notFound.home') }}</RouterLink>
-        <RouterLink :to="lp('/contact')" class="btn btn--primary">
+        <RouterLink :to="lp('/')" class="btn btn--primary">{{ t('notFound.home') }}</RouterLink>
+        <RouterLink :to="lp('/contact')" class="btn btn--secondary">
           {{ t('notFound.contact') }}
         </RouterLink>
       </div>

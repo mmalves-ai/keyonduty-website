@@ -83,8 +83,8 @@ const year = __BUILD_YEAR__
         </address>
       </div>
     </div>
-    <div class="container site-footer__bottom">
-      <p>{{ t('global.footer.copyright', { year }) }}</p>
+    <div class="container">
+      <p class="site-footer__bottom">{{ t('global.footer.copyright', { year }) }}</p>
     </div>
   </footer>
 </template>

@@ -37,6 +37,10 @@ const glyph = (s = 1) => {
 <path d="M${t(128, 133)} L${t(128, 183)} M${t(128, 159)} L${t(146, 159)} M${t(128, 176)} L${t(141, 176)}" fill="none" stroke="${AMBER}" stroke-width="${w(12)}" stroke-linecap="round"/>`
 }
 const MARK = `<rect width="256" height="256" rx="56" fill="${NAVY}"/>\n${glyph()}`
+// On-dark lockup (footer, OG card): the navy tile would vanish on the navy background, so the
+// tile is the darker navy with a faint light edge and reads as the same tile as in the header.
+const NAVY_DEEP = '#0c2236'
+const MARK_ON_DARK = `<rect x="3" y="3" width="250" height="250" rx="53" fill="${NAVY_DEEP}" stroke="${WHITE}" stroke-opacity=".22" stroke-width="6"/>\n${glyph()}`
 
 const font = fontkit.openSync(process.argv[2])
 
@@ -68,7 +72,8 @@ const files = {}
 for (const [variant, c1] of [['light', NAVY], ['dark', WHITE]]) {
   const { body } = wordmark(168, 314, 218, [['KeyOnDuty', c1]])
   const width = 1280 // fixed artwork aspect 1280x320 (BrandLogo.vue); text ends before it
-  const s = svg(width, 320, `<g transform="translate(24 32)">${MARK}</g>\n${body}`)
+  const tile = variant === 'dark' ? MARK_ON_DARK : MARK
+  const s = svg(width, 320, `<g transform="translate(24 32)">${tile}</g>\n${body}`)
   files[variant] = { s, width }
   fs.writeFileSync(path.join(OUT, v(`logo-horizontal-${variant}.svg`)), s)
   console.log(variant, 'width', width)
@@ -113,7 +118,7 @@ fs.writeFileSync(path.join(OUT, 'icons', v('favicon.ico')), ico)
 fs.writeFileSync(path.join(ROOT, 'site', 'public', 'favicon.ico'), ico)
 console.log('done; logo aspect', W, 'x 320')
 
-// Open Graph image 1200x630: navy panel with the dark logo and the tagline, hero photo on the right.
+// Open Graph image 1200x630 (JPEG): navy panel with the dark logo and the tagline, hero photo on the right.
 const regular = fontkit.openSync(process.argv[2].replace('-700-', '-500-'))
 function line(f, text, size, x, baseline, color) {
   const scale = size / f.unitsPerEm
@@ -137,8 +142,11 @@ const ogSvg = svg(1200, 630, `<rect width="1200" height="630" fill="${NAVY}"/>
 <g transform="translate(64 120) scale(.42)">${files.dark.s.replace(/^<svg[^>]*>|<\/svg>\s*$/g, '').replace(/<title>.*?<\/title>/, '')}</g>
 ${ogText}
 ${badge}`)
-const photo = await sharp(path.join(ROOT, 'docs', 'images', 'raw', 'hero-night.png')).resize(520, 630, { fit: 'cover', position: 'left' }).toBuffer()
+// hero-night-v2 = the recolored hero (warm amber phone glow, docs/images/recolor.mjs).
+const photo = await sharp(path.join(ROOT, 'docs', 'images', 'raw', 'hero-night-v2.png')).resize(520, 630, { fit: 'cover', position: 'left' }).toBuffer()
 fs.mkdirSync(path.join(ROOT, 'site', 'public', 'og'), { recursive: true })
-await sharp(Buffer.from(ogSvg)).composite([{ input: photo, left: 680, top: 0 }]).png({ compressionLevel: 9 })
-  .toFile(path.join(ROOT, 'site', 'public', 'og', v('og-default.png')))
-console.log(`og/${v('og-default.png')}`)
+// JPEG, not PNG: half of the card is a photo, and link previews (WhatsApp) skip images over ~300 KB.
+await sharp(Buffer.from(ogSvg)).composite([{ input: photo, left: 680, top: 0 }]).flatten({ background: NAVY })
+  .jpeg({ quality: 85, mozjpeg: true })
+  .toFile(path.join(ROOT, 'site', 'public', 'og', v('og-default.jpg')))
+console.log(`og/${v('og-default.jpg')}`)

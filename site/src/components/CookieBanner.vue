@@ -23,7 +23,7 @@ onMounted(() => initConsent())
       </p>
       <p v-if="consentState.gpc" class="cookie-banner__gpc">{{ t('global.cookie.gpc') }}</p>
       <div class="cookie-banner__actions">
-        <button type="button" class="btn btn--primary" @click="setChoice('ok')">
+        <button type="button" class="btn btn--navy" @click="setChoice('ok')">
           {{ t('global.cookie.ok') }}
         </button>
         <button type="button" class="btn btn--secondary" @click="setChoice('optout')">

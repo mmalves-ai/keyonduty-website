@@ -47,7 +47,6 @@ const { t, tm } = useCopy()
   gap: var(--space-4);
   align-content: start;
   max-width: 36rem;
-  margin-inline: auto;
   border: 2px solid var(--color-primary);
 }
 

@@ -220,19 +220,39 @@ describe('scope: the site sells through the product app', () => {
     }
   })
 
-  it('pricing says taxes are extra', () => {
-    expect(en.pricing.details).toContain('Prices exclude applicable taxes.')
-    expect(es.pricing.details).toContain('Los precios no incluyen impuestos aplicables.')
+  it('pricing says taxes are extra (the customer is responsible: billing adds no tax)', () => {
+    expect(en.pricing.details).toContain(
+      'Prices are in USD and do not include taxes; you are responsible for any taxes that apply.',
+    )
+    expect(es.pricing.details).toContain(
+      'Los precios están en USD y no incluyen impuestos; usted es responsable de los impuestos que correspondan.',
+    )
+  })
+
+  it('pricing, the plan card and the FAQ mention the usage allowance and recharges (DECISIONS #25)', () => {
+    for (const tree of [en, es]) {
+      const text = [
+        ...tree.pricing.details,
+        tree.shared.plans.note,
+        tree.faq.more.find((q) => q.id === 'price').a,
+      ].join(' ')
+      expect(text).toMatch(/recharge|recarga/i)
+      expect(text).toMatch(/emergencies are always handled|las emergencias siempre se atienden/i)
+    }
+    const terms = en.legal.terms.sections.find((s) => s.h2 === 'Usage allowance and recharges')
+    expect(terms.paragraphs.join(' ')).toContain('Automatic recharge is on by default')
   })
 })
 
 describe('product model (KeyOnDuty, spec v1.5 B4.1)', () => {
   const TAGLINE = "Your rentals' maintenance line, answered day and night by call or text."
+  // Updated from the spec wording to what the product does: routine requests are never sent to a
+  // vendor (dispatch.js), and texts to the landlord need the KeyOnDuty Alerts opt-in.
   const SUMMARY =
-    'Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, dispatches your own vendor and keeps you and the tenant updated by text.'
+    'Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, gets your own vendor on urgent problems and logs routine requests for business hours. You follow every request in the app.'
   const GOOD_TO_KNOW = [
     'KeyOnDuty is not an emergency service. In any situation involving fire, gas or risk to life, the AI tells the caller to call 911.',
-    'The AI identifies itself as an assistant answering for your property. Calls may be recorded, and callers are told so.',
+    'The AI identifies itself as an assistant answering for your property. Calls are recorded and transcribed, and callers are told so.',
     'Vendors are yours: KeyOnDuty contacts them, it does not supply them or guarantee their work.',
     '14-day money-back guarantee. Cancel anytime from your account.',
   ]
@@ -240,7 +260,7 @@ describe('product model (KeyOnDuty, spec v1.5 B4.1)', () => {
   it('uses the spec tagline and summary', () => {
     expect(en.home.hero.h1).toBe(TAGLINE)
     expect(en.global.footer.tagline).toBe(TAGLINE)
-    expect(en.meta.home.description).toBe(SUMMARY)
+    expect(en.meta.home.description).toContain('From USD {price}/month')
     expect(en.home.hero.sub).toBe(SUMMARY)
   })
 
@@ -248,16 +268,17 @@ describe('product model (KeyOnDuty, spec v1.5 B4.1)', () => {
     expect(en.shared.compliance.map((c) => c.text)).toEqual(GOOD_TO_KNOW)
     const faq = [...en.shared.faq, ...en.faq.more].map((i) => i.a).join(' ')
     for (const line of GOOD_TO_KNOW.slice(0, 3)) expect(faq).toContain(line)
-    expect(faq).toContain('14-day money-back guarantee. Cancel anytime from your account.')
+    expect(faq).toContain('14-day money-back guarantee on your first monthly payment')
   })
 
   it('lists the spec "What you get" items, the starting price and the doors note', () => {
     expect(en.home.whatYouGet.items).toEqual([
       'A maintenance line answered 24/7 by call and text',
       'Emergency triage with a 911-first script for life-safety situations',
-      'Dispatch to your own vendors, by trade',
-      'Text updates to you and the tenant, plus a log of every request',
-      'A phone app with notifications for every emergency',
+      'Urgent jobs dispatched to your own vendors, by trade',
+      'Updates in the app and by e-mail (and by text if you opt in), plus a log of every request',
+      'An app you install on your phone from the browser, with notifications for every emergency',
+      'A monthly usage allowance (shown as a % bar in the app)',
     ])
     expect(en.shared.plans.includes).toEqual(en.home.whatYouGet.items)
     expect(en.shared.plans.startingAt).toBe('Starting at')
@@ -271,7 +292,7 @@ describe('product model (KeyOnDuty, spec v1.5 B4.1)', () => {
     expect(lines).toEqual([
       'Tenant call · Unit 4B · 2:14 AM',
       'AI answered · Water leak under the sink',
-      'Plumber dispatched · You and the tenant were texted',
+      'Plumber dispatched · You and the tenant were updated',
     ])
     expect(en.home.hero.sampleCard.lines[1].tag).toBe('Urgent')
   })

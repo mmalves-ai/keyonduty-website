@@ -11,13 +11,20 @@ defineProps({
 
 const { t } = useCopy()
 const REQUESTS = ['leak', 'heat', 'power', 'repair']
+// Photo per request type; "-v2" = recolored to the brand palette (docs/images/recolor.mjs).
+const IMAGES = {
+  leak: 'request-leak',
+  heat: 'request-heat-v2',
+  power: 'request-power',
+  repair: 'request-repair-v2',
+}
 </script>
 
 <template>
   <ul class="request-cards">
     <li v-for="key in REQUESTS" :key="key" class="card request-cards__item">
       <ResponsiveImage
-        :name="`request-${key}`"
+        :name="IMAGES[key]"
         :alt="t(`whoItsFor.items.${key}.imageAlt`)"
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
       />

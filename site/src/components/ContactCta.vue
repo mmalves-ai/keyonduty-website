@@ -1,6 +1,6 @@
 <script setup>
 // Closing call to action: "Get started" (product app signup) and "Contact us",
-// plus the "Try the live demo" link (product landing).
+// plus "Try the live demo" (product landing), styled as in the home hero.
 import { useCopy } from '@/i18n/index.js'
 import AppLink from './AppLink.vue'
 
@@ -24,7 +24,7 @@ const { t, lp } = useCopy()
         <RouterLink :to="lp('/contact')" class="btn btn--secondary">
           {{ t('global.cta.contact') }}
         </RouterLink>
-        <AppLink kind="demo" variant="" class="contact-cta__demo" />
+        <AppLink kind="demo" variant="secondary" />
       </div>
     </div>
   </section>
@@ -42,13 +42,6 @@ const { t, lp } = useCopy()
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
-}
-
-.contact-cta__demo {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
 }
 
 @media (min-width: 768px) {

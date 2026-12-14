@@ -41,7 +41,7 @@ describe('header', () => {
     const signup = appLink(wrapper, 'signup')
     expect(login).toHaveLength(1)
     expect(login[0].attributes('href')).toBe(`${APP}/login`)
-    expect(login[0].text()).toBe('Log in')
+    expect(login[0].get('.site-header__login-long').text()).toBe('Log in')
     expect(signup).toHaveLength(1)
     expect(signup[0].attributes('href')).toBe(`${APP}/signup`)
     expect(signup[0].text()).toBe('Get started')
@@ -52,7 +52,10 @@ describe('header', () => {
   it('Spanish: Iniciar sesión and Comenzar open the app in Spanish', async () => {
     const wrapper = await mountAt(SiteHeader, '/es')
     expect(appLink(wrapper, 'login')[0].attributes('href')).toBe(`${APP}/login?lang=es`)
-    expect(appLink(wrapper, 'login')[0].text()).toBe('Iniciar sesión')
+    const esLogin = appLink(wrapper, 'login')[0]
+    expect(esLogin.get('.site-header__login-long').text()).toBe('Iniciar sesión')
+    // Narrow phones show the short label instead (CSS), so the nav keeps one row.
+    expect(esLogin.get('.site-header__login-short').text()).toBe('Entrar')
     expect(appLink(wrapper, 'signup')[0].attributes('href')).toBe(`${APP}/signup?lang=es`)
     expect(appLink(wrapper, 'signup')[0].text()).toBe('Comenzar')
   })

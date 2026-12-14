@@ -11,7 +11,8 @@ export function organizationJsonLd(config = siteConfig) {
     '@type': 'Organization',
     name: config.legalName,
     url: config.vinciUrl,
-    logo: `${config.siteUrl}/brand/logo-mark-v2.png`,
+    // No logo here: this Organization is Vinci Intelligence LLC, and the shield is the KeyOnDuty
+    // mark (it sits on the Product's Brand below), so search engines do not pin it on Vinci.
     email: config.supportEmail,
     address: {
       '@type': 'PostalAddress',
@@ -52,8 +53,12 @@ export function productJsonLd({
     name: config.siteName,
     description,
     url,
-    image: `${config.siteUrl}/og/og-default-v2.png`,
-    brand: { '@type': 'Brand', name: config.siteName },
+    image: `${config.siteUrl}/og/og-default-v2.jpg`,
+    brand: {
+      '@type': 'Brand',
+      name: config.siteName,
+      logo: `${config.siteUrl}/brand/logo-mark-v2.png`,
+    },
     manufacturer: { '@type': 'Organization', name: config.legalName, url: config.vinciUrl },
     category,
     offers: [

@@ -74,7 +74,8 @@ onMounted(() => {
   content: '+';
   font-size: 1.25rem;
   line-height: 1;
-  color: var(--color-accent-dark);
+  /* Navy, not amber: the open/closed marker needs 3:1 (amber on white is 2.4:1). */
+  color: var(--color-primary);
 }
 
 .faq-list__item[open] summary::after {

@@ -6,6 +6,9 @@ import { organizationJsonLd, productJsonLd } from '../src/seo/jsonld.js'
 import { alternateLinks } from '../src/composables/usePageHead.js'
 import { appLinks, resolveConfig, siteConfig } from '../site.config.js'
 import production from '../config/production.json'
+import { interpolate } from '../src/i18n/index.js'
+import en from '../src/content/en.json'
+import es from '../src/content/es.json'
 
 describe('config', () => {
   it('reads production.json and lets the env override site URL and phone', () => {
@@ -26,6 +29,7 @@ describe('config', () => {
       signupUrl: 'https://app.example/signup?lang=es',
       loginUrl: 'https://app.example/login?lang=es',
       demoUrl: 'https://go.example/es/#demo',
+      tenantTextsUrl: 'https://go.example/es/tenants/',
     })
     expect(
       resolveConfig({
@@ -58,6 +62,13 @@ describe('sitemap and robots', () => {
 })
 
 describe('head helpers', () => {
+  it('keeps the home meta description within what search results show (160 chars)', () => {
+    for (const tree of [en, es]) {
+      const text = interpolate(tree.meta.home.description)
+      expect(text.length, text).toBeLessThanOrEqual(160)
+    }
+  })
+
   it('builds canonical and hreflang en/es/x-default links', () => {
     const links = alternateLinks('/faq', 'es')
     expect(links[0]).toEqual({ rel: 'canonical', href: `${siteConfig.siteUrl}/es/faq` })
@@ -84,6 +95,11 @@ describe('JSON-LD', () => {
     expect(org.name).toBe('Vinci Intelligence LLC')
     expect(org.address.addressLocality).toBe('Dover')
     expect(org.contactPoint[0].telephone).toBeUndefined()
+    // The KeyOnDuty shield belongs to the product brand, not to Vinci Intelligence.
+    expect(org.logo).toBeUndefined()
+    expect(productJsonLd({ description: 'd', url: 'u', pricingUrl: 'p' }).brand.logo).toMatch(
+      /\/brand\/logo-mark-v\d+\.png$/,
+    )
   })
 })
 

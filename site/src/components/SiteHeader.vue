@@ -39,11 +39,16 @@ const languages = computed(() =>
 
       <nav class="site-header__nav" :aria-label="t('global.navLabel')">
         <ul>
-          <li v-for="item in NAV" :key="item.key">
+          <li v-for="item in NAV" :key="item.key" :class="`site-header__nav-${item.key}`">
             <RouterLink :to="lp(item.path)">{{ t(`global.nav.${item.key}`) }}</RouterLink>
           </li>
           <li class="site-header__login">
-            <AppLink kind="login" variant="" />
+            <!-- Narrow phones: the short label keeps "Log in" on the nav row (Spanish
+                 "Iniciar sesión" wrapped to a third row of its own). -->
+            <AppLink kind="login" variant="">
+              <span class="site-header__login-long">{{ t('global.cta.login') }}</span>
+              <span class="site-header__login-short">{{ t('global.cta.loginShort') }}</span>
+            </AppLink>
           </li>
         </ul>
       </nav>
@@ -139,6 +144,31 @@ const languages = computed(() =>
 .site-header__nav a {
   padding-inline: 0;
   font-size: var(--fs-14);
+}
+
+.site-header__login-short {
+  display: none;
+}
+
+/* Narrow phones: the nav must stay on one row under the logo row. Spanish labels
+   are longer, so there the FAQ link is left to the footer and the home page's
+   "Lea todas las preguntas" (every page still ends with the Contact us button). */
+@media (max-width: 479px) {
+  .site-header__nav ul {
+    gap: 0 var(--space-2);
+  }
+
+  .site-header__nav-faq:lang(es) {
+    display: none;
+  }
+
+  .site-header__login-long {
+    display: none;
+  }
+
+  .site-header__login-short {
+    display: inline;
+  }
 }
 
 .site-header__nav a:hover,

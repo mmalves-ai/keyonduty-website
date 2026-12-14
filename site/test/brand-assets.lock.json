@@ -5,18 +5,18 @@
   "brand/icons/icon-192-v2.png": "1c136f30c0977e71200beef315bd05f95cfecf93d75265af8636d56dd45a4162",
   "brand/icons/icon-512-v2.png": "e33e140658c6851f4fa8b2388266b382f51157afbe0e1f93f212f19d4ba0aa67",
   "brand/icons/icon-maskable-512-v2.png": "151a722a8ba585eb7d5351f32710c35a400e4c049b7ccf7ba4f72ca40de93e08",
-  "brand/logo-horizontal-dark-v2.png": "dd7762004fda689b252ba3b617b7f0741d0e084a82d0e002cd8d5c992e96d4d3",
-  "brand/logo-horizontal-dark-v2.svg": "8103d6f8a0fb895afa31e133f9b883743d37874b90cfc9e15d8967b96112b300",
+  "brand/logo-horizontal-dark-v2.png": "eae2d0461adaad5d26c9cb07d4385507c66520c5f3f7c186f68a675cb1d9961c",
+  "brand/logo-horizontal-dark-v2.svg": "5da1ff6635cb8a03eb8114e720808436fc5a0ed3a84fe2b0111abef9499d3964",
   "brand/logo-horizontal-light-v2.svg": "cff20505b8f91c8efc16e5770d951ca13dfc3a3170c74baa1af4aedf0ea24f10",
   "brand/logo-horizontal-transparent-v2.png": "6b4fd3d83d296fdec4137b894386a3e4fb8ae66699514120589500e798128928",
   "brand/logo-mark-v2.png": "e33e140658c6851f4fa8b2388266b382f51157afbe0e1f93f212f19d4ba0aa67",
   "brand/logo-mark-v2.svg": "4906717165fcf1afa200dcbaa96e56c268cef3f1bae2d01cc9a1cd507a729059",
-  "brand/opt/logo-dark-256-v2.webp": "8a4105bf8bec76a9a02e6de5fd5d8015bef1b09b6a668d2516a843b28a0d2a23",
-  "brand/opt/logo-dark-512-v2.webp": "c33fb404c41d0564e723160e41c559f0e3389b8517f104b84519cc15554f91dc",
+  "brand/opt/logo-dark-256-v2.webp": "87fc0474a6011d54a388a2de7258569cbfd9076e7844860056c63ecfc3a7c3b3",
+  "brand/opt/logo-dark-512-v2.webp": "cc07f14c313b7cc1398a25c45e8d32882ddd14b1c95435695fcab7d22587fa8c",
   "brand/opt/logo-light-256-v2.webp": "f6a1b959cf9605425ed9511d45b8699b8f39e3204f45f62bcf295d9c9da29d47",
   "brand/opt/logo-light-512-v2.webp": "12888994debda02c0c4f5c9b4cf07b01c3ecbfca199a7908278a60d9e6dbcb99",
   "brand/opt/mark-128-v2.webp": "3f2fcf2b828089872224dc6c96d642e23bb8c2a2e0dbc04ad842434f908dd968",
   "brand/opt/mark-256-v2.webp": "57ab1a84270247388841849a8c0642d5656a95bc1fa0d9c094fa6159d0b45d39",
   "brand/opt/mark-64-v2.webp": "492d05fcb63f33d325af7165c02ed7932322772ad94e3b174efae1c431f84b8d",
-  "og/og-default-v2.png": "60b7d7a6d90d4e2eb7a0c7e202a36ccf80c3488777478754cbd2593f7c1bc684"
+  "og/og-default-v2.jpg": "6e02c0ded0549de760c9741eb07a674024faf5130a838f142d41abf13a564ac1"
 }

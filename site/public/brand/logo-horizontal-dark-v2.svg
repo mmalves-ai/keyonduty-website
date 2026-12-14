@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="KeyOnDuty"><title>KeyOnDuty</title>
-<g transform="translate(24 32)"><rect width="256" height="256" rx="56" fill="#12304a"/>
+<g transform="translate(24 32)"><rect x="3" y="3" width="250" height="250" rx="53" fill="#0c2236" stroke="#ffffff" stroke-opacity=".22" stroke-width="6"/>
 <path d="M128 46 L196 71 L196 131 C196 176 165 205 128 220 C91 205 60 176 60 131 L60 71 Z" fill="none" stroke="#f5a524" stroke-width="13" stroke-linejoin="round"/>
 <circle cx="128" cy="111" r="22" fill="none" stroke="#f5a524" stroke-width="12"/>
 <path d="M128 133 L128 183 M128 159 L146 159 M128 176 L141 176" fill="none" stroke="#f5a524" stroke-width="12" stroke-linecap="round"/></g>

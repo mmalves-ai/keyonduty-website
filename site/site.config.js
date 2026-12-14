@@ -71,12 +71,18 @@ export function demoUrl(landingUrl, locale = 'en') {
   return `${clean(landingUrl)}${locale === 'es' ? '/es/' : '/'}#demo`
 }
 
+/** Tenants' SMS page on the product landing (KeyOnDuty Alerts for tenants): /tenants/ or /es/tenants/. */
+export function tenantTextsUrl(landingUrl, locale = 'en') {
+  return `${clean(landingUrl)}${locale === 'es' ? '/es/tenants/' : '/tenants/'}`
+}
+
 /** All the outbound product links for a page language. */
 export function appLinks(locale = 'en', config = siteConfig) {
   return {
     signupUrl: signupUrl(config.appUrl, { locale }),
     loginUrl: loginUrl(config.appUrl, locale),
     demoUrl: demoUrl(config.landingUrl, locale),
+    tenantTextsUrl: tenantTextsUrl(config.landingUrl, locale),
   }
 }
 
@@ -98,7 +104,7 @@ export const siteConfig = {
   // Same-origin API (Apache proxies /api/ to 127.0.0.1:3032; the dev server proxies too).
   apiBase: '/api',
   // "Last updated" date of the legal pages.
-  legalUpdated: '2026-12-12',
+  legalUpdated: '2026-12-14',
 }
 
 /** One-line postal address. */

@@ -44,7 +44,7 @@ const faqItems = computed(() => tm('shared.faq') || [])
         <div class="hero__visual">
           <ResponsiveImage
             class="hero__image"
-            name="hero-night"
+            name="hero-night-v2"
             :alt="t('home.hero.imageAlt')"
             eager
             sizes="(min-width: 1024px) 560px, 100vw"
@@ -303,17 +303,16 @@ const faqItems = computed(() => tm('shared.faq') || [])
     gap: var(--space-12);
   }
 
-  /* Desktop: the sample card overlaps the photo's lower edge. */
+  /* Desktop: the sample card sits under the photo and only tucks over its bottom
+     edge, so the photo's subject (the phone and the keys) stays visible; it stays
+     inside the container's right edge. */
   .hero__visual {
-    position: relative;
-    padding-bottom: var(--space-12);
+    gap: 0;
   }
 
   .hero__sample {
-    position: absolute;
-    right: calc(-1 * var(--space-4));
-    bottom: 0;
-    left: var(--space-12);
+    position: relative;
+    margin: calc(-1 * var(--space-10)) 0 0 var(--space-12);
   }
 }
 </style>

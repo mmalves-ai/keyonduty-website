@@ -7,7 +7,7 @@ import { siteConfig } from '../../site.config.js'
 import { useCopy } from '../i18n/index.js'
 import { DEFAULT_LOCALE, LOCALES, LOCALE_TAGS, localizePath } from '../router/paths.js'
 
-export const OG_IMAGE = '/og/og-default-v2.png'
+export const OG_IMAGE = '/og/og-default-v2.jpg'
 
 /** Absolute URL on the site for a path (no trailing slash). */
 export function absoluteUrl(path = '/', base = siteConfig.siteUrl) {

@@ -13,7 +13,7 @@
       "transcript": [
         {
           "speaker": "agent",
-          "text": "Thanks for calling the maintenance line for [Your Property]. I'm an AI assistant answering for the property, and this call may be recorded. What's going on?"
+          "text": "Hi, you've reached the maintenance line for [Your Property]. I'm an AI assistant, and this call is recorded and transcribed. What's going on?"
         },
         {
           "speaker": "caller",
@@ -45,7 +45,7 @@
         },
         {
           "speaker": "agent",
-          "text": "Thank you. You and the property owner will both get text updates. If anyone is ever in danger, call 911 first."
+          "text": "Thank you. The property owner is being kept updated, and you'll hear back about this request. If anyone is ever in danger, call 911 first."
         },
         {
           "speaker": "caller",
@@ -65,7 +65,7 @@
       "transcript": [
         {
           "speaker": "agent",
-          "text": "Gracias por llamar a la línea de mantenimiento de [Su Propiedad]. Le atiende un asistente de inteligencia artificial que contesta en nombre de la propiedad, y esta llamada puede ser grabada. ¿Qué está pasando?"
+          "text": "Hola, se ha comunicado con la línea de mantenimiento de [Su Propiedad]. Soy un asistente de inteligencia artificial y esta llamada se graba y se transcribe. ¿Qué está pasando?"
         },
         {
           "speaker": "caller",
@@ -97,7 +97,7 @@
         },
         {
           "speaker": "agent",
-          "text": "Gracias. Usted y el propietario recibirán actualizaciones por mensaje de texto. Si alguien llega a estar en peligro, llame primero al 911."
+          "text": "Gracias. El propietario está al tanto de todo, y usted recibirá novedades sobre esta solicitud. Si alguien llega a estar en peligro, llame primero al 911."
         },
         {
           "speaker": "caller",

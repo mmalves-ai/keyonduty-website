@@ -3,14 +3,14 @@
     "title": "Terms of Service",
     "meta": {
       "title": "Terms of Service | KeyOnDuty",
-      "description": "Terms of Service for KeyOnDuty by Vinci Intelligence LLC: monthly subscription, 14-day money-back guarantee, not an emergency service, AI disclosure, call recording, vendors and SMS."
+      "description": "Terms of Service for KeyOnDuty by Vinci Intelligence LLC: monthly plans, usage allowance and recharges, 14-day money-back guarantee, not an emergency service, AI disclosure, call recording, vendors and SMS."
     },
     "intro": "These Terms of Service (\"Terms\") govern your use of the KeyOnDuty service and website (together, the \"Service\"), provided by Vinci Intelligence LLC (\"Vinci\", \"we\", \"us\"). By subscribing to or using the Service you agree to these Terms on behalf of yourself and the business you represent, as the landlord or property manager of the rental properties you add to the Service (\"you\", the \"Customer\").",
     "sections": [
       {
         "h2": "The Service",
         "paragraphs": [
-          "KeyOnDuty is a 24/7 maintenance line for landlords and small property managers. Your tenants call or text one number: the KeyOnDuty number you share with them, or the number they already use, forwarded to KeyOnDuty. An AI assistant answers in English or Spanish, asks about the property, the unit and the problem, separates emergencies (fire, gas, flooding, no heat) from routine repairs, and in any situation with risk to life tells the caller to call 911 first. KeyOnDuty then contacts the vendor you chose for that kind of problem, texts you and the tenant every update, keeps a log of every request and notifies you of every emergency in a phone app.",
+          "KeyOnDuty is a 24/7 maintenance line for landlords and small property managers. Your tenants call or text one number: the KeyOnDuty number you share with them, or the number they already use, forwarded to KeyOnDuty. An AI assistant answers in English or Spanish, asks about the property, the unit and the problem, separates emergencies (fire, gas, flooding, no heat in cold weather) from routine repairs, and in any situation with risk to life tells the caller to call 911 first. For urgent problems, KeyOnDuty then contacts the vendor you chose for that kind of problem, or you first, following your settings; routine requests are logged for business hours. KeyOnDuty keeps a log of every request, notifies you in an app you install on your phone from the browser and by e-mail, and texts you and the tenant updates where they have agreed to receive texts.",
           "The Service is intended for landlords and property managers of residential rental properties in the United States, for the properties they own or manage, and not for personal or household use."
         ]
       },
@@ -24,14 +24,24 @@
       {
         "h2": "Plans, prices and payment",
         "paragraphs": [
-          "The Service is offered as a monthly subscription starting at USD {price} per month for up to 150 doors (rental units), as described on our [Pricing](/pricing) page. There is no setup fee.",
-          "Payment is due when you subscribe and then monthly in advance on the same day of each month, charged to your payment method through our payment processor. Prices do not include taxes, which are added where required. We may change prices with at least 30 days' notice by email; the new price applies from your next billing period after the notice."
+          "The Service is offered as monthly plans, starting at USD {price} per month, with the limits (such as the number of doors, meaning rental units) shown on our [Pricing](/pricing) page, at checkout and in your account. There is no setup fee.",
+          "Payment is due when you subscribe and then monthly in advance on the same day of each month (or the last day of a shorter month), charged to your payment method through our payment processor. Prices are in U.S. dollars and do not include taxes; you are responsible for any taxes that apply. We may change prices with at least 30 days' notice by email; the new price applies from your next billing period after the notice.",
+          "If you move to a larger plan during a billing period, the prorated difference for the rest of that period is charged at once. A move to a smaller plan takes effect at your next renewal, with no refund for the current period.",
+          "If a monthly payment fails, we tell you by email and try again 1 and 3 days later. If the third attempt fails, the Service is paused until you add a working payment method, and the open amount is then charged at once."
+        ]
+      },
+      {
+        "h2": "Usage allowance and recharges",
+        "paragraphs": [
+          "Your plan includes a monthly usage allowance for calls, AI and text messages, shown in your account as a bar from 100% to 0%. The included allowance resets at the start of each billing period; unused allowance does not carry over.",
+          "When the allowance runs out, a recharge is charged to the payment method on file at the price shown in your account before you enable or buy it. Automatic recharge is on by default and you can turn it off at any time; you can also buy a recharge yourself. Recharged credit you do not use carries over to later periods and is not refundable.",
+          "With automatic recharge off, or after a recharge payment fails, routine calls go to voicemail and routine texts are not sent until there is usage left; emergencies are always handled. A failed automatic recharge is tried again 1 and 3 days later."
         ]
       },
       {
         "h2": "14-day money-back guarantee",
         "paragraphs": [
-          "If you are not satisfied, you may request a refund of your first monthly payment within 14 days of that payment, from your account or by email to {supportEmail}. The refund is made to your original payment method, no questions asked, and your subscription is canceled at the same time. The guarantee applies once per Customer, to the first monthly payment only."
+          "If you are not satisfied, you may request a refund of your first monthly payment within 14 days of that payment, from your account or by email to {supportEmail}. The refund is made to your original payment method, no questions asked, and your subscription is canceled at the same time. The guarantee applies once per Customer, to the first monthly payment only. Usage recharges and prorated upgrade charges are not refunded under the guarantee."
         ]
       },
       {
@@ -45,7 +55,7 @@
         "paragraphs": ["You are responsible for:"],
         "list": [
           "Using the Service lawfully, only for rental properties you own or are authorized to manage, and complying with the laws that apply to you, including landlord-tenant, fair housing, privacy, telephone and text message laws.",
-          "Telling your tenants about the maintenance line and giving them any notice the law requires, including that calls are answered by an AI assistant and may be recorded.",
+          "Telling your tenants about the maintenance line and giving them any notice the law requires, including that calls are answered by an AI assistant and are recorded.",
           "Forwarding only phone numbers that belong to you or that you are authorized to forward, and giving the Service only tenant and vendor contact details that you are entitled to use for this purpose.",
           "Choosing, vetting and paying your own vendors, and making sure they hold any license, permit and insurance that the work requires.",
           "Keeping your properties, units, tenant contacts and vendor contacts current, so that requests reach the right people.",
@@ -63,21 +73,21 @@
       {
         "h2": "AI disclosure and what the assistant says",
         "paragraphs": [
-          "At the start of every call, the assistant identifies itself as an AI assistant answering for your property and tells the caller that the call may be recorded. You agree not to instruct the assistant to pretend to be a human, not to change or remove the instruction to call 911 first in situations with risk to life, and not to disable or work around these safeguards.",
+          "At the start of every call, the assistant identifies itself as an AI assistant answering for your property and tells the caller that the call is recorded and transcribed. You agree not to instruct the assistant to pretend to be a human, not to change or remove the instruction to call 911 first in situations with risk to life, and not to disable or work around these safeguards.",
           "Any safety suggestion the assistant gives a caller, such as how to shut off water if it is safe to do so, is general information and not professional advice. The assistant may sometimes misunderstand a caller, so review requests before you act on them."
         ]
       },
       {
         "h2": "Call recordings and transcripts",
         "paragraphs": [
-          "Calls answered by the Service may be recorded and transcribed to provide the Service and to show you each request, and callers are told that the call may be recorded. Recordings, transcripts and the log of every request are available to you in your account. Call-recording laws differ by state, and some require the consent of everyone on the call."
+          "Calls answered by the Service are recorded and transcribed to provide the Service and to show you each request, and callers are told so at the start of the call. Recordings, transcripts and the log of every request are available to you in your account. Call-recording laws differ by state, and some require the consent of everyone on the call."
         ]
       },
       {
         "h2": "Text messages (SMS)",
         "paragraphs": [
           "Account alerts sent to you are part of the **KeyOnDuty Alerts** program and are sent only if you opt in; consent is not a condition of purchase. Message frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.",
-          "Separately, the Service texts on your behalf: (1) request-status texts to a tenant, only about the maintenance request that tenant made, never marketing, with your property name and \"Reply STOP to opt out\" in the first message; and (2) job texts to the vendors you chose, only about the job they were dispatched to. Text messaging starts only after carrier registration (A2P 10DLC) is approved; until then, no text messages are sent. The full program terms are in our [SMS Terms](/sms-terms)."
+          "Separately, the Service texts on your behalf: (1) request-status texts to a tenant, also under the KeyOnDuty Alerts name, only about the maintenance request that tenant made and only after the tenant texted the line or agreed to texts on a call, never marketing, with your property name and \"Reply STOP to opt out\" in the first message; and (2) job texts to the vendors you chose, only about the job they were dispatched to. Text messaging starts only after carrier registration (A2P 10DLC) is approved; until then, no text messages are sent. The full program terms are in our [SMS Terms](/sms-terms)."
         ]
       },
       {
@@ -89,7 +99,7 @@
       {
         "h2": "Your data",
         "paragraphs": [
-          "You keep ownership of your business data and of the information about your tenants and vendors. We process it only to provide the Service to you, as described in our [Privacy Policy](/privacy), and we never sell it. When you delete your account, we delete your data within 30 days, except where the law requires us to keep it."
+          "You keep ownership of your business data and of the information about your tenants and vendors. We process it only to provide the Service to you, as described in our [Privacy Policy](/privacy), and we never sell it. When your account is closed, we delete your data within 90 days, or within 30 days of a verified deletion request, except where the law requires us to keep it."
         ]
       },
       {
@@ -167,7 +177,7 @@
       {
         "h2": "Call recordings and transcripts",
         "paragraphs": [
-          "At the start of every call, the assistant identifies itself as an AI assistant answering for the property and tells the caller that the call may be recorded. Recordings and transcripts are used only to provide the Service, to show the customer each request and to resolve problems with the Service. They are available to the customer in its account. To request deletion, see [Data deletion](/data-deletion)."
+          "At the start of every call, the assistant identifies itself as an AI assistant answering for the property and tells the caller that the call is recorded and transcribed. Recordings and transcripts are used only to provide the Service, to show the customer each request and to resolve problems with the Service. They are available to the customer in its account. To request deletion, see [Data deletion](/data-deletion)."
         ]
       },
       {
@@ -205,7 +215,7 @@
       {
         "h2": "Retention",
         "paragraphs": [
-          "We keep contact messages for up to 24 months and SMS consent records for as long as the consent is active and for up to 5 years after it ends, as proof of consent. Tenant and vendor data processed for a customer, including call recordings, transcripts and the request log, is kept while the customer's account is active and deleted within 30 days after the account is closed or after a valid deletion request, unless the law requires us to keep it longer."
+          "We keep contact messages for up to 24 months and SMS consent records for as long as the consent is active and for up to 5 years after it ends, as proof of consent. Tenant and vendor data processed for a customer, including call recordings, transcripts and the request log, is kept while the customer's account is active and deleted within 90 days after the account is closed, or within 30 days after a verified deletion request, unless the law requires us to keep it longer."
         ]
       },
       {
@@ -242,14 +252,15 @@
     "title": "SMS Terms",
     "meta": {
       "title": "SMS Terms | KeyOnDuty",
-      "description": "Terms of the KeyOnDuty Alerts text message program by Vinci Intelligence LLC for landlords and property managers, and of request-status texts to tenants and job texts to vendors."
+      "description": "Terms of the KeyOnDuty Alerts text message program by Vinci Intelligence LLC for landlords, property managers and their tenants, and of job texts to vendors."
     },
     "intro": "These terms apply to text messages sent by Vinci Intelligence LLC under the **KeyOnDuty Alerts** program for KeyOnDuty, and to the text messages the Service sends, on behalf of our customers, to their tenants and to their vendors.",
     "sections": [
       {
         "h2": "Program: KeyOnDuty Alerts",
         "paragraphs": [
-          "KeyOnDuty Alerts is a text message program of Vinci Intelligence LLC for landlords and property managers who use KeyOnDuty. You join it only by opting in on our [SMS opt-in page](/sms-opt-in) or in your account, with a checkbox that is unchecked by default. When KeyOnDuty Alerts start, we will text you once to confirm; you are enrolled only after you reply YES. Consent is not a condition of purchase."
+          "KeyOnDuty Alerts is a text message program of Vinci Intelligence LLC for landlords and property managers who use KeyOnDuty. You join it only by opting in on our [SMS opt-in page](/sms-opt-in) or in your account, with a checkbox that is unchecked by default. When KeyOnDuty Alerts start, we will text you once to confirm; you are enrolled only after you reply YES. Consent is not a condition of purchase.",
+          "Tenants of KeyOnDuty customers also receive texts under the KeyOnDuty Alerts name, only about their own maintenance request and only after they text the maintenance line or agree to texts on a call; adding a tenant's number to an account does not sign the tenant up. See \"Request-status texts to tenants\" below and [KeyOnDuty Alerts for tenants]({tenantTextsUrl})."
         ]
       },
       {
@@ -258,16 +269,16 @@
           "New maintenance request alerts.",
           "Emergency request alerts.",
           "Vendor dispatched and vendor update notices.",
-          "Daily summaries."
+          "Morning summaries."
         ]
       },
       {
         "h2": "Sample messages",
         "list": [
-          "KeyOnDuty Alerts: New maintenance request at [Property], [Unit]: [issue]. Details in the app. Reply HELP for help, STOP to opt out.",
-          "KeyOnDuty Alerts: EMERGENCY at [Property], [Unit]: [issue]. [Vendor] is being contacted now. Details in the app. Reply STOP to opt out.",
-          "KeyOnDuty Alerts: [Vendor] confirmed the job at [Property], [Unit], ETA [time]. Reply STOP to opt out.",
-          "KeyOnDuty Alerts: Today [Property] had [N] requests, [N] emergencies. Summary in the app. Reply STOP to opt out."
+          "KeyOnDuty: New request: [problem] at [Property] #[Unit]. Routine. Tap to open the request. [link to the request]",
+          "KeyOnDuty: Urgent: [problem] at [Property] #[Unit]. Calling your vendor now. Tap to follow. [link to the request]",
+          "KeyOnDuty: Vendor on the way: [problem] at [Property] #[Unit]. [Vendor] accepted the job. [link to the request]",
+          "KeyOnDuty summary [date]: [N] open, [N] new. [link to your summary]"
         ]
       },
       {
@@ -298,7 +309,7 @@
       {
         "h2": "Request-status texts to tenants",
         "paragraphs": [
-          "When a tenant calls or texts a KeyOnDuty customer's maintenance line, the Service may text that tenant on behalf of the landlord or property manager with updates about the maintenance request the tenant made, such as confirmation that it was received and that a vendor was contacted. These messages are transactional, relate only to that tenant's own request and are never marketing. The first message includes the property name and \"Reply STOP to opt out\". A tenant who replies STOP is not texted again through the Service for that property and can still call the maintenance line. Message frequency varies. Msg & data rates may apply."
+          "When a tenant calls or texts a KeyOnDuty customer's maintenance line, and the tenant texted first or agreed to texts on the call, the Service may text that tenant, under the KeyOnDuty Alerts name, on behalf of the landlord or property manager with updates about the maintenance request the tenant made, such as confirmation that it was received and that a vendor was contacted. These messages are transactional, relate only to that tenant's own request and are never marketing. The first message includes the property name and \"Reply STOP to opt out\". A tenant who replies STOP is not texted again through the Service for that property and can still call the maintenance line. Message frequency varies. Msg & data rates may apply."
         ]
       },
       {
@@ -358,7 +369,7 @@
     "title": "Data deletion instructions",
     "meta": {
       "title": "Data deletion | KeyOnDuty",
-      "description": "How to request deletion of your personal data from KeyOnDuty, whether you are a tenant, a vendor, a landlord or property manager, opted in to text alerts or contacted us. Deletion within 30 days."
+      "description": "How to request deletion of your personal data from KeyOnDuty, whether you are a tenant, a vendor, a landlord or property manager, opted in to text alerts or contacted us. Deletion within 30 days of a verified request."
     },
     "intro": "You can ask Vinci Intelligence LLC to delete the personal data that KeyOnDuty holds about you, whether you are a tenant who contacted a maintenance line that uses KeyOnDuty, a vendor, a landlord or property manager with an account, opted in to our text alerts or contacted us.",
     "sections": [
@@ -374,7 +385,7 @@
       {
         "h2": "If you are a landlord or property manager",
         "paragraphs": [
-          "You can also close your account; account data, including your tenant and vendor records, call recordings, transcripts and the request log, is deleted within 30 days of closing."
+          "You can also close your account; account data, including your tenant and vendor records, call recordings, transcripts and the request log, is deleted within 90 days of closing, or within 30 days if you also send a deletion request."
         ]
       },
       {

@@ -14,7 +14,9 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RAW = ROOT / "docs" / "images" / "raw"
 SITE = ROOT / "site" / "public"
-PHOTOS = ["hero-night", "request-leak", "request-heat", "request-power", "request-repair"]
+# -v2 = recolored by recolor.mjs (teal accents to amber); /img is fixed-name, so a changed photo
+# gets a new name.
+PHOTOS = ["hero-night-v2", "request-leak", "request-heat-v2", "request-power", "request-repair-v2"]
 WIDTHS = {800: 533, 1600: 1067}
 WEBP_Q = 78
 WEBP_800_BUDGET = 80 * 1024
