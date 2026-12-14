@@ -37,7 +37,7 @@ const steps = computed(() => tm('shared.steps') || [])
   height: 2.5rem;
   border-radius: 50%;
   background: var(--color-accent);
-  color: var(--color-white);
+  color: var(--color-on-accent);
   font-weight: 800;
 }
 

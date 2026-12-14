@@ -1,33 +1,41 @@
 /* Design tokens (ARCHITECTURE.md section 5). Components use these custom properties only.
-   Contrast (WCAG AA): teal-600 on white 6.2:1, on gray-50 5.8:1; mint on navy 11.9:1;
-   white on teal-600 6.2:1; white on alert-600 6.6:1. Mint is for dark surfaces only. */
+   Shield identity (same palette as the product app, keyonduty-app shared/ui/tokens.css):
+   navy #12304a + amber #f5a524. Contrast (WCAG AA): navy on white 13.6:1; amber on navy 6.6:1;
+   navy on amber 6.6:1; navy on amber-600 5.2:1; white on navy 13.6:1. Amber is never used for
+   text on white (2.0:1): text and links are navy; amber is for accents, borders and button
+   backgrounds (always with navy text). */
 :root {
-  --color-navy-900: #101b31;
-  --color-navy-700: #1d2b4a;
-  --color-teal-600: #136d64;
-  --color-teal-700: #0f5a52;
-  --color-mint-200: #9ee5d3;
+  --color-navy-900: #12304a;
+  --color-navy-950: #0c2236;
+  --color-navy-50: #e7edf3;
+  --color-amber-500: #f5a524;
+  --color-amber-600: #dc9013;
+  --color-amber-50: #fef4e2;
   --color-alert-600: #b42318;
 
   --color-primary: var(--color-navy-900);
-  --color-primary-700: var(--color-navy-700);
-  /* Brand accent on light surfaces (buttons, links, small text). */
-  --color-accent: var(--color-teal-600);
-  --color-accent-dark: var(--color-teal-700);
-  --color-accent-text: var(--color-teal-600);
-  /* Brand accent on navy surfaces only (never on white). */
-  --color-accent-on-dark: var(--color-mint-200);
+  --color-primary-700: var(--color-navy-950);
+  --color-primary-soft: var(--color-navy-50);
+  /* Brand accent: backgrounds, borders and icons (buttons carry navy text). */
+  --color-accent: var(--color-amber-500);
+  --color-accent-dark: var(--color-amber-600);
+  /* Text in the accent role on light surfaces: navy (amber text on white fails AA). */
+  --color-accent-text: var(--color-navy-900);
+  /* Text on the accent background. */
+  --color-on-accent: var(--color-navy-900);
+  /* Brand accent on navy surfaces (6.6:1). */
+  --color-accent-on-dark: var(--color-amber-500);
   --color-gray: #4a5568;
   --color-white: #ffffff;
 
   --color-bg: var(--color-white);
   --color-bg-alt: #f6f8fb;
-  /* Soft teal-tinted surface (guarantee band, caller bubbles). */
-  --color-bg-warm: #eef6f4;
-  --color-text: #0b1324;
+  /* Soft amber-tinted surface (guarantee band, caller bubbles). */
+  --color-bg-warm: var(--color-amber-50);
+  --color-text: #0b1d2e;
   --color-text-muted: #4a5568;
   --color-border: #e3e8ef;
-  --color-link: var(--color-teal-600);
+  --color-link: var(--color-navy-900);
   --color-on-dark: var(--color-white);
   --color-on-dark-muted: #c9d3e0;
   --color-error: var(--color-alert-600);
@@ -69,7 +77,7 @@
   --radius: 12px;
   --radius-sm: 8px;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 2px rgba(16, 27, 49, 0.06), 0 8px 24px rgba(16, 27, 49, 0.08);
+  --shadow-card: 0 1px 2px rgba(18, 48, 74, 0.06), 0 8px 24px rgba(18, 48, 74, 0.08);
   --focus-ring: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-primary);
 
   --z-header: 50;

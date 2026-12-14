@@ -6,7 +6,7 @@
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#101b31",
+  "theme_color": "#12304a",
   "background_color": "#FFFFFF",
   "lang": "en",
   "dir": "ltr",

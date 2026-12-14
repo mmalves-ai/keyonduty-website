@@ -6,8 +6,9 @@ export const PRODUCT_NAME = 'KeyOnDuty';
 export const LEGAL_NAME = 'Vinci Intelligence LLC';
 export const LEGAL_ADDRESS = '8 The Green, Suite A, Dover, DE 19901, United States';
 
-// KeyOnDuty palette (ARCHITECTURE.md section 5): navy-900, mint-200 accent on dark, teal-600 links.
-const BRAND = { primary: '#101b31', accent: '#9ee5d3', link: '#136d64', gray: '#4a5568' };
+// KeyOnDuty palette (ARCHITECTURE.md section 5, shield identity): navy-900, amber-500 accent on
+// dark, navy links (amber text on white fails contrast).
+const BRAND = { primary: '#12304a', accent: '#f5a524', link: '#12304a', gray: '#4a5568' };
 
 /**
  * Topic keys and their labels per locale. The labels are the contact form's own labels

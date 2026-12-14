@@ -176,7 +176,7 @@ textarea {
   color: var(--color-accent-text);
 }
 
-/* On the navy sections mint is the readable accent (11.9:1). */
+/* On the navy sections amber is the readable accent (6.6:1). */
 .section--dark .eyebrow {
   color: var(--color-accent-on-dark);
 }
@@ -214,7 +214,7 @@ textarea {
 
 .tag--either {
   background: var(--color-bg-warm);
-  color: var(--color-accent-dark);
+  color: var(--color-accent-text);
   box-shadow: inset 0 0 0 1px var(--color-accent);
 }
 
@@ -246,7 +246,7 @@ textarea {
 
 .btn--primary {
   background: var(--color-accent);
-  color: var(--color-white);
+  color: var(--color-on-accent);
 }
 
 .btn--primary:hover {
@@ -265,7 +265,7 @@ textarea {
 }
 
 .btn--secondary:hover {
-  background: rgba(16, 27, 49, 0.06);
+  background: rgba(18, 48, 74, 0.06);
 }
 
 .section--dark .btn--secondary {

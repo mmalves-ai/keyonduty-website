@@ -96,7 +96,7 @@ describe('PWA manifest', () => {
     expect(manifest).toMatchObject({
       name: 'KeyOnDuty',
       short_name: 'KeyOnDuty',
-      theme_color: '#101b31',
+      theme_color: '#12304a',
       background_color: '#FFFFFF',
       start_url: '/?source=pwa',
     })

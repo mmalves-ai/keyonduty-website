@@ -13,14 +13,20 @@ const sharp = require('sharp')
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const OUT = path.join(ROOT, 'site', 'public', 'brand')
-const NAVY = '#101b31', TEAL = '#136d64', MINT = '#9ee5d3', WHITE = '#ffffff'
+// Shield identity (owner decision, Dec 2026): the same mark as the product app
+// (keyonduty-app app/public/favicon.svg): navy tile, amber shield outline with an amber key.
+const NAVY = '#12304a', AMBER = '#f5a524', WHITE = '#ffffff'
 
-// Mark on a 256 grid: teal tile, white key (ring bow + shaft + two bits), mint signal arcs.
-const MARK = `<rect width="256" height="256" rx="58" fill="${TEAL}"/>
-<circle cx="84" cy="156" r="35" fill="none" stroke="${WHITE}" stroke-width="22"/>
-<path d="M115 145h93a11 11 0 0 1 0 22h-6v20a9 9 0 0 1-18 0v-20h-12v13a9 9 0 0 1-18 0v-13h-39z" fill="${WHITE}"/>
-<path d="M146 98a46 46 0 0 1 46 46" fill="none" stroke="${MINT}" stroke-width="15" stroke-linecap="round"/>
-<path d="M146 60a84 84 0 0 1 84 84" fill="none" stroke="${MINT}" stroke-width="15" stroke-linecap="round" opacity=".7"/>`
+// Mark on a 256 grid = the app's 512 favicon at half scale. `s` shrinks the glyph around the
+// centre (maskable / apple icons keep it inside the safe zone).
+const glyph = (s = 1) => {
+  const t = (x, y) => `${+(128 + (x - 128) * s).toFixed(2)} ${+(128 + (y - 128) * s).toFixed(2)}`
+  const w = (n) => +(n * s).toFixed(2)
+  return `<path d="M${t(128, 46)} L${t(196, 71)} L${t(196, 131)} C${t(196, 176)} ${t(165, 205)} ${t(128, 220)} C${t(91, 205)} ${t(60, 176)} ${t(60, 131)} L${t(60, 71)} Z" fill="none" stroke="${AMBER}" stroke-width="${w(13)}" stroke-linejoin="round"/>
+<circle cx="128" cy="${+(128 + (111 - 128) * s).toFixed(2)}" r="${w(22)}" fill="none" stroke="${AMBER}" stroke-width="${w(12)}"/>
+<path d="M${t(128, 133)} L${t(128, 183)} M${t(128, 159)} L${t(146, 159)} M${t(128, 176)} L${t(141, 176)}" fill="none" stroke="${AMBER}" stroke-width="${w(12)}" stroke-linecap="round"/>`
+}
+const MARK = `<rect width="256" height="256" rx="56" fill="${NAVY}"/>\n${glyph()}`
 
 const font = fontkit.openSync(process.argv[2])
 
@@ -48,8 +54,9 @@ fs.mkdirSync(path.join(OUT, 'icons'), { recursive: true })
 const markSvg = svg(256, 256, MARK)
 fs.writeFileSync(path.join(OUT, 'logo-mark.svg'), markSvg)
 const files = {}
-for (const [variant, c1, c2] of [['light', NAVY, TEAL], ['dark', WHITE, MINT]]) {
-  const { body, end } = wordmark(168, 314, 218, [['Key', c1], ['On', c2], ['Duty', c1]])
+// Wordmark in one colour, as in the app's lockup (BrandMark.vue): navy on light, white on dark.
+for (const [variant, c1] of [['light', NAVY], ['dark', WHITE]]) {
+  const { body } = wordmark(168, 314, 218, [['KeyOnDuty', c1]])
   const width = 1280 // fixed artwork aspect 1280x320 (BrandLogo.vue); text ends before it
   const s = svg(width, 320, `<g transform="translate(24 32)">${MARK}</g>\n${body}`)
   files[variant] = { s, width }
@@ -75,11 +82,25 @@ for (const [variant, name] of [['light', 'logo-light'], ['dark', 'logo-dark']])
 await png(markSvg, 512, 512).png().toFile(path.join(OUT, 'logo-mark.png'))
 for (const s of [64, 128, 256]) await png(markSvg, s, s).webp({ lossless: true }).toFile(path.join(OUT, 'opt', `mark-${s}.webp`))
 // Icons: full-bleed tile for maskable/apple (safe zone 80%), rounded tile for the others.
-const bleed = svg(256, 256, `<rect width="256" height="256" fill="${TEAL}"/><g transform="translate(25.6 25.6) scale(.8)">${MARK.replace(/rx="58"/, 'rx="0"')}</g>`)
+const bleed = svg(256, 256, `<rect width="256" height="256" fill="${NAVY}"/>\n${glyph(0.72)}`)
+const apple = svg(256, 256, `<rect width="256" height="256" fill="${NAVY}"/>\n${glyph(0.9)}`)
 for (const [name, s, src] of [
   ['icon-192.png', 192, markSvg], ['icon-512.png', 512, markSvg], ['favicon-32.png', 32, markSvg],
-  ['icon-maskable-512.png', 512, bleed], ['apple-touch-icon-180.png', 180, bleed],
+  ['icon-maskable-512.png', 512, bleed], ['apple-touch-icon-180.png', 180, apple],
 ]) await png(src, s, s).png().toFile(path.join(OUT, 'icons', name))
+// favicon.ico (16/32/48 PNG entries) for /favicon.ico and /brand/icons/favicon.ico.
+const icoImgs = await Promise.all([16, 32, 48].map((s) => png(markSvg, s, s).png().toBuffer()))
+const icoHead = Buffer.alloc(6 + 16 * icoImgs.length)
+icoHead.writeUInt16LE(0, 0); icoHead.writeUInt16LE(1, 2); icoHead.writeUInt16LE(icoImgs.length, 4)
+let icoOff = icoHead.length
+icoImgs.forEach((b, i) => {
+  const sz = [16, 32, 48][i], o = 6 + 16 * i
+  icoHead.writeUInt8(sz, o); icoHead.writeUInt8(sz, o + 1); icoHead.writeUInt16LE(1, o + 4); icoHead.writeUInt16LE(32, o + 6)
+  icoHead.writeUInt32LE(b.length, o + 8); icoHead.writeUInt32LE(icoOff, o + 12); icoOff += b.length
+})
+const ico = Buffer.concat([icoHead, ...icoImgs])
+fs.writeFileSync(path.join(OUT, 'icons', 'favicon.ico'), ico)
+fs.writeFileSync(path.join(ROOT, 'site', 'public', 'favicon.ico'), ico)
 console.log('done; logo aspect', W, 'x 320')
 
 // Open Graph image 1200x630: navy panel with the dark logo and the tagline, hero photo on the right.
@@ -100,8 +121,8 @@ const BADGE = 'Starting at USD 197/month'
 const badgeWidth = Math.round(
   regular.layout(BADGE).glyphs.reduce((w, g) => w + g.advanceWidth * (24 / regular.unitsPerEm) - 0.24, 0) + 56,
 )
-const badge = `<rect x="64" y="500" width="${badgeWidth}" height="48" rx="24" fill="none" stroke="${MINT}" stroke-width="2"/>` +
-  line(regular, BADGE, 24, 92, 532, MINT)
+const badge = `<rect x="64" y="500" width="${badgeWidth}" height="48" rx="24" fill="none" stroke="${AMBER}" stroke-width="2"/>` +
+  line(regular, BADGE, 24, 92, 532, AMBER)
 const ogSvg = svg(1200, 630, `<rect width="1200" height="630" fill="${NAVY}"/>
 <g transform="translate(64 120) scale(.42)">${files.dark.s.replace(/^<svg[^>]*>|<\/svg>\s*$/g, '').replace(/<title>.*?<\/title>/, '')}</g>
 ${ogText}

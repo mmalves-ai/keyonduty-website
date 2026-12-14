@@ -146,8 +146,13 @@ const languages = computed(() =>
   text-decoration: underline;
 }
 
+/* Current page: navy text with an amber underline (amber text on white fails contrast). */
 .site-header__nav a.router-link-exact-active {
   color: var(--color-accent-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
 }
 
 .site-header__actions {
