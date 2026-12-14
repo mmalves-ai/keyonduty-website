@@ -16,7 +16,7 @@ The site links to the app; it still sells nothing by itself.
   legal and compliance pages (Terms, Privacy, SMS Terms, Acceptable Use, SMS opt-in page, data
   deletion), a Contact page, English + Spanish (`/es`), **links to the product app and to the live
   demo**, and a **small website API** that only serves the website's own forms (contact messages;
-  its SMS opt-in endpoints are no longer used by any page, see §4 and §6).
+  its SMS opt-in endpoint is closed (410), see §4 and §6).
 - OUT of scope: the product app itself, signup, checkout, any product backend (call answering,
   numbers, triage, vendor dispatch, texts to tenants or vendors). Do not build or stub any of it
   here: the site **links** to the app (`keyonduty-app`, https://app.keyonduty.com) and to its
@@ -52,7 +52,7 @@ Use this wording; do not add facts. Paraphrase only for headings and short conne
 | Legal entity | Vinci Intelligence LLC, a Delaware limited liability company, 8 The Green, Suite A, Dover, DE 19901, United States |
 | Site URL | https://keyonduty.com (config `site/config/production.json`, env `SITE_URL` for the API) |
 | Emails | support@keyonduty.com (contact), privacy@keyonduty.com (privacy / data deletion). Both route to the owner's inbox via Cloudflare Email Routing. Sending address: no-reply@keyonduty.com (Amazon SES, verified) |
-| U.S. support phone | not yet available: render only when configured (`supportPhone` in config) |
+| U.S. support line | **(786) 733-4236** (`+17867334236`, link `tel:+17867334236`), automated, 24/7, no sales, no live agent, does not receive texts (14 Dec 2026). One value: `supportPhone` in `site/config/production.json` (`VITE_SUPPORT_PHONE` overrides it at build time; leave it unset). Shown on `/sms-terms` (Support: "For help, reply HELP, e-mail ... or call ..."), on `/contact` (under the e-mail, with the 911 / tenants note) and as `telephone` in the JSON-LD Organization; **not** in the footer. The tenants page (`/tenants`) is on the product landing (`keyonduty-app`), not on this site |
 | Category / audience | "24/7 maintenance line" for "Landlords and small property managers" |
 | Tagline | "Your rentals' maintenance line, answered day and night by call or text." |
 | Summary | "Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, dispatches your own vendor and keeps you and the tenant updated by text." |
@@ -130,8 +130,8 @@ people, no addresses beyond "Unit 4B". One English sample, one Spanish sample.
 | `/404` | Not found | English only |
 
 Footer on every page: Terms, Privacy, SMS Terms, Acceptable Use, SMS opt-in, Data deletion,
-Contact, Get started, Log in, Try the live demo, Vinci Intelligence LLC + address, support email,
-U.S. phone when set, "A Vinci Intelligence product". Header: nav (How it works, Pricing, FAQ,
+Contact, Get started, Log in, Try the live demo, Vinci Intelligence LLC + address, support email
+(no phone), "A Vinci Intelligence product". Header: nav (How it works, Pricing, FAQ,
 Contact, Log in) + "Get started" button (one row from 1100px, two rows below). Cookie banner (opt-out model, GPC
 respected). Analytics: Google Analytics 4 only (config `gaMeasurementId`, env `VITE_GA_ID`),
 gtag.js injected from the bundle after hydration unless the visitor opted out or sends GPC,
@@ -148,14 +148,18 @@ vendor dispatched / vendor update, daily summary). Separate from the **request-s
 tenant gets about their own maintenance request** (transactional, only about the request that
 tenant made, never marketing, include the property name + "Reply STOP to opt out"), and from the
 **job texts to the landlord's own vendors** (transactional, about the job they were dispatched to).
-SMS is not sent yet: no SMS provider in this phase; texts start only after the A2P campaign is
+The product app sends the texts through Twilio; texts start only after the A2P campaign is
 approved.
 
-Sample messages (placeholders in brackets) for SMS Terms and the opt-in page:
-- New request: "KeyOnDuty Alerts: New maintenance request at [Property], [Unit]: [issue]. Details in the app. Reply HELP for help, STOP to opt out."
-- Emergency: "KeyOnDuty Alerts: EMERGENCY at [Property], [Unit]: [issue]. [Vendor] is being contacted now. Details in the app. Reply STOP to opt out."
-- Vendor update: "KeyOnDuty Alerts: [Vendor] confirmed the job at [Property], [Unit], ETA [time]. Reply STOP to opt out."
-- Daily summary: "KeyOnDuty Alerts: Today [Property] had [N] requests, [N] emergencies. Summary in the app. Reply STOP to opt out."
+Sample messages (placeholders in brackets) for SMS Terms and the opt-in page: the app's texts, in
+`smsOptIn.samples` and `legal.smsTerms` "Sample messages" of the copy files.
+
+Keyword replies (owner, 14 Dec 2026): **Twilio** sends them (Advanced Opt-Out), one English text
+each; the app does not reply to keywords. The site shows them verbatim on `/sms-opt-in` and
+`/sms-terms`; the Spanish pages show the same English texts and say they arrive in English:
+- Opt-out (CANCEL, END, OPTOUT, QUIT, REVOKE, STOP, STOPALL, UNSUBSCRIBE): "KeyOnDuty Alerts: you're unsubscribed and will get no more texts. Reply START to resubscribe."
+- Opt-in (START, UNSTOP, YES): "KeyOnDuty Alerts: you're subscribed to maintenance alerts. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out." (YES is a Twilio keyword; the site never describes a YES step: the opt-in is only the app checkbox.)
+- Help (HELP, INFO, AYUDA): "KeyOnDuty Alerts: maintenance alerts for landlords and their tenants. Help: support@keyonduty.com or (786) 733-4236. Msg & data rates may apply. Reply STOP to opt out."
 
 Privacy paragraph (verbatim, A2P): "We do not sell, rent or share mobile phone numbers, SMS
 opt-in data or consent with third parties or affiliates for marketing or promotional purposes.
@@ -164,7 +168,7 @@ except service providers that deliver the messages on our behalf."
 
 SMS Terms must include: program name, who sends it, message types, "Message frequency varies",
 "Msg & data rates may apply", "Reply HELP for help, STOP to opt out" (STOP/STOPALL/UNSUBSCRIBE/
-CANCEL/END/QUIT, HELP/INFO, START/UNSTOP), support email (+ U.S. phone when set), "Carriers are
+CANCEL/END/QUIT/REVOKE/OPTOUT, HELP/INFO/AYUDA, START/UNSTOP), support email and the U.S. support line, "Carriers are
 not liable for delayed or undelivered messages", link to Privacy.
 
 Opt-in (owner decision of 14 Dec 2026, SMS has a cost): landlords and property managers opt in
@@ -245,10 +249,9 @@ rate limits; MariaDB `kod_site` (local dev: docker `kod-db` 127.0.0.1:3432, user
 - `GET /api/health` → `{ status, db, email }`.
 - `POST /api/contact` → stored in `contact_messages`; notification to `CONTACT_INBOX`,
   acknowledgement to the sender (`ses` | `log`).
-- `GET /api/sms/consent-text?locale=en|es` and `POST /api/sms/opt-in` (→ `sms_consents`) are
-  still deployed but **unused since 14 Dec 2026**: no page calls them (the opt-in is the app
-  checkbox). Records they would create have `confirmed_at` NULL and never count as consent.
-  Candidates for removal.
+- `GET /api/sms/consent-text?locale=en|es` is still deployed but unused, and `POST /api/sms/opt-in`
+  is **closed since 14 Dec 2026**: it answers 410 `opt_in_in_app` and stores nothing (the opt-in is
+  the app checkbox). Candidates for removal.
 
 ## 7. Deployment (deploy/shared-host)
 

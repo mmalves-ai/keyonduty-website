@@ -121,6 +121,11 @@ describe('check-dist', () => {
     completeDist()
     expect(a2pReadiness(dir).join('\n')).toMatch(/supportPhone/)
     write('sms-terms/index.html', '<p>Phone (U.S.): (302) 555-0100.</p>')
+    expect(a2pReadiness(dir).join('\n')).toMatch(/supportPhone/)
+    write(
+      'sms-terms/index.html',
+      '<p>For help, reply HELP, e-mail x or call <a href="tel:+13025550100">(302) 555-0100</a>.</p>',
+    )
     expect(a2pReadiness(dir)).toEqual([])
   })
 })

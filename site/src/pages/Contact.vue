@@ -30,10 +30,8 @@ const hasPhone = Boolean(siteConfig.supportPhone)
           </h2>
           <ul>
             <RichText tag="li" :text="t('contact.aside.support')" />
+            <RichText v-if="hasPhone" tag="li" :text="t('contact.aside.phone')" />
             <RichText tag="li" :text="t('contact.aside.privacy')" />
-            <li v-if="hasPhone">
-              <a :href="`tel:${siteConfig.supportPhone}`">{{ t('contact.aside.phone') }}</a>
-            </li>
           </ul>
           <h3 class="contact__address-title">{{ t('contact.aside.address') }}</h3>
           <address>

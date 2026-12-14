@@ -47,7 +47,6 @@
         "faq": "FAQ"
       },
       "support": "Support",
-      "phone": "Phone",
       "privacyChoices": "Your privacy choices",
       "copyright": "© {year} Vinci Intelligence LLC. All rights reserved."
     },
@@ -465,7 +464,7 @@
       "title": "Other ways to reach us",
       "support": "Support: {supportEmail}",
       "privacy": "Privacy and data requests: {privacyEmail}",
-      "phone": "Phone (U.S.): {supportPhone}",
+      "phone": "Support line: [{supportPhone}]({supportPhoneTel}) (automated, 24/7). For maintenance emergencies call 911; tenants should call the number their landlord gave them.",
       "address": "Mailing address",
       "replyTime": "We reply by email."
     },
@@ -540,11 +539,11 @@
       "KeyOnDuty Alerts: Urgent: [problem] at [Property] #[Unit]. Calling your vendor now. Tap to follow. [link to the request]",
       "KeyOnDuty Alerts: Vendor on the way: [problem] at [Property] #[Unit]. [Vendor] accepted the job. [link to the request]",
       "KeyOnDuty Alerts: summary [date]: [N] open, [N] new. [link to your summary] Reply STOP to opt out, HELP for help.",
-      "Reply to HELP: \"KeyOnDuty Alerts: account alerts from KeyOnDuty (Vinci Intelligence LLC) about your rentals. Help: {supportEmail}. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out.\"",
-      "Reply to STOP: \"KeyOnDuty Alerts: you are unsubscribed and will receive no more texts from this number. Your alerts still reach you in the app and by e-mail. Reply START to resubscribe.\"",
-      "Reply to START: \"KeyOnDuty Alerts: you are subscribed again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.\""
+      "Reply to HELP, INFO or AYUDA: \"KeyOnDuty Alerts: maintenance alerts for landlords and their tenants. Help: {supportEmail} or {supportPhone}. Msg & data rates may apply. Reply STOP to opt out.\"",
+      "Reply to STOP, STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE or OPTOUT: \"KeyOnDuty Alerts: you're unsubscribed and will get no more texts. Reply START to resubscribe.\"",
+      "Reply to START or UNSTOP: \"KeyOnDuty Alerts: you're subscribed to maintenance alerts. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.\""
     ],
-    "samplesNote": "The first alert to your number, every morning summary and the next alert after 30 days without that reminder end with \"Reply STOP to opt out, HELP for help.\""
+    "samplesNote": "The first alert to your number, every morning summary and the next alert after 30 days without that reminder end with \"Reply STOP to opt out, HELP for help.\" The replies to HELP, STOP and START are sent by our messaging provider."
   },
   "notFound": {
     "h1": "Page not found",

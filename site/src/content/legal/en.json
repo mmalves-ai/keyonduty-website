@@ -279,9 +279,9 @@
           "KeyOnDuty Alerts: Urgent: [problem] at [Property] #[Unit]. Calling your vendor now. Tap to follow. [link to the request]",
           "KeyOnDuty Alerts: Vendor on the way: [problem] at [Property] #[Unit]. [Vendor] accepted the job. [link to the request]",
           "KeyOnDuty Alerts: summary [date]: [N] open, [N] new. [link to your summary] Reply STOP to opt out, HELP for help.",
-          "Reply to HELP: \"KeyOnDuty Alerts: account alerts from KeyOnDuty (Vinci Intelligence LLC) about your rentals. Help: {supportEmail}. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out.\"",
-          "Reply to STOP: \"KeyOnDuty Alerts: you are unsubscribed and will receive no more texts from this number. Your alerts still reach you in the app and by e-mail. Reply START to resubscribe.\"",
-          "Reply to START: \"KeyOnDuty Alerts: you are subscribed again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.\""
+          "Reply to HELP, INFO or AYUDA: \"KeyOnDuty Alerts: maintenance alerts for landlords and their tenants. Help: {supportEmail} or {supportPhone}. Msg & data rates may apply. Reply STOP to opt out.\"",
+          "Reply to STOP, STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE or OPTOUT: \"KeyOnDuty Alerts: you're unsubscribed and will get no more texts. Reply START to resubscribe.\"",
+          "Reply to START or UNSTOP: \"KeyOnDuty Alerts: you're subscribed to maintenance alerts. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.\""
         ]
       },
       {
@@ -297,7 +297,7 @@
       {
         "h2": "Support",
         "paragraphs": ["Email {supportEmail} for help with text messages."],
-        "phoneParagraph": "Phone (U.S.): {supportPhone}."
+        "phoneParagraph": "For help, reply HELP, e-mail {supportEmail} or call [{supportPhone}]({supportPhoneTel})."
       },
       {
         "h2": "Carriers",

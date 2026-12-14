@@ -38,6 +38,8 @@ export const GLOBAL_PARAMS = Object.freeze({
   supportEmail: siteConfig.supportEmail,
   privacyEmail: siteConfig.privacyEmail,
   supportPhone: siteConfig.supportPhone ? formatUsPhone(siteConfig.supportPhone) : null,
+  // tel: link target for {supportPhone}, e.g. "[{supportPhone}]({supportPhoneTel})".
+  supportPhoneTel: siteConfig.supportPhone ? `tel:${siteConfig.supportPhone}` : null,
   price: PLAN.priceUsd,
   doors: PLAN.maxDoors,
   ...appLinks('en'),

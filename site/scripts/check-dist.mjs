@@ -13,10 +13,9 @@
 // under brand/ and og/ must carry a version suffix (name-v2.png): Apache caches those paths for a
 // year as immutable, so changed artwork needs a new name (deploy/apache/keyonduty.body.conf).
 //
-// A2P readiness: the Twilio campaign needs a U.S. support phone on /sms-terms.
-// Until one is configured (supportPhone / VITE_SUPPORT_PHONE) the build only
-// warns; set REQUIRE_A2P_READY=1 to make it fail (use it for the build that
-// precedes the A2P campaign submission).
+// A2P readiness: the Twilio campaign needs a U.S. support phone on /sms-terms
+// (a tel:+1 link in the Support paragraph, from supportPhone in config/production.json).
+// Without it the build only warns; set REQUIRE_A2P_READY=1 to make it fail.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -42,8 +41,8 @@ export const A2P_SENTENCE =
 export const A2P_SENTENCE_2 =
   'Text messaging originator opt-in data and consent will not be shared with any third parties, except service providers that deliver the messages on our behalf.'
 
-/** A U.S. phone as rendered by the SMS Terms "Phone (U.S.): ..." paragraph. */
-export const SMS_TERMS_PHONE = /Phone \(U\.S\.\): [^<]*\d{3}[^<]*\d{4}/
+/** A U.S. phone link as rendered by the SMS Terms Support paragraph ("... or call (786) 733-4236."). */
+export const SMS_TERMS_PHONE = /<a href="tel:\+1\d{10}">\(\d{3}\) \d{3}-\d{4}<\/a>/
 
 /** A <script> in prerendered HTML that runs code inline or loads a third-party host. */
 export function forbiddenScripts(html) {

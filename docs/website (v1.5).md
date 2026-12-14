@@ -3,6 +3,8 @@
 > Build brief for the AI coding agent. It describes **what to build, how to build it, and every word of copy** for the corporate website of **Vinci Intelligence LLC** at **https://vinci-intelligence.com**.
 > Do not treat this file as code. Generate the code from it, in the repository layout below.
 
+> **keyonduty.com, current state (December 14, 2026).** This file is the Vinci corporate brief kept as context; for keyonduty.com, [`ARCHITECTURE.md`](ARCHITECTURE.md) and the code prevail. Since Dec 13: U.S. support line **(786) 733-4236** (`tel:+17867334236`, one value `supportPhone` in `site/config/production.json`) on `/sms-terms` and `/contact`, not in the footer (row 16 of the open facts below is resolved for KeyOnDuty); HELP, STOP and START replies are sent by Twilio with fixed English texts shown verbatim on `/sms-opt-in` and `/sms-terms`; SMS opt-in only with the checkbox in the KeyOnDuty app (website form removed, `POST /api/sms/opt-in` answers 410); shield brand identity (navy #12304a + amber #f5a524); pricing as a monthly usage allowance (% bar, recharges at the current price), never AI minutes or SMS counts; no advance notice before price changes.
+
 ---
 
 ## v1.5 CHANGELOG (December 11, 2026). Read this first: it prevails over everything below

@@ -1,6 +1,6 @@
 <script setup>
 import { useCopy } from '@/i18n/index.js'
-import { formatAddress, formatUsPhone, siteConfig } from '../../site.config.js'
+import { formatAddress, siteConfig } from '../../site.config.js'
 import { openPrivacyChoices } from '@/lib/consent.js'
 import BrandLogo from './BrandLogo.vue'
 import AppLink from './AppLink.vue'
@@ -24,8 +24,6 @@ const PRODUCT = [
 ]
 
 const address = formatAddress()
-const phone = siteConfig.supportPhone
-const phoneLabel = phone ? formatUsPhone(phone) : ''
 // Build-time constant (vite.config.js define): same value at prerender and hydration.
 const year = __BUILD_YEAR__
 </script>
@@ -75,10 +73,6 @@ const year = __BUILD_YEAR__
           <span>
             {{ t('global.footer.support') }}:
             <a :href="`mailto:${siteConfig.supportEmail}`">{{ siteConfig.supportEmail }}</a>
-          </span>
-          <span v-if="phone">
-            {{ t('global.footer.phone') }}:
-            <a :href="`tel:${phone}`">{{ phoneLabel }}</a>
           </span>
         </address>
       </div>

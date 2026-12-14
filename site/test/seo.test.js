@@ -14,7 +14,7 @@ describe('config', () => {
   it('reads production.json and lets the env override site URL and phone', () => {
     expect(resolveConfig({})).toMatchObject({
       siteUrl: production.siteUrl,
-      supportPhone: null,
+      supportPhone: '+17867334236',
       vinciUrl: production.vinciUrl,
       appUrl: 'https://app.keyonduty.com',
       landingUrl: 'https://go.keyonduty.com',
@@ -94,7 +94,7 @@ describe('JSON-LD', () => {
     const org = organizationJsonLd()
     expect(org.name).toBe('Vinci Intelligence LLC')
     expect(org.address.addressLocality).toBe('Dover')
-    expect(org.contactPoint[0].telephone).toBeUndefined()
+    expect(org.contactPoint[0].telephone).toBe('+17867334236')
     // The KeyOnDuty shield belongs to the product brand, not to Vinci Intelligence.
     expect(org.logo).toBeUndefined()
     expect(productJsonLd({ description: 'd', url: 'u', pricingUrl: 'p' }).brand.logo).toMatch(

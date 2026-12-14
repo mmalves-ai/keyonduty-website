@@ -47,7 +47,6 @@
         "faq": "Preguntas frecuentes"
       },
       "support": "Soporte",
-      "phone": "Teléfono",
       "privacyChoices": "Sus opciones de privacidad",
       "copyright": "© {year} Vinci Intelligence LLC. Todos los derechos reservados."
     },
@@ -465,7 +464,7 @@
       "title": "Otras formas de comunicarse con nosotros",
       "support": "Soporte: {supportEmail}",
       "privacy": "Privacidad y solicitudes de datos: {privacyEmail}",
-      "phone": "Teléfono (EE. UU.): {supportPhone}",
+      "phone": "Línea de soporte: [{supportPhone}]({supportPhoneTel}) (automática, 24/7). Para emergencias de mantenimiento, llame al 911; los inquilinos deben llamar al número que les dio su propietario.",
       "address": "Dirección postal",
       "replyTime": "Respondemos por correo electrónico."
     },
@@ -540,11 +539,11 @@
       "KeyOnDuty Alerts: Urgente: [problema] en [Propiedad] #[Unidad]. Llamando a su proveedor ahora. Toque para seguirlo. [enlace a la solicitud]",
       "KeyOnDuty Alerts: Proveedor en camino: [problema] en [Propiedad] #[Unidad]. [Proveedor] acepto el trabajo. [enlace a la solicitud]",
       "KeyOnDuty Alerts: resumen [fecha]: [N] abiertas, [N] nuevas. [enlace a su resumen] Responda STOP para darse de baja, AYUDA para obtener ayuda.",
-      "Respuesta a HELP o AYUDA: \"KeyOnDuty Alerts: alertas de la cuenta de KeyOnDuty (Vinci Intelligence LLC) sobre sus propiedades. Ayuda: {supportEmail}. Frecuencia de mensajes variable. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para darse de baja.\"",
-      "Respuesta a STOP: \"KeyOnDuty Alerts: se dio de baja y no le enviaremos otros mensajes desde este teléfono. Sus alertas siguen llegando a la app y por correo. Responda START para volver a suscribirse.\"",
-      "Respuesta a START: \"KeyOnDuty Alerts: volvimos a activar sus mensajes. Frecuencia de mensajes variable. Pueden aplicarse tarifas de mensajes y datos. Responda AYUDA para obtener ayuda o STOP para darse de baja.\""
+      "Respuesta a HELP, INFO o AYUDA (siempre en inglés): \"KeyOnDuty Alerts: maintenance alerts for landlords and their tenants. Help: {supportEmail} or {supportPhone}. Msg & data rates may apply. Reply STOP to opt out.\"",
+      "Respuesta a STOP, STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE u OPTOUT (siempre en inglés): \"KeyOnDuty Alerts: you're unsubscribed and will get no more texts. Reply START to resubscribe.\"",
+      "Respuesta a START o UNSTOP (siempre en inglés): \"KeyOnDuty Alerts: you're subscribed to maintenance alerts. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.\""
     ],
-    "samplesNote": "La primera alerta a su número, cada resumen matutino y la siguiente alerta después de 30 días sin ese recordatorio terminan con \"Responda STOP para darse de baja, AYUDA para obtener ayuda.\" Para que cada mensaje use el alfabeto estándar de SMS, las letras á, í, ó y ú se envían sin tilde; é, ñ, ü, ¿ y ¡ se mantienen."
+    "samplesNote": "La primera alerta a su número, cada resumen matutino y la siguiente alerta después de 30 días sin ese recordatorio terminan con \"Responda STOP para darse de baja, AYUDA para obtener ayuda.\" Para que cada mensaje use el alfabeto estándar de SMS, las letras á, í, ó y ú se envían sin tilde; é, ñ, ü, ¿ y ¡ se mantienen. Las respuestas a HELP, STOP y START las envía nuestro proveedor de mensajes con un único texto, en inglés."
   },
   "notFound": {
     "h1": "Página no encontrada",

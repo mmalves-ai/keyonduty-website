@@ -77,8 +77,11 @@ The body uses `RemoteIPHeader` (no `<IfModule>`); `mod_remoteip` is normally alr
 the sibling sites. If `check` or `apply` fails on it, run `sudo vinci-site enable-module remoteip`
 once and repeat step 8.
 
-**Optional: a U.S. support phone number.** When there is one, set it in the site config
-(`supportPhone`) and it appears in the footer and contact page; until then nothing is shown.
+**U.S. support phone.** `supportPhone` in `site/config/production.json` (+17867334236 since
+14 Dec 2026) is committed with the code, so every build has it: it appears on `/sms-terms` and
+`/contact` (not in the footer). Leave `VITE_SUPPORT_PHONE` unset in `etc/build.env`; set it only
+to override the config. `npm run build` warns (and fails with `REQUIRE_A2P_READY=1`) if
+`/sms-terms` has no `tel:` link.
 
 **If the repository is made private later**, switch the server to SSH with a read-only Deploy Key
 *before* changing the visibility: see [`shared-host/README.md`](shared-host/README.md),

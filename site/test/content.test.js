@@ -315,3 +315,40 @@ describe('product model (KeyOnDuty, spec v1.5 B4.1)', () => {
     for (const [key, value] of collectStrings(enMain)) expect(value, key).not.toMatch(BANNED)
   })
 })
+
+describe('support line and keyword replies (14 Dec 2026)', () => {
+  // The exact texts Twilio sends (Advanced Opt-Out), English only.
+  const TWILIO = [
+    "KeyOnDuty Alerts: you're unsubscribed and will get no more texts. Reply START to resubscribe.",
+    "KeyOnDuty Alerts: you're subscribed to maintenance alerts. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.",
+    'KeyOnDuty Alerts: maintenance alerts for landlords and their tenants. Help: support@keyonduty.com or (786) 733-4236. Msg & data rates may apply. Reply STOP to opt out.',
+  ]
+
+  it('the support line is (786) 733-4236 with a tel:+17867334236 link', () => {
+    expect(GLOBAL_PARAMS.supportPhone).toBe('(786) 733-4236')
+    expect(GLOBAL_PARAMS.supportPhoneTel).toBe('tel:+17867334236')
+  })
+
+  it('/sms-opt-in and /sms-terms show the Twilio keyword replies verbatim, in both languages', () => {
+    for (const list of [
+      en.smsOptIn.samples,
+      es.smsOptIn.samples,
+      en.legal.smsTerms.sections.find((s) => s.h2 === 'Sample messages').list,
+      es.legal.smsTerms.sections.find((s) => s.h2 === 'Mensajes de ejemplo').list,
+    ]) {
+      const text = interpolate(list.join('\n'))
+      for (const reply of TWILIO) expect(text).toContain(`"${reply}"`)
+    }
+  })
+
+  it('/contact and /sms-terms carry the support line wording; no sales wording', () => {
+    expect(interpolate(en.contact.aside.phone)).toBe(
+      'Support line: [(786) 733-4236](tel:+17867334236) (automated, 24/7). For maintenance emergencies call 911; tenants should call the number their landlord gave them.',
+    )
+    const support = en.legal.smsTerms.sections.find((s) => s.h2 === 'Support')
+    expect(interpolate(support.phoneParagraph)).toBe(
+      'For help, reply HELP, e-mail support@keyonduty.com or call [(786) 733-4236](tel:+17867334236).',
+    )
+    for (const [key, value] of allStrings) expect(value, key).not.toMatch(/call (our )?sales/i)
+  })
+})

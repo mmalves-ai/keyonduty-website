@@ -2,7 +2,8 @@
 // Shared layout for the legal pages: every heading, paragraph and list of
 // legal.<page> from the copy files, the "Last updated" line and, on the
 // Spanish pages, the "English version prevails" notice. A section's
-// "phoneParagraph" renders only when a U.S. support phone is configured.
+// "phoneParagraph" (help by e-mail or the U.S. support line) replaces its
+// paragraphs when a support phone is configured; without one, the paragraphs show.
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useCopy } from '@/i18n/index.js'
@@ -39,8 +40,8 @@ function slugify(text, index) {
 const sections = computed(() => {
   const list = tm(`${key}.sections`)
   return (Array.isArray(list) ? list : []).map((section, index) => {
-    const paragraphs = [...(section.paragraphs || [])]
-    if (section.phoneParagraph && siteConfig.supportPhone) paragraphs.push(section.phoneParagraph)
+    const withPhone = section.phoneParagraph && siteConfig.supportPhone
+    const paragraphs = withPhone ? [section.phoneParagraph] : [...(section.paragraphs || [])]
     return {
       id: slugify(section.h2, index),
       h2: section.h2,

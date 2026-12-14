@@ -1,9 +1,9 @@
 {
-  "_note": "Production configuration of the public website (configuration, not code). site.config.js reads it and lets VITE_SITE_URL / VITE_SUPPORT_PHONE / VITE_GA_ID / VITE_APP_URL / VITE_LANDING_URL override it at build time. appUrl is the product app (Log in, Get started = appUrl/signup); landingUrl is the product landing page that hosts the live demo (#demo). gaMeasurementId is the public Google Analytics 4 id: gtag.js loads only in the browser, after hydration, unless the visitor opted out or sends Global Privacy Control. supportPhone stays null until a U.S. support number exists: it is rendered only when set.",
+  "_note": "Production configuration of the public website (configuration, not code). site.config.js reads it and lets VITE_SITE_URL / VITE_SUPPORT_PHONE / VITE_GA_ID / VITE_APP_URL / VITE_LANDING_URL override it at build time. appUrl is the product app (Log in, Get started = appUrl/signup); landingUrl is the product landing page that hosts the live demo (#demo). gaMeasurementId is the public Google Analytics 4 id: gtag.js loads only in the browser, after hydration, unless the visitor opted out or sends Global Privacy Control. supportPhone is the U.S. automated support line in E.164 (+17867334236, shown as (786) 733-4236): the one place the number lives; /sms-terms, /contact and the Organization JSON-LD read it (not the footer). It does not receive texts.",
   "siteUrl": "https://keyonduty.com",
   "supportEmail": "support@keyonduty.com",
   "privacyEmail": "privacy@keyonduty.com",
-  "supportPhone": null,
+  "supportPhone": "+17867334236",
   "vinciUrl": "https://vinci-intelligence.com",
   "appUrl": "https://app.keyonduty.com",
   "landingUrl": "https://go.keyonduty.com",

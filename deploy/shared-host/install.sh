@@ -376,8 +376,8 @@ if [ ! -f "$BUILDENV" ]; then
 # Production build variables for site/ (sourced by autodeploy for the build step only).
 # Public values only: everything here ends up in the browser bundle.
 VITE_SITE_URL=$SITE_URL
-# Optional, empty = not shown / not loaded:
-# VITE_SUPPORT_PHONE=
+# Optional overrides of site/config/production.json (leave unset to use the committed values):
+# VITE_SUPPORT_PHONE=+1XXXXXXXXXX
 # VITE_GA_ID=G-XXXXXXX overrides gaMeasurementId of site/config/production.json (the CSP already
 # allows the gtag.js hosts; no other analytics host is allowed).
 BUILDEOF
