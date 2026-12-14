@@ -251,6 +251,27 @@ addresses (rate limits of the forms, SMS consent records), so `apache2ctl config
 instead.
 
 After a change to `deploy/apache/keyonduty.body.conf`, run `check` and then `apply` again.
+The autodeploy only publishes the site and the API: a body change reaches Apache only through
+these two commands (the deploy log says `NOTE deploy/apache/ changed`). Run them after the
+autodeploy has checked the commit out in `src/`:
+
+```bash
+python3 -I /var/www/html/keyonduty/src/deploy/apache/check_bodies.py   # local allowlist + cache rules
+sudo vinci-site check keyonduty < /var/www/html/keyonduty/src/deploy/apache/keyonduty.body.conf
+sudo vinci-site apply keyonduty < /var/www/html/keyonduty/src/deploy/apache/keyonduty.body.conf
+curl -sI https://keyonduty.com/brand/logo-mark-v2.svg | grep -i cache-control   # immutable, 1 year
+curl -sI https://keyonduty.com/favicon.ico | grep -i cache-control              # max-age=3600, must-revalidate
+```
+
+Cache policy (in the body): HTML, manifest, sitemap, robots `no-cache`; Vite's hashed `/assets/`
+and the versioned brand artwork (`/brand/**/*-vN.*`, `/og/*-vN.*`) one year `immutable`;
+fixed-name files (`/favicon.ico`, `/img/` photos, an unversioned file anywhere under `/brand/` or
+`/og/`) one hour, then revalidated. Changed artwork therefore needs a new `-vN` file name, never
+new bytes under an old one (`docs/ARCHITECTURE.md` section 5). The versioned names alone already
+fix a stale logo without the Apache change: the HTML is `no-cache`, so browsers fetch the new
+names at once; the body change only shortens the cache of the fixed names (`/favicon.ico`,
+photos) from 7 days to 1 hour. Browsers keep favicons in a separate store as well, so an old
+favicon in a tab can outlive any header until the page is reloaded.
 
 ## E-mail (Amazon SES, sa-east-1)
 

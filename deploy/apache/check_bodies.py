@@ -78,6 +78,36 @@ def check_no_cache(body):
             raise AssertionError(f'no no-cache rule for {name}')
 
 
+def check_asset_cache(body):
+    """Long immutable cache only for hashed (/assets/) and versioned brand files (name-v2.png under
+    /brand/ or /og/); fixed-name files (photos, /favicon.ico, an unversioned brand file) revalidate
+    within the hour. A 7-day cache on fixed names kept the old logo for a week after the rebrand."""
+    if 'max-age=604800' in body:
+        raise AssertionError('7-day cache on fixed-name files: use max-age=3600, must-revalidate')
+    rules = re.findall(r'<LocationMatch "([^"]+)">\s*Header set Cache-Control "([^"]+)"', body)
+    def cache_for(path):
+        hit = None
+        for pattern, value in rules:  # later sections win, as in Apache's merge
+            if re.search(pattern, path):
+                hit = value
+        return hit
+    expect = {
+        '/assets/index-3f2a1b.js': 'immutable',
+        '/brand/logo-mark-v2.svg': 'immutable',
+        '/brand/opt/logo-light-256-v2.webp': 'immutable',
+        '/og/og-default-v12.png': 'immutable',
+        '/brand/logo-mark.svg': 'max-age=3600',
+        '/og/og-default.png': 'max-age=3600',
+        '/img/hero-night-800.avif': 'max-age=3600',
+    }
+    for path, want in expect.items():
+        got = cache_for(path) or ''
+        if want not in got:
+            raise AssertionError(f'{path}: Cache-Control {got!r}, expected {want}')
+    if not re.search(r'<FilesMatch "\^favicon[^"]*">\s*Header set Cache-Control "public, max-age=3600, must-revalidate"', body):
+        raise AssertionError('/favicon.ico must revalidate within the hour (fixed name)')
+
+
 def check_remoteip_unconditional(body):
     """RemoteIP* must not sit inside any <IfModule>: without mod_remoteip the API would see only
     Cloudflare's addresses (shared rate-limit buckets, wrong consent IPs) and Apache would not say
@@ -106,6 +136,7 @@ def main():
                 raise AssertionError(f'missing: {missing}')
             check_csp(body)
             check_no_cache(body)
+            check_asset_cache(body)
             check_remoteip_unconditional(body)
             # The proxy must refuse any other port: same body for a site without 3032 is rejected.
             try:

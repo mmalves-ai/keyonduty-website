@@ -12,12 +12,13 @@ const props = defineProps({
 const { t } = useCopy()
 const width = computed(() => Math.round((props.height * 1280) / 320))
 const srcset = computed(
-  () => `/brand/opt/logo-${props.variant}-256.webp, /brand/opt/logo-${props.variant}-512.webp 2x`,
+  () =>
+    `/brand/opt/logo-${props.variant}-256-v2.webp, /brand/opt/logo-${props.variant}-512-v2.webp 2x`,
 )
 const fallback = computed(() =>
   props.variant === 'dark'
-    ? '/brand/logo-horizontal-dark.png'
-    : '/brand/logo-horizontal-transparent.png',
+    ? '/brand/logo-horizontal-dark-v2.png'
+    : '/brand/logo-horizontal-transparent-v2.png',
 )
 </script>
 

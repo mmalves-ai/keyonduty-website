@@ -11,7 +11,7 @@ export function organizationJsonLd(config = siteConfig) {
     '@type': 'Organization',
     name: config.legalName,
     url: config.vinciUrl,
-    logo: `${config.siteUrl}/brand/logo-mark.png`,
+    logo: `${config.siteUrl}/brand/logo-mark-v2.png`,
     email: config.supportEmail,
     address: {
       '@type': 'PostalAddress',
@@ -52,7 +52,7 @@ export function productJsonLd({
     name: config.siteName,
     description,
     url,
-    image: `${config.siteUrl}/og/og-default.png`,
+    image: `${config.siteUrl}/og/og-default-v2.png`,
     brand: { '@type': 'Brand', name: config.siteName },
     manufacturer: { '@type': 'Organization', name: config.legalName, url: config.vinciUrl },
     category,

@@ -12,7 +12,9 @@ import {
   appLinkProblems,
   localAssetRefs,
   missingAppLinks,
+  missingManifestIcons,
   requiredFiles,
+  unversionedBrandFiles,
 } from '../scripts/check-dist.mjs'
 
 let dir
@@ -34,6 +36,7 @@ function write(file, content = '<html></html>') {
 function completeDist() {
   dir = mkdtempSync(join(tmpdir(), 'kod-dist-'))
   for (const file of requiredFiles()) write(file)
+  write('manifest.webmanifest', '{"icons":[]}')
   const a2p = `<p>${A2P_SENTENCE} ${A2P_SENTENCE_2}</p>`
   write('privacy/index.html', a2p)
   write('sms-terms/index.html', a2p)
@@ -140,5 +143,40 @@ describe('localAssetRefs', () => {
         '/manifest.webmanifest',
       ].sort(),
     )
+  })
+})
+
+describe('brand asset references', () => {
+  it('collects absolute same-origin images (og:image, JSON-LD) but not page links or other hosts', () => {
+    const html =
+      '<meta property="og:image" content="https://keyonduty.com/og/og-default-v2.png">' +
+      '<script type="application/ld+json">{"logo":"https://keyonduty.com/brand/logo-mark-v2.png"}</script>' +
+      '<link rel="canonical" href="https://keyonduty.com/pricing">' +
+      '<meta name="twitter:image" content="https://cdn.example.com/x.png">'
+    expect(localAssetRefs(html, 'https://keyonduty.com').sort()).toEqual([
+      '/brand/logo-mark-v2.png',
+      '/og/og-default-v2.png',
+    ])
+  })
+
+  it('fails a dist whose og:image or manifest icon is missing (renamed artwork)', () => {
+    completeDist()
+    write(
+      'index.html',
+      `${HOME_EN}<meta property="og:image" content="https://keyonduty.com/og/old.png">`,
+    )
+    write('manifest.webmanifest', JSON.stringify({ icons: [{ src: '/brand/icons/icon-192.png' }] }))
+    const errors = checkDist(dir)
+    expect(errors).toContain('index.html references missing /og/old.png')
+    expect(errors).toContain('manifest.webmanifest references missing /brand/icons/icon-192.png')
+    expect(missingManifestIcons(dir)).toHaveLength(1)
+  })
+
+  it('flags brand/ and og/ files without a version suffix', () => {
+    completeDist()
+    write('brand/logo-mark.svg', '<svg/>')
+    write('brand/opt/mark-64-v2.webp', 'x')
+    expect(unversionedBrandFiles(dir)).toEqual(['brand/logo-mark.svg'])
+    expect(checkDist(dir).join('\n')).toMatch(/brand\/logo-mark\.svg has no version suffix/)
   })
 })

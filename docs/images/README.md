@@ -20,15 +20,17 @@ NODE_PATH=<dir with node_modules/sharp> node docs/images/encode_avif.cjs /tmp/ko
 
 ## Logo, icons and OG image
 
-No final logo files existed, so the logo was designed as vector artwork:
-`site/public/brand/logo-mark.svg` (teal tile, white key, mint signal arcs) and
-`logo-horizontal-{light,dark}.svg` (1280x320; wordmark "KeyOnDuty" in Inter Bold converted to
-paths, "On" in teal / mint). `docs/brand/make_logo.mjs` writes the SVGs and every derivative
-(`brand/*.png`, `brand/opt/*.webp`, `brand/icons/*`, `og/og-default.png`):
+The logo is the product app's shield identity (Dec 2026; it replaced the first teal key with
+signal arcs): `site/public/brand/logo-mark-v2.svg` (navy tile, amber shield outline around an
+amber key) and `logo-horizontal-{light,dark}-v2.svg` (1280x320; wordmark "KeyOnDuty" in Inter
+Bold converted to paths, navy on light, white on dark). `docs/brand/make_logo.mjs` writes the SVGs
+and every derivative (`brand/*-v2.png`, `brand/opt/*-v2.webp`, `brand/icons/*-v2.*`,
+`og/og-default-v2.png`, `/favicon.ico`). Names are versioned (`-v2`) because these files are
+cached for a year: changed artwork needs a new version, see `docs/ARCHITECTURE.md` section 5.
 
 ```bash
 NODE_PATH=<dir with node_modules/{fontkit,sharp,@fontsource/inter}> \
   node docs/brand/make_logo.mjs <node_modules>/@fontsource/inter/files/inter-latin-700-normal.woff2
 ```
 
-`favicon.ico` (16/32/48) is made from `brand/icons/icon-512.png` with Pillow.
+`favicon.ico` (16/32/48 PNG entries) is written by the same script.

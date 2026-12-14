@@ -1,7 +1,14 @@
 // Build the KeyOnDuty vector logo (SVG) from Inter Bold (static 700) outlines.
 // Usage: NODE_PATH=<dir with node_modules/{fontkit,sharp}> node docs/brand/make_logo.mjs <@fontsource/inter/files/inter-latin-700-normal.woff2>
-// Writes site/public/brand/{logo-mark,logo-horizontal-light,logo-horizontal-dark}.svg (wordmark as
-// paths, no font needed) and the PNG/WebP derivatives used by the site and the icons.
+// Writes site/public/brand/{logo-mark,logo-horizontal-light,logo-horizontal-dark}-v2.svg (wordmark
+// as paths, no font needed) and the PNG/WebP derivatives used by the site and the icons.
+//
+// Versioned names: every file under brand/ and og/ carries BRAND_VERSION ("-v2") because Apache
+// caches them for a year as immutable. Artwork that changes MUST get a new version: bump
+// BRAND_VERSION, update the references (site/index.html, manifest.webmanifest, BrandLogo.vue,
+// usePageHead.js, seo/jsonld.js, scripts/check-dist.mjs), delete the old files and refresh
+// site/test/brand-assets.lock.json (site/test/brand-assets.test.js fails until then).
+// /favicon.ico is the one fixed name (browsers ask for it by path; short cache).
 import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -13,6 +20,9 @@ const sharp = require('sharp')
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const OUT = path.join(ROOT, 'site', 'public', 'brand')
+const BRAND_VERSION = '-v2'
+// 'logo-mark.svg' -> 'logo-mark-v2.svg'
+const v = (name) => name.replace(/(\.[a-z0-9]+)$/, `${BRAND_VERSION}$1`)
 // Shield identity (owner decision, Dec 2026): the same mark as the product app
 // (keyonduty-app app/public/favicon.svg): navy tile, amber shield outline with an amber key.
 const NAVY = '#12304a', AMBER = '#f5a524', WHITE = '#ffffff'
@@ -52,7 +62,7 @@ const svg = (w, h, body) =>
 fs.mkdirSync(path.join(OUT, 'opt'), { recursive: true })
 fs.mkdirSync(path.join(OUT, 'icons'), { recursive: true })
 const markSvg = svg(256, 256, MARK)
-fs.writeFileSync(path.join(OUT, 'logo-mark.svg'), markSvg)
+fs.writeFileSync(path.join(OUT, v('logo-mark.svg')), markSvg)
 const files = {}
 // Wordmark in one colour, as in the app's lockup (BrandMark.vue): navy on light, white on dark.
 for (const [variant, c1] of [['light', NAVY], ['dark', WHITE]]) {
@@ -60,7 +70,7 @@ for (const [variant, c1] of [['light', NAVY], ['dark', WHITE]]) {
   const width = 1280 // fixed artwork aspect 1280x320 (BrandLogo.vue); text ends before it
   const s = svg(width, 320, `<g transform="translate(24 32)">${MARK}</g>\n${body}`)
   files[variant] = { s, width }
-  fs.writeFileSync(path.join(OUT, `logo-horizontal-${variant}.svg`), s)
+  fs.writeFileSync(path.join(OUT, v(`logo-horizontal-${variant}.svg`)), s)
   console.log(variant, 'width', width)
 }
 
@@ -71,24 +81,24 @@ const png = (s, w, h, bg) => {
 }
 const W = files.light.width
 // Raster logos (the site <img> fallback and the WebP srcset)
-await png(files.light.s, W, 320).png().toFile(path.join(OUT, 'logo-horizontal-transparent.png'))
-await png(files.dark.s, W, 320).png().toFile(path.join(OUT, 'logo-horizontal-dark.png'))
+await png(files.light.s, W, 320).png().toFile(path.join(OUT, v('logo-horizontal-transparent.png')))
+await png(files.dark.s, W, 320).png().toFile(path.join(OUT, v('logo-horizontal-dark.png')))
 for (const [variant, name] of [['light', 'logo-light'], ['dark', 'logo-dark']])
   for (const h of [64, 128]) {
     const w = Math.round((W * h) / 320)
-    await png(files[variant].s, w, h).webp({ lossless: true }).toFile(path.join(OUT, 'opt', `${name}-${w}.webp`))
-    console.log(`${name}-${w}.webp`)
+    await png(files[variant].s, w, h).webp({ lossless: true }).toFile(path.join(OUT, 'opt', v(`${name}-${w}.webp`)))
+    console.log(v(`${name}-${w}.webp`))
   }
-await png(markSvg, 512, 512).png().toFile(path.join(OUT, 'logo-mark.png'))
-for (const s of [64, 128, 256]) await png(markSvg, s, s).webp({ lossless: true }).toFile(path.join(OUT, 'opt', `mark-${s}.webp`))
+await png(markSvg, 512, 512).png().toFile(path.join(OUT, v('logo-mark.png')))
+for (const s of [64, 128, 256]) await png(markSvg, s, s).webp({ lossless: true }).toFile(path.join(OUT, 'opt', v(`mark-${s}.webp`)))
 // Icons: full-bleed tile for maskable/apple (safe zone 80%), rounded tile for the others.
 const bleed = svg(256, 256, `<rect width="256" height="256" fill="${NAVY}"/>\n${glyph(0.72)}`)
 const apple = svg(256, 256, `<rect width="256" height="256" fill="${NAVY}"/>\n${glyph(0.9)}`)
 for (const [name, s, src] of [
   ['icon-192.png', 192, markSvg], ['icon-512.png', 512, markSvg], ['favicon-32.png', 32, markSvg],
   ['icon-maskable-512.png', 512, bleed], ['apple-touch-icon-180.png', 180, apple],
-]) await png(src, s, s).png().toFile(path.join(OUT, 'icons', name))
-// favicon.ico (16/32/48 PNG entries) for /favicon.ico and /brand/icons/favicon.ico.
+]) await png(src, s, s).png().toFile(path.join(OUT, 'icons', v(name)))
+// favicon.ico (16/32/48 PNG entries) for /favicon.ico (fixed name) and /brand/icons/favicon-v2.ico.
 const icoImgs = await Promise.all([16, 32, 48].map((s) => png(markSvg, s, s).png().toBuffer()))
 const icoHead = Buffer.alloc(6 + 16 * icoImgs.length)
 icoHead.writeUInt16LE(0, 0); icoHead.writeUInt16LE(1, 2); icoHead.writeUInt16LE(icoImgs.length, 4)
@@ -99,7 +109,7 @@ icoImgs.forEach((b, i) => {
   icoHead.writeUInt32LE(b.length, o + 8); icoHead.writeUInt32LE(icoOff, o + 12); icoOff += b.length
 })
 const ico = Buffer.concat([icoHead, ...icoImgs])
-fs.writeFileSync(path.join(OUT, 'icons', 'favicon.ico'), ico)
+fs.writeFileSync(path.join(OUT, 'icons', v('favicon.ico')), ico)
 fs.writeFileSync(path.join(ROOT, 'site', 'public', 'favicon.ico'), ico)
 console.log('done; logo aspect', W, 'x 320')
 
@@ -130,5 +140,5 @@ ${badge}`)
 const photo = await sharp(path.join(ROOT, 'docs', 'images', 'raw', 'hero-night.png')).resize(520, 630, { fit: 'cover', position: 'left' }).toBuffer()
 fs.mkdirSync(path.join(ROOT, 'site', 'public', 'og'), { recursive: true })
 await sharp(Buffer.from(ogSvg)).composite([{ input: photo, left: 680, top: 0 }]).png({ compressionLevel: 9 })
-  .toFile(path.join(ROOT, 'site', 'public', 'og', 'og-default.png'))
-console.log('og/og-default.png')
+  .toFile(path.join(ROOT, 'site', 'public', 'og', v('og-default.png')))
+console.log(`og/${v('og-default.png')}`)

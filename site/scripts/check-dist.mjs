@@ -8,6 +8,10 @@
 // opens it in the other language (es/ pages must add lang=es to app links and
 // use the landing's /es/ page; English pages neither), or when a home page lacks
 // the Get started, Log in or demo link, or when a retired launch-alert link remains.
+// Assets: every local asset an HTML page or the web manifest references must exist (including
+// absolute siteUrl images such as og:image, twitter:image and JSON-LD logo/image), and every file
+// under brand/ and og/ must carry a version suffix (name-v2.png): Apache caches those paths for a
+// year as immutable, so changed artwork needs a new name (deploy/apache/keyonduty.body.conf).
 //
 // A2P readiness: the Twilio campaign needs a U.S. support phone on /sms-terms.
 // Until one is configured (supportPhone / VITE_SUPPORT_PHONE) the build only
@@ -89,9 +93,17 @@ export function missingAppLinks(rel, html, config = siteConfig) {
 }
 
 /** dist-relative HTML file for a prerendered path ("/es/faq" -> "es/faq/index.html"). */
-/** Local asset URLs (src, srcset, href of icons/manifest/preload) referenced by an HTML page. */
-export function localAssetRefs(html) {
+/**
+ * Local asset URLs referenced by an HTML page: src, srcset, href of icons/manifest/preload, and
+ * absolute URLs on the site's own origin that point at a file (og:image, twitter:image, JSON-LD).
+ */
+export function localAssetRefs(html, siteUrl = siteConfig.siteUrl) {
   const refs = new Set()
+  if (siteUrl) {
+    const origin = siteUrl.replace(/\/+$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const abs = new RegExp(`${origin}(/[^"'\\s<>?#]+\\.[a-z0-9]{2,5})(?=["'\\s<>?#])`, 'gi')
+    for (const m of html.matchAll(abs)) refs.add(m[1])
+  }
   for (const m of html.matchAll(/\s(?:src|srcset|imagesrcset)="([^"]+)"/g)) {
     for (const part of m[1].split(',')) {
       const url = part.trim().split(/\s+/)[0]
@@ -114,6 +126,34 @@ export function htmlFileFor(path) {
   return `${path.slice(1)}/index.html`
 }
 
+/** Brand artwork must be versioned (name-v2.ext): it is served with a one-year immutable cache. */
+export const VERSIONED_DIRS = ['brand', 'og']
+export const VERSIONED_NAME = /-v\d+\.[a-z0-9]+$/
+
+/** Files under brand/ and og/ (dist- or public-relative paths) without a version suffix. */
+export function unversionedBrandFiles(dir) {
+  return VERSIONED_DIRS.filter((d) => existsSync(join(dir, d)))
+    .flatMap((d) => walk(join(dir, d)))
+    .map((f) => relative(dir, f).split('\\').join('/'))
+    .filter((f) => !VERSIONED_NAME.test(f))
+}
+
+/** Icons listed in the web manifest that are missing from dist. */
+export function missingManifestIcons(dist) {
+  const file = join(dist, 'manifest.webmanifest')
+  if (!existsSync(file)) return []
+  let icons
+  try {
+    icons = JSON.parse(readFileSync(file, 'utf8')).icons || []
+  } catch {
+    return ['manifest.webmanifest is not valid JSON']
+  }
+  return icons
+    .map((i) => i.src)
+    .filter((src) => src.startsWith('/') && !existsSync(join(dist, src.split(/[?#]/)[0])))
+    .map((src) => `manifest.webmanifest references missing ${src}`)
+}
+
 export function requiredFiles() {
   return [
     ...prerenderPaths().map(htmlFileFor),
@@ -121,8 +161,8 @@ export function requiredFiles() {
     'favicon.ico',
     'sitemap.xml',
     'robots.txt',
-    'og/og-default.png',
-    'brand/icons/icon-maskable-512.png',
+    'og/og-default-v2.png',
+    'brand/icons/icon-maskable-512-v2.png',
   ]
 }
 
@@ -165,6 +205,10 @@ export function checkDist(dist) {
         errors.push(`${relative(dist, file)} references missing ${url}`)
       }
     }
+  }
+  errors.push(...missingManifestIcons(dist))
+  for (const file of unversionedBrandFiles(dist)) {
+    errors.push(`${file} has no version suffix (-v2): brand/ and og/ are cached as immutable`)
   }
   for (const file of walk(dist).filter((f) => extname(f) === '.html')) {
     const rel = relative(dist, file).split('\\').join('/')
