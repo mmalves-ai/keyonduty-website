@@ -25,7 +25,7 @@
         "h2": "Planes, precios y pago",
         "paragraphs": [
           "El Servicio se ofrece en planes mensuales, desde USD {price} al mes, con los límites (como la cantidad de unidades en alquiler) que se indican en nuestra página de [Precios](/pricing), al pagar y en su cuenta. No hay cargo de instalación.",
-          "El pago se cobra al suscribirse y luego mensualmente por adelantado, el mismo día de cada mes (o el último día de un mes más corto), en su método de pago a través de nuestro procesador de pagos. Los precios están en dólares estadounidenses y no incluyen impuestos; usted es responsable de los impuestos que correspondan. Podemos cambiar los precios con al menos 30 días de aviso por correo electrónico; el nuevo precio se aplica a partir de su siguiente período de facturación después del aviso.",
+          "El pago se cobra al suscribirse y luego mensualmente por adelantado, el mismo día de cada mes (o el último día de un mes más corto), en su método de pago a través de nuestro procesador de pagos. Los precios están en dólares estadounidenses y no incluyen impuestos; usted es responsable de los impuestos que correspondan. Podemos cambiar los precios. Un cambio en el precio de su plan se aplica a partir de su siguiente período de facturación; el precio vigente de una recarga siempre se muestra en su cuenta antes de que la active o la compre.",
           "Si cambia a un plan mayor durante un período de facturación, la diferencia prorrateada por el resto de ese período se cobra de inmediato. El cambio a un plan menor entra en vigor en su siguiente renovación, sin reembolso del período en curso.",
           "Si falla un pago mensual, se lo avisamos por correo electrónico y lo intentamos de nuevo 1 y 3 días después. Si falla el tercer intento, el Servicio se pausa hasta que agregue un método de pago que funcione, y en ese momento se cobra de inmediato el monto pendiente."
         ]
@@ -123,7 +123,7 @@
       {
         "h2": "Cambios y terminación",
         "paragraphs": [
-          "Podemos actualizar estos Términos publicando una nueva versión en esta página y actualizando la fecha de arriba; los cambios importantes se notificarán por correo electrónico al menos 30 días antes de que entren en vigor. Podemos terminar o suspender las cuentas que incumplan estos Términos."
+          "Podemos actualizar estos Términos publicando una nueva versión en esta página y actualizando la fecha de arriba; los cambios importantes se notificarán por correo electrónico al menos 30 días antes de que entren en vigor. Los cambios de precio se rigen por \"Planes, precios y pago\", más arriba. Podemos terminar o suspender las cuentas que incumplan estos Términos."
         ]
       },
       {
@@ -277,10 +277,13 @@
       {
         "h2": "Mensajes de ejemplo",
         "list": [
-          "KeyOnDuty: Nueva solicitud: [problema] en [Propiedad] #[Unidad]. De rutina. Toque para abrir la solicitud. [enlace a la solicitud]",
-          "KeyOnDuty: Urgente: [problema] en [Propiedad] #[Unidad]. Llamando a su proveedor ahora. Toque para seguirlo. [enlace a la solicitud]",
-          "KeyOnDuty: Proveedor en camino: [problema] en [Propiedad] #[Unidad]. [Proveedor] aceptó el trabajo. [enlace a la solicitud]",
-          "Resumen de KeyOnDuty [fecha]: [N] abiertas, [N] nuevas. [enlace a su resumen]"
+          "KeyOnDuty Alerts: Nueva solicitud: [problema] en [Propiedad] #[Unidad]. De rutina. Toque para abrir la solicitud. [enlace a la solicitud] Responda STOP para darse de baja, AYUDA para obtener ayuda.",
+          "KeyOnDuty Alerts: Urgente: [problema] en [Propiedad] #[Unidad]. Llamando a su proveedor ahora. Toque para seguirlo. [enlace a la solicitud]",
+          "KeyOnDuty Alerts: Proveedor en camino: [problema] en [Propiedad] #[Unidad]. [Proveedor] acepto el trabajo. [enlace a la solicitud]",
+          "KeyOnDuty Alerts: resumen [fecha]: [N] abiertas, [N] nuevas. [enlace a su resumen] Responda STOP para darse de baja, AYUDA para obtener ayuda.",
+          "Respuesta a HELP o AYUDA: \"KeyOnDuty Alerts: alertas de la cuenta de KeyOnDuty (Vinci Intelligence LLC) sobre sus propiedades. Ayuda: {supportEmail}. Frecuencia de mensajes variable. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para darse de baja.\"",
+          "Respuesta a STOP: \"KeyOnDuty Alerts: se dio de baja y no le enviaremos otros mensajes desde este teléfono. Sus alertas siguen llegando a la app y por correo. Responda START para volver a suscribirse.\"",
+          "Respuesta a START: \"KeyOnDuty Alerts: volvimos a activar sus mensajes. Frecuencia de mensajes variable. Pueden aplicarse tarifas de mensajes y datos. Responda AYUDA para obtener ayuda o STOP para darse de baja.\""
         ]
       },
       {
@@ -292,7 +295,7 @@
       {
         "h2": "Ayuda y baja",
         "paragraphs": [
-          "Responda HELP para obtener ayuda o STOP para darse de baja. También puede responder STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE u OPTOUT, o avisarnos por cualquier otro medio razonable, para darse de baja. Después de darse de baja, le enviamos un mensaje de confirmación y ningún mensaje más. Responda START o UNSTOP para volver a suscribirse. Responda INFO para obtener ayuda."
+          "Responda HELP para obtener ayuda o STOP para darse de baja. También puede responder STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE u OPTOUT, o avisarnos por cualquier otro medio razonable, para darse de baja. Después de darse de baja, le enviamos un mensaje de confirmación y ningún mensaje más. Responda START o UNSTOP para volver a suscribirse. Responda INFO para obtener ayuda. La primera alerta a su número, cada resumen matutino y la siguiente alerta después de 30 días sin ese recordatorio terminan con \"Responda STOP para darse de baja, AYUDA para obtener ayuda.\" Los mensajes se envían sin tilde en á, í, ó y ú."
         ]
       },
       {

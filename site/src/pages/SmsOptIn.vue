@@ -37,6 +37,7 @@ usePageHead()
           <ul class="sms__samples">
             <li v-for="(item, index) in tm('smsOptIn.samples')" :key="index">{{ item }}</li>
           </ul>
+          <p class="sms__samples-note">{{ t('smsOptIn.samplesNote') }}</p>
         </section>
       </div>
     </section>
@@ -67,6 +68,12 @@ usePageHead()
   display: grid;
   gap: var(--space-2);
   font-size: var(--fs-14);
+}
+
+.sms__samples-note {
+  margin-top: var(--space-3);
+  font-size: var(--fs-14);
+  color: var(--color-text-muted);
 }
 
 .sms__samples li {

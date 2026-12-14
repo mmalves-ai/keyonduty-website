@@ -25,7 +25,7 @@
         "h2": "Plans, prices and payment",
         "paragraphs": [
           "The Service is offered as monthly plans, starting at USD {price} per month, with the limits (such as the number of doors, meaning rental units) shown on our [Pricing](/pricing) page, at checkout and in your account. There is no setup fee.",
-          "Payment is due when you subscribe and then monthly in advance on the same day of each month (or the last day of a shorter month), charged to your payment method through our payment processor. Prices are in U.S. dollars and do not include taxes; you are responsible for any taxes that apply. We may change prices with at least 30 days' notice by email; the new price applies from your next billing period after the notice.",
+          "Payment is due when you subscribe and then monthly in advance on the same day of each month (or the last day of a shorter month), charged to your payment method through our payment processor. Prices are in U.S. dollars and do not include taxes; you are responsible for any taxes that apply. We may change prices. A change to the price of your plan applies from your next billing period; the current price of a recharge is always shown in your account before you enable or buy one.",
           "If you move to a larger plan during a billing period, the prorated difference for the rest of that period is charged at once. A move to a smaller plan takes effect at your next renewal, with no refund for the current period.",
           "If a monthly payment fails, we tell you by email and try again 1 and 3 days later. If the third attempt fails, the Service is paused until you add a working payment method, and the open amount is then charged at once."
         ]
@@ -123,7 +123,7 @@
       {
         "h2": "Changes and termination",
         "paragraphs": [
-          "We may update these Terms by posting a new version on this page and updating the date above; material changes will be notified by email at least 30 days before they take effect. We may terminate or suspend accounts that breach these Terms."
+          "We may update these Terms by posting a new version on this page and updating the date above; material changes will be notified by email at least 30 days before they take effect. Price changes follow \"Plans, prices and payment\" above. We may terminate or suspend accounts that breach these Terms."
         ]
       },
       {
@@ -275,10 +275,13 @@
       {
         "h2": "Sample messages",
         "list": [
-          "KeyOnDuty: New request: [problem] at [Property] #[Unit]. Routine. Tap to open the request. [link to the request]",
-          "KeyOnDuty: Urgent: [problem] at [Property] #[Unit]. Calling your vendor now. Tap to follow. [link to the request]",
-          "KeyOnDuty: Vendor on the way: [problem] at [Property] #[Unit]. [Vendor] accepted the job. [link to the request]",
-          "KeyOnDuty summary [date]: [N] open, [N] new. [link to your summary]"
+          "KeyOnDuty Alerts: New request: [problem] at [Property] #[Unit]. Routine. Tap to open the request. [link to the request] Reply STOP to opt out, HELP for help.",
+          "KeyOnDuty Alerts: Urgent: [problem] at [Property] #[Unit]. Calling your vendor now. Tap to follow. [link to the request]",
+          "KeyOnDuty Alerts: Vendor on the way: [problem] at [Property] #[Unit]. [Vendor] accepted the job. [link to the request]",
+          "KeyOnDuty Alerts: summary [date]: [N] open, [N] new. [link to your summary] Reply STOP to opt out, HELP for help.",
+          "Reply to HELP: \"KeyOnDuty Alerts: account alerts from KeyOnDuty (Vinci Intelligence LLC) about your rentals. Help: {supportEmail}. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out.\"",
+          "Reply to STOP: \"KeyOnDuty Alerts: you are unsubscribed and will receive no more texts from this number. Your alerts still reach you in the app and by e-mail. Reply START to resubscribe.\"",
+          "Reply to START: \"KeyOnDuty Alerts: you are subscribed again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.\""
         ]
       },
       {
@@ -288,7 +291,7 @@
       {
         "h2": "Help and opt-out",
         "paragraphs": [
-          "Reply HELP for help, STOP to opt out. You can also reply STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE or OPTOUT, or tell us by any other reasonable means, to opt out. After you opt out, we send one message confirming it and no further messages. Reply START or UNSTOP to opt back in. Reply INFO for help."
+          "Reply HELP for help, STOP to opt out. You can also reply STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE or OPTOUT, or tell us by any other reasonable means, to opt out. After you opt out, we send one message confirming it and no further messages. Reply START or UNSTOP to opt back in. Reply INFO for help. The first alert to your number, every morning summary and the next alert after 30 days without that reminder end with \"Reply STOP to opt out, HELP for help.\""
         ]
       },
       {

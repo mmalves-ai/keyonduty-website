@@ -545,11 +545,15 @@
     },
     "samplesTitle": "Sample messages",
     "samples": [
-      "KeyOnDuty: New request: [problem] at [Property] #[Unit]. Routine. Tap to open the request. [link to the request]",
-      "KeyOnDuty: Urgent: [problem] at [Property] #[Unit]. Calling your vendor now. Tap to follow. [link to the request]",
-      "KeyOnDuty: Vendor on the way: [problem] at [Property] #[Unit]. [Vendor] accepted the job. [link to the request]",
-      "KeyOnDuty summary [date]: [N] open, [N] new. [link to your summary]"
-    ]
+      "KeyOnDuty Alerts: New request: [problem] at [Property] #[Unit]. Routine. Tap to open the request. [link to the request] Reply STOP to opt out, HELP for help.",
+      "KeyOnDuty Alerts: Urgent: [problem] at [Property] #[Unit]. Calling your vendor now. Tap to follow. [link to the request]",
+      "KeyOnDuty Alerts: Vendor on the way: [problem] at [Property] #[Unit]. [Vendor] accepted the job. [link to the request]",
+      "KeyOnDuty Alerts: summary [date]: [N] open, [N] new. [link to your summary] Reply STOP to opt out, HELP for help.",
+      "Reply to HELP: \"KeyOnDuty Alerts: account alerts from KeyOnDuty (Vinci Intelligence LLC) about your rentals. Help: {supportEmail}. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out.\"",
+      "Reply to STOP: \"KeyOnDuty Alerts: you are unsubscribed and will receive no more texts from this number. Your alerts still reach you in the app and by e-mail. Reply START to resubscribe.\"",
+      "Reply to START: \"KeyOnDuty Alerts: you are subscribed again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out.\""
+    ],
+    "samplesNote": "The first alert to your number, every morning summary and the next alert after 30 days without that reminder end with \"Reply STOP to opt out, HELP for help.\""
   },
   "notFound": {
     "h1": "Page not found",
