@@ -152,7 +152,6 @@
         "h2": "Information we collect on the Site",
         "list": [
           "Contact form: your name, email address, company, optional phone number, the topic you choose, your message, the page you sent it from, your browser user agent and a one-way hash of your IP address (for abuse prevention).",
-          "SMS opt-in form: your mobile phone number, optional email address, and a record of your consent (the exact consent text and its version, date and time, IP address, browser user agent and the page URL).",
           "Technical information: IP address, browser and device type, and pages visited, kept in server logs for security and troubleshooting.",
           "Analytics: unless you opt out, Google Analytics collects information about your visit: the pages you view and their titles, the page that referred you, approximate location derived from your IP address, browser and device type, screen size, language and the time of your visit, linked to a random identifier stored in cookies. See \"Cookies and Google Analytics\" below."
         ]
@@ -161,6 +160,7 @@
         "h2": "Information about our business customers",
         "list": [
           "Account details: the name, business name, email address and phone number of the landlord or property manager, and the details and settings given to us to set up the Service, such as properties and units, vendor contacts by trade, which problems count as emergencies and who receives alerts.",
+          "SMS consent: if you check the KeyOnDuty Alerts box in the KeyOnDuty app, a record of your consent (your mobile number, the exact consent text and its version, the date and time, the IP address and the browser user agent), and of any later opt-out.",
           "Billing information: payments are processed by our payment processor, Stripe, which receives your card details directly. We do not store full card numbers; we keep the billing records the law requires."
         ]
       },
@@ -259,7 +259,7 @@
       {
         "h2": "Program: KeyOnDuty Alerts",
         "paragraphs": [
-          "KeyOnDuty Alerts is a text message program of Vinci Intelligence LLC for landlords and property managers who use KeyOnDuty. You join it only by opting in on our [SMS opt-in page](/sms-opt-in) or in your account, with a checkbox that is unchecked by default. When KeyOnDuty Alerts start, we will text you once to confirm; you are enrolled only after you reply YES. Consent is not a condition of purchase.",
+          "KeyOnDuty Alerts is a text message program of Vinci Intelligence LLC for landlords and property managers who use KeyOnDuty. You join it only by checking a box in the KeyOnDuty app, which is unchecked by default and separate from the Terms of Service, as described on our [SMS opt-in page](/sms-opt-in). Each person opts in for their own mobile number; adding a team member or a phone number to an account does not sign anyone up. Consent is not a condition of purchase.",
           "Tenants of KeyOnDuty customers also receive texts under the KeyOnDuty Alerts name, only about their own maintenance request and only after they text the maintenance line or agree to texts on a call; adding a tenant's number to an account does not sign the tenant up. See \"Request-status texts to tenants\" below and [KeyOnDuty Alerts for tenants]({tenantTextsUrl})."
         ]
       },
@@ -397,7 +397,7 @@
           "Tenant and caller records: name, phone number, property, unit and request details.",
           "Vendor records: name, phone number, trade and job details.",
           "Call recordings, transcripts and text messages linked to you.",
-          "Contact form messages, SMS opt-in records and account information."
+          "Contact form messages, SMS consent records and account information."
         ]
       },
       {

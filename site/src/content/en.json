@@ -88,7 +88,7 @@
     },
     "smsOptIn": {
       "title": "KeyOnDuty Alerts SMS opt-in | KeyOnDuty",
-      "description": "Opt in to KeyOnDuty Alerts, account text messages for landlords and property managers who use KeyOnDuty. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out."
+      "description": "How landlords and property managers opt in to KeyOnDuty Alerts, account text messages from KeyOnDuty: a checkbox in the KeyOnDuty app, unchecked by default. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out."
     },
     "notFound": {
       "title": "Page not found | KeyOnDuty",
@@ -508,41 +508,32 @@
   },
   "smsOptIn": {
     "eyebrow": "KeyOnDuty Alerts",
-    "h1": "Opt in to KeyOnDuty Alerts text messages",
-    "intro": "KeyOnDuty Alerts are account text messages from Vinci Intelligence LLC for landlords and property managers who use KeyOnDuty: new maintenance requests, emergency requests, vendor updates and a daily summary. Opting in is optional and is not required to use the product.",
+    "h1": "How to opt in to KeyOnDuty Alerts text messages",
+    "intro": "KeyOnDuty Alerts are account text messages from Vinci Intelligence LLC for landlords and property managers who use KeyOnDuty: new maintenance requests, emergency requests, vendor updates and a daily summary. You opt in only inside the KeyOnDuty app, with a checkbox that is unchecked by default. Opting in is optional and is not required to use the product.",
+    "howTitle": "How you opt in",
+    "steps": [
+      "Sign in to the KeyOnDuty app. The opt-in appears on the \"About you\" step when you set up your account, and any time later under Settings > Your profile.",
+      "Enter your U.S. mobile number.",
+      "Check the box shown below and save. The box is unchecked by default and is separate from the Terms of Service; you can use KeyOnDuty without checking it.",
+      "To stop the texts, uncheck the box and save, or reply STOP to any message."
+    ],
+    "checkbox": {
+      "caption": "The opt-in checkbox as it appears in the KeyOnDuty app:",
+      "label": "Text me alerts at this mobile number",
+      "text": "I agree to receive KeyOnDuty Alerts text messages from KeyOnDuty (Vinci Intelligence LLC) at this mobile number: maintenance requests, emergencies, vendor dispatch and account alerts. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. (Consent text version 2026-12-14)",
+      "note": "Each person opts in for their own number: adding a team member or a phone number to an account does not sign anyone up. When you save, we keep a record of your consent: the number, the consent text and its version, the date and time, the IP address and the browser user agent.",
+      "links": "[SMS Terms](/sms-terms) · [Privacy Policy](/privacy)"
+    },
     "programTitle": "About the program",
     "program": [
       "Program: KeyOnDuty Alerts, by Vinci Intelligence LLC (KeyOnDuty).",
       "Messages: account alerts about your rentals, such as new maintenance requests, emergency requests, vendor updates and a daily summary.",
-      "This page is the opt-in for landlords and property managers. Tenants get KeyOnDuty Alerts only about their own maintenance request, after they text the maintenance line or agree to texts on a call (see [KeyOnDuty Alerts for tenants]({tenantTextsUrl})).",
+      "This page describes the opt-in for landlords and property managers. Tenants get KeyOnDuty Alerts only about their own maintenance request, after they text the maintenance line or agree to texts on a call (see [KeyOnDuty Alerts for tenants]({tenantTextsUrl})).",
       "Message frequency varies.",
       "Msg & data rates may apply.",
       "Reply HELP for help, STOP to opt out.",
       "Consent is not a condition of purchase."
     ],
-    "form": {
-      "phone": "Mobile phone number (U.S.)",
-      "phoneHint": "10-digit U.S. number, for example (555) 123-4567.",
-      "email": "Email (optional)",
-      "submit": "Opt in to text messages",
-      "submitHint": "Check the box above to continue.",
-      "links": "Read the [SMS Terms](/sms-terms) and the [Privacy Policy](/privacy)."
-    },
-    "states": {
-      "sending": "Sending…",
-      "success": {
-        "h2": "You are opted in to KeyOnDuty Alerts.",
-        "text": "We recorded your consent for {phone}. When KeyOnDuty Alerts start, we will text you once to confirm; you are enrolled only after you reply YES. Message frequency varies. Msg & data rates may apply. Reply STOP at any time to opt out, or HELP for help."
-      },
-      "errors": {
-        "phone": "Please enter a valid 10-digit U.S. mobile number.",
-        "email": "Please enter a valid email address or leave it empty.",
-        "consent": "Please check the box to give your consent.",
-        "invalid": "Please check the fields and try again.",
-        "rateLimited": "Too many attempts in a short time. Please wait a few minutes and try again.",
-        "server": "Something went wrong on our side. Please try again, or email {supportEmail}."
-      }
-    },
     "samplesTitle": "Sample messages",
     "samples": [
       "KeyOnDuty Alerts: New request: [problem] at [Property] #[Unit]. Routine. Tap to open the request. [link to the request] Reply STOP to opt out, HELP for help.",

@@ -5,7 +5,6 @@ import enLegal from '../src/content/legal/en.json'
 import esLegal from '../src/content/legal/es.json'
 import { collectStrings } from './helpers.js'
 import { GLOBAL_PARAMS, interpolate } from '../src/i18n/index.js'
-import { FALLBACK_CONSENT_TEXT, SMS_CONSENT_VERSION } from '../src/lib/smsConsent.js'
 import { PLAN } from '../../shared/plans.js'
 
 // Full copy tree per locale, as the site sees it on a legal route.
@@ -92,12 +91,20 @@ describe('A2P 10DLC wording', () => {
     }
   })
 
-  it('bundled SMS consent text matches the program and version', () => {
-    expect(SMS_CONSENT_VERSION).toBe('kod-sms-optin-v1')
-    for (const text of Object.values(FALLBACK_CONSENT_TEXT)) {
-      expect(text).toContain('KeyOnDuty Alerts')
-      expect(text).toMatch(/HELP/)
-      expect(text).toMatch(/STOP/)
+  it('the opt-in is the app checkbox only: no website form, no confirmation by reply', () => {
+    for (const tree of [en, es]) {
+      expect(tree.smsOptIn.form).toBeUndefined()
+      expect(tree.smsOptIn.states).toBeUndefined()
+      expect(tree.smsOptIn.checkbox.label).toBeTruthy()
+      expect(tree.smsOptIn.checkbox.text).toMatch(/HELP/)
+      expect(tree.smsOptIn.checkbox.text).toMatch(/STOP/)
+      const all = [...collectStrings(tree.smsOptIn), ...collectStrings(tree.legal)]
+        .map(([, v]) => v)
+        .join(' ')
+      expect(all).not.toMatch(
+        /reply YES|responder YES|text you once to confirm|una sola vez para confirmar/i,
+      )
+      expect(all).not.toMatch(/opt-in form|formulario de suscripci/i)
     }
   })
 

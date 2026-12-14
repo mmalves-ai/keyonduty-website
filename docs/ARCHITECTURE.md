@@ -15,8 +15,8 @@ The site links to the app; it still sells nothing by itself.
   what it handles, the price, FAQ incl. AI disclosure, call recording and the 911 limit), the
   legal and compliance pages (Terms, Privacy, SMS Terms, Acceptable Use, SMS opt-in page, data
   deletion), a Contact page, English + Spanish (`/es`), **links to the product app and to the live
-  demo**, and a **small website API** that only serves the website's own forms (contact messages,
-  SMS opt-in consent records).
+  demo**, and a **small website API** that only serves the website's own forms (contact messages;
+  its SMS opt-in endpoints are no longer used by any page, see §4 and §6).
 - OUT of scope: the product app itself, signup, checkout, any product backend (call answering,
   numbers, triage, vendor dispatch, texts to tenants or vendors). Do not build or stub any of it
   here: the site **links** to the app (`keyonduty-app`, https://app.keyonduty.com) and to its
@@ -39,7 +39,7 @@ The site links to the app; it still sells nothing by itself.
 
 Why the legal pages matter now: Meta (ads landing review, Business Verification: public Privacy,
 Terms and data-deletion URLs), Twilio A2P 10DLC (Privacy with the exact mobile-data paragraph,
-SMS Terms, public opt-in page with an unchecked checkbox, all live before the campaign is
+SMS Terms, public opt-in page that shows the app's unchecked checkbox, all live before the campaign is
 submitted) and Stripe account activation (terms, refund policy, prices, contact) review this site.
 
 ## 1. Canonical product facts (source: `docs/website (v1.5).md`, Part B4.1, §2, §14, Part C)
@@ -56,7 +56,7 @@ Use this wording; do not add facts. Paraphrase only for headings and short conne
 | Category / audience | "24/7 maintenance line" for "Landlords and small property managers" |
 | Tagline | "Your rentals' maintenance line, answered day and night by call or text." |
 | Summary | "Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, dispatches your own vendor and keeps you and the tenant updated by text." |
-| Price | from `shared/plans.js`: "Starting at USD 197/month (up to 150 doors)" = the app's **Standard** plan (`keyonduty-app/shared/constants.js` `PLANS.standard`: 197, 150 doors), monthly, no setup fee, no free trial, 14-day money-back guarantee, cancel anytime from the account. The app also sells **Pro** (USD 347/month, up to 500 doors), chosen on the signup page; the site does not list Pro or the app's usage allowances yet (owner to decide). Do not invent add-ons or integrations |
+| Price | from `shared/plans.js`: "Starting at USD 197/month (up to 150 doors)" = the app's **Standard** plan (`keyonduty-app/shared/constants.js` `PLANS.standard`: 197, 150 doors), monthly, no setup fee, no free trial, 14-day money-back guarantee, cancel anytime from the account. The app also sells **Pro** (USD 347/month, up to 500 doors), chosen on the signup page; the site does not list Pro. Usage is described as in the app (DECISIONS #25 of `keyonduty-app`): a monthly usage allowance shown as a % bar, with automatic or manual recharges at the price shown in the app; never "AI minutes" or SMS counts (owner decision of 14 Dec 2026). Do not invent add-ons or integrations |
 | Languages | the AI answers in English and Spanish; site in English (default) and Spanish `/es` |
 | Status | On sale through the app (Get started → app signup). No "Coming soon" wording |
 
@@ -165,9 +165,17 @@ except service providers that deliver the messages on our behalf."
 SMS Terms must include: program name, who sends it, message types, "Message frequency varies",
 "Msg & data rates may apply", "Reply HELP for help, STOP to opt out" (STOP/STOPALL/UNSUBSCRIBE/
 CANCEL/END/QUIT, HELP/INFO, START/UNSTOP), support email (+ U.S. phone when set), "Carriers are
-not liable for delayed or undelivered messages", link to Privacy. Opt-in checkbox unchecked by
-default, not bundled with Terms; consent text served by the API (single source, versioned), stored
-with phone, timestamp, IP, user agent, page URL, text version.
+not liable for delayed or undelivered messages", link to Privacy.
+
+Opt-in (owner decision of 14 Dec 2026, SMS has a cost): landlords and property managers opt in
+**only with the checkbox in the KeyOnDuty app** (onboarding "About you" and Settings > Your
+profile), unchecked by default, not bundled with Terms, each person for their own number. No
+website form, no confirmation text, no "reply YES" step. `/sms-opt-in` documents that flow and
+shows the app's checkbox label and text verbatim (`smsOptIn.checkbox` in `site/src/content/*.json`,
+copied from `keyonduty-app` `shared/i18n` `consent.smsLabel` / `consent.smsText` and
+`SMS_CONSENT_TEXT_VERSION`: keep them in sync). The app stores the consent (phone, text, version,
+time, IP, user agent). Spanish texts are sent in GSM-7: á, í, ó and ú lose the accent, é, ñ, ü, ¿
+and ¡ stay (one SMS part holds 153 characters instead of 67); the Spanish pages say so.
 
 Terms of Service: subscription (monthly, starting price, 14-day money-back guarantee, cancel from
 the account), AI assistant disclosure and call recording notice given to callers, **not an
@@ -176,7 +184,7 @@ required, choosing and paying their own vendors, the instructions they configure
 contacts current, recording-consent laws), vendors are independent third parties (no supply, no
 guarantee of their work), SMS section, limitation of liability, Delaware law. Clearly marked as
 applying once the service launches is NOT needed; Terms are written for the service as described.
-Privacy covers: website visitors, contact form, SMS opt-in, and (when the service runs) landlord
+Privacy covers: website visitors, contact form, SMS consent given in the app, and (when the service runs) landlord
 account data, tenant and vendor data processed on the landlord's behalf (calls, recordings,
 transcripts, texts), service providers (hosting, telephony/SMS, AI, email via Amazon SES,
 payments via Stripe), retention, rights (incl. CCPA-style), children, contact privacy@.
@@ -237,9 +245,10 @@ rate limits; MariaDB `kod_site` (local dev: docker `kod-db` 127.0.0.1:3432, user
 - `GET /api/health` → `{ status, db, email }`.
 - `POST /api/contact` → stored in `contact_messages`; notification to `CONTACT_INBOX`,
   acknowledgement to the sender (`ses` | `log`).
-- `GET /api/sms/consent-text?locale=en|es` → `{ version, text }` (single source of the opt-in text).
-- `POST /api/sms/opt-in` → `sms_consents` (phone encrypted AES-256-GCM + hash, text + version,
-  timestamp, IP, UA, page URL). Sends nothing.
+- `GET /api/sms/consent-text?locale=en|es` and `POST /api/sms/opt-in` (→ `sms_consents`) are
+  still deployed but **unused since 14 Dec 2026**: no page calls them (the opt-in is the app
+  checkbox). Records they would create have `confirmed_at` NULL and never count as consent.
+  Candidates for removal.
 
 ## 7. Deployment (deploy/shared-host)
 

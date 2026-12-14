@@ -152,7 +152,6 @@
         "h2": "Información que recopilamos en el Sitio",
         "list": [
           "Formulario de contacto: su nombre, dirección de correo electrónico, empresa, número de teléfono opcional, el tema que elija, su mensaje, la página desde la que lo envió, el agente de usuario de su navegador y un hash unidireccional de su dirección IP (para prevenir abusos).",
-          "Formulario de suscripción a SMS: su número de teléfono celular, una dirección de correo electrónico opcional y un registro de su consentimiento (el texto exacto del consentimiento y su versión, la fecha y la hora, la dirección IP, el agente de usuario del navegador y la URL de la página).",
           "Información técnica: dirección IP, tipo de navegador y de dispositivo, y páginas visitadas, que se guardan en los registros del servidor por seguridad y para resolver problemas.",
           "Analítica: salvo que usted se excluya, Google Analytics recopila información sobre su visita: las páginas que ve y sus títulos, la página que lo trajo, la ubicación aproximada derivada de su dirección IP, el tipo de navegador y de dispositivo, el tamaño de pantalla, el idioma y la hora de su visita, vinculada a un identificador aleatorio guardado en cookies. Consulte \"Cookies y Google Analytics\" más abajo."
         ]
@@ -161,6 +160,7 @@
         "h2": "Información sobre nuestros clientes de negocio",
         "list": [
           "Datos de la cuenta: el nombre, el nombre del negocio, la dirección de correo electrónico y el número de teléfono del propietario o administrador de propiedades, y los datos y la configuración que nos dan para preparar el Servicio, como propiedades y unidades, contactos de proveedores por oficio, qué problemas cuentan como emergencias y quién recibe las alertas.",
+          "Consentimiento para SMS: si marca la casilla de KeyOnDuty Alerts en la aplicación KeyOnDuty, un registro de su consentimiento (su número de celular, el texto exacto del consentimiento y su versión, la fecha y la hora, la dirección IP y el agente de usuario del navegador) y de cualquier baja posterior.",
           "Información de facturación: los pagos los procesa nuestro procesador de pagos, Stripe, que recibe los datos de su tarjeta directamente. No guardamos números de tarjeta completos; conservamos los registros de facturación que exige la ley."
         ]
       },
@@ -261,7 +261,7 @@
       {
         "h2": "Programa: KeyOnDuty Alerts",
         "paragraphs": [
-          "KeyOnDuty Alerts es un programa de mensajes de texto de Vinci Intelligence LLC para propietarios y administradores de propiedades que usan KeyOnDuty. Usted se une solo si se suscribe en nuestra [página de suscripción a SMS](/sms-opt-in) o en su cuenta, con una casilla que está desmarcada de forma predeterminada. Cuando comiencen las KeyOnDuty Alerts, le enviaremos un mensaje de texto una sola vez para confirmar; queda inscrito solo después de responder YES. El consentimiento no es una condición de compra.",
+          "KeyOnDuty Alerts es un programa de mensajes de texto de Vinci Intelligence LLC para propietarios y administradores de propiedades que usan KeyOnDuty. Usted se une solo si marca una casilla en la aplicación KeyOnDuty, que está desmarcada de forma predeterminada y es independiente de los Términos del Servicio, como se describe en nuestra [página de suscripción a SMS](/sms-opt-in). Cada persona se suscribe con su propio número de celular; agregar a un miembro del equipo o un número de teléfono a una cuenta no suscribe a nadie. El consentimiento no es una condición de compra.",
           "Los inquilinos de los clientes de KeyOnDuty también reciben mensajes de texto con el nombre KeyOnDuty Alerts, solo sobre su propia solicitud de mantenimiento y solo después de escribir a la línea de mantenimiento o de aceptar los mensajes durante una llamada; agregar el número de un inquilino a una cuenta no lo suscribe. Consulte \"Mensajes sobre el estado de la solicitud a inquilinos\" más abajo y [KeyOnDuty Alerts para inquilinos]({tenantTextsUrl})."
         ]
       },
@@ -295,7 +295,7 @@
       {
         "h2": "Ayuda y baja",
         "paragraphs": [
-          "Responda HELP para obtener ayuda o STOP para darse de baja. También puede responder STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE u OPTOUT, o avisarnos por cualquier otro medio razonable, para darse de baja. Después de darse de baja, le enviamos un mensaje de confirmación y ningún mensaje más. Responda START o UNSTOP para volver a suscribirse. Responda INFO para obtener ayuda. La primera alerta a su número, cada resumen matutino y la siguiente alerta después de 30 días sin ese recordatorio terminan con \"Responda STOP para darse de baja, AYUDA para obtener ayuda.\" Los mensajes se envían sin tilde en á, í, ó y ú."
+          "Responda HELP para obtener ayuda o STOP para darse de baja. También puede responder STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE u OPTOUT, o avisarnos por cualquier otro medio razonable, para darse de baja. Después de darse de baja, le enviamos un mensaje de confirmación y ningún mensaje más. Responda START o UNSTOP para volver a suscribirse. Responda INFO para obtener ayuda. La primera alerta a su número, cada resumen matutino y la siguiente alerta después de 30 días sin ese recordatorio terminan con \"Responda STOP para darse de baja, AYUDA para obtener ayuda.\" Para que cada mensaje use el alfabeto estándar de SMS, las letras á, í, ó y ú se envían sin tilde; é, ñ, ü, ¿ y ¡ se mantienen."
         ]
       },
       {
@@ -401,7 +401,7 @@
           "Registros de inquilinos y personas que llaman: nombre, número de teléfono, propiedad, unidad y detalles de la solicitud.",
           "Registros de proveedores: nombre, número de teléfono, oficio y detalles del trabajo.",
           "Grabaciones y transcripciones de llamadas y mensajes de texto vinculados a usted.",
-          "Mensajes del formulario de contacto, registros de suscripción a SMS e información de la cuenta."
+          "Mensajes del formulario de contacto, registros de consentimiento para SMS e información de la cuenta."
         ]
       },
       {

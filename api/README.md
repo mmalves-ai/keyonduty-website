@@ -1,7 +1,9 @@
 # kod-site-api
 
 Small API of the public KeyOnDuty website (Vinci Intelligence LLC). It serves only
-the website's own forms: **contact messages** and **SMS opt-in consent records**. It has no product
+the website's own forms: **contact messages** and **SMS opt-in consent records**. Since
+14 Dec 2026 no page uses the SMS endpoints below (landlords opt in only with the checkbox in the
+KeyOnDuty app; `/sms-opt-in` documents it and has no form). It has no product
 features, no payments and no SMS sending (no SMS provider in this phase).
 
 Node 24 (ESM), Fastify 5, Knex + mysql2 (MariaDB), zod, pino JSON logs without PII,

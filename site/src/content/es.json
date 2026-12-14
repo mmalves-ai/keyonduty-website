@@ -88,7 +88,7 @@
     },
     "smsOptIn": {
       "title": "Suscripción a SMS de KeyOnDuty Alerts | KeyOnDuty",
-      "description": "Suscríbase a KeyOnDuty Alerts, mensajes de texto de cuenta para propietarios y administradores de propiedades que usan KeyOnDuty. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para darse de baja."
+      "description": "Cómo se suscriben los propietarios y administradores de propiedades a KeyOnDuty Alerts, mensajes de texto de cuenta de KeyOnDuty: una casilla en la aplicación KeyOnDuty, desmarcada de forma predeterminada. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para darse de baja."
     },
     "notFound": {
       "title": "Página no encontrada | KeyOnDuty",
@@ -508,41 +508,32 @@
   },
   "smsOptIn": {
     "eyebrow": "KeyOnDuty Alerts",
-    "h1": "Suscríbase a los mensajes de texto de KeyOnDuty Alerts",
-    "intro": "KeyOnDuty Alerts son mensajes de texto de cuenta de Vinci Intelligence LLC para propietarios y administradores de propiedades que usan KeyOnDuty: nuevas solicitudes de mantenimiento, solicitudes de emergencia, novedades de los proveedores y un resumen diario. La suscripción es opcional y no es necesaria para usar el producto.",
+    "h1": "Cómo suscribirse a los mensajes de texto de KeyOnDuty Alerts",
+    "intro": "KeyOnDuty Alerts son mensajes de texto de cuenta de Vinci Intelligence LLC para propietarios y administradores de propiedades que usan KeyOnDuty: nuevas solicitudes de mantenimiento, solicitudes de emergencia, novedades de los proveedores y un resumen diario. La suscripción se hace solo dentro de la aplicación KeyOnDuty, con una casilla que está desmarcada de forma predeterminada. La suscripción es opcional y no es necesaria para usar el producto.",
+    "howTitle": "Cómo se suscribe",
+    "steps": [
+      "Inicie sesión en la aplicación KeyOnDuty. La suscripción aparece en el paso \"Sobre usted\" cuando configura su cuenta, y en cualquier momento después en Ajustes > Su perfil.",
+      "Escriba su número de celular de EE. UU.",
+      "Marque la casilla que se muestra abajo y guarde. La casilla está desmarcada de forma predeterminada y es independiente de los Términos del Servicio; puede usar KeyOnDuty sin marcarla.",
+      "Para dejar de recibir los mensajes, desmarque la casilla y guarde, o responda STOP a cualquier mensaje."
+    ],
+    "checkbox": {
+      "caption": "La casilla de suscripción tal como aparece en la aplicación KeyOnDuty:",
+      "label": "Envíenme alertas a este celular",
+      "text": "Acepto recibir mensajes de texto de KeyOnDuty Alerts de KeyOnDuty (Vinci Intelligence LLC) en este número de celular: solicitudes de mantenimiento, emergencias, envío de proveedores y avisos de la cuenta. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responda STOP para darse de baja, HELP (o AYUDA) para obtener ayuda. El consentimiento no es una condición de compra. (Versión del texto de consentimiento 2026-12-14)",
+      "note": "Cada persona se suscribe con su propio número: agregar a un miembro del equipo o un número de teléfono a una cuenta no suscribe a nadie. Cuando guarda, conservamos un registro de su consentimiento: el número, el texto del consentimiento y su versión, la fecha y la hora, la dirección IP y el agente de usuario del navegador.",
+      "links": "[Términos de SMS](/sms-terms) · [Política de privacidad](/privacy)"
+    },
     "programTitle": "Sobre el programa",
     "program": [
       "Programa: KeyOnDuty Alerts, de Vinci Intelligence LLC (KeyOnDuty).",
       "Mensajes: alertas de cuenta sobre sus propiedades en alquiler, como nuevas solicitudes de mantenimiento, solicitudes de emergencia, novedades de los proveedores y un resumen diario.",
-      "Esta página es la suscripción para propietarios y administradores de propiedades. Los inquilinos reciben KeyOnDuty Alerts solo sobre su propia solicitud de mantenimiento, después de escribir a la línea de mantenimiento o de aceptar los mensajes durante una llamada (consulte [KeyOnDuty Alerts para inquilinos]({tenantTextsUrl})).",
+      "Esta página describe la suscripción de propietarios y administradores de propiedades. Los inquilinos reciben KeyOnDuty Alerts solo sobre su propia solicitud de mantenimiento, después de escribir a la línea de mantenimiento o de aceptar los mensajes durante una llamada (consulte [KeyOnDuty Alerts para inquilinos]({tenantTextsUrl})).",
       "La frecuencia de los mensajes varía.",
       "Pueden aplicarse tarifas de mensajes y datos.",
       "Responda HELP para obtener ayuda o STOP para darse de baja.",
       "El consentimiento no es una condición de compra."
     ],
-    "form": {
-      "phone": "Número de teléfono celular (EE. UU.)",
-      "phoneHint": "Número de EE. UU. de 10 dígitos, por ejemplo (555) 123-4567.",
-      "email": "Correo electrónico (opcional)",
-      "submit": "Suscribirme a los mensajes de texto",
-      "submitHint": "Marque la casilla de arriba para continuar.",
-      "links": "Lea los [Términos de SMS](/sms-terms) y la [Política de Privacidad](/privacy)."
-    },
-    "states": {
-      "sending": "Enviando…",
-      "success": {
-        "h2": "Usted está suscrito a KeyOnDuty Alerts.",
-        "text": "Registramos su consentimiento para {phone}. Cuando comiencen las KeyOnDuty Alerts, le enviaremos un mensaje de texto una sola vez para confirmar; queda inscrito solo después de responder YES. La frecuencia de los mensajes varía. Pueden aplicarse tarifas de mensajes y datos. Responda STOP en cualquier momento para darse de baja, o HELP para obtener ayuda."
-      },
-      "errors": {
-        "phone": "Escriba un número de celular válido de EE. UU. de 10 dígitos.",
-        "email": "Escriba una dirección de correo electrónico válida o deje el campo vacío.",
-        "consent": "Marque la casilla para dar su consentimiento.",
-        "invalid": "Revise los campos e intente de nuevo.",
-        "rateLimited": "Demasiados intentos en poco tiempo. Espere unos minutos e intente de nuevo.",
-        "server": "Algo salió mal de nuestro lado. Intente de nuevo o escriba a {supportEmail}."
-      }
-    },
     "samplesTitle": "Mensajes de ejemplo",
     "samples": [
       "KeyOnDuty Alerts: Nueva solicitud: [problema] en [Propiedad] #[Unidad]. De rutina. Toque para abrir la solicitud. [enlace a la solicitud] Responda STOP para darse de baja, AYUDA para obtener ayuda.",
@@ -553,7 +544,7 @@
       "Respuesta a STOP: \"KeyOnDuty Alerts: se dio de baja y no le enviaremos otros mensajes desde este teléfono. Sus alertas siguen llegando a la app y por correo. Responda START para volver a suscribirse.\"",
       "Respuesta a START: \"KeyOnDuty Alerts: volvimos a activar sus mensajes. Frecuencia de mensajes variable. Pueden aplicarse tarifas de mensajes y datos. Responda AYUDA para obtener ayuda o STOP para darse de baja.\""
     ],
-    "samplesNote": "La primera alerta a su número, cada resumen matutino y la siguiente alerta después de 30 días sin ese recordatorio terminan con \"Responda STOP para darse de baja, AYUDA para obtener ayuda.\" Los mensajes se envían sin tilde en á, í, ó y ú."
+    "samplesNote": "La primera alerta a su número, cada resumen matutino y la siguiente alerta después de 30 días sin ese recordatorio terminan con \"Responda STOP para darse de baja, AYUDA para obtener ayuda.\" Para que cada mensaje use el alfabeto estándar de SMS, las letras á, í, ó y ú se envían sin tilde; é, ñ, ü, ¿ y ¡ se mantienen."
   },
   "notFound": {
     "h1": "Página no encontrada",

@@ -23,7 +23,7 @@ Scope, facts and contracts: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ```
 site/    Vue 3 + Vite + vite-ssg: prerendered static HTML, English + /es
-api/     website API (Fastify 5 + Knex + MariaDB): contact form and SMS opt-in records only
+api/     website API (Fastify 5 + Knex + MariaDB): contact form (SMS opt-in endpoints unused since 14 Dec 2026)
 shared/  plans.js (price shown = the app's Standard plan), sample/ (sample call transcript)
 deploy/  apache/ (vhost body), shared-host/ (server kit, autodeploy), README.md
 docs/    briefs, brand assets, image sources, ARCHITECTURE.md
