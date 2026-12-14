@@ -1,6 +1,6 @@
 // SMS opt-in (A2P 10DLC evidence). This phase stores consent only and sends no SMS.
 //   GET  /api/sms/consent-text?locale=en|es -> { version, text }
-//   POST /api/sms/opt-in                    -> 201 { ok: true }
+//   POST /api/sms/opt-in                    -> 410 opt_in_in_app (closed 2026-12-14: opt-in is in the app)
 import { z } from 'zod';
 import { SMS_CONSENT_VERSION, consentText } from '../content/smsConsent.js';
 import { AppError, parseOrThrow } from '../lib/errors.js';
@@ -10,6 +10,9 @@ import { clientIp, userAgent } from '../lib/ip.js';
 import { sitePageUrl } from '../lib/origin.js';
 import { toUsE164 } from '../lib/phone.js';
 import { ipRateLimit } from '../lib/rateLimit.js';
+
+/** Website opt-in is closed: landlords opt in with the checkbox in the app (owner, 2026-12-14). */
+const WEB_OPT_IN_OPEN = false;
 
 export const OPT_IN_RATE_LIMIT = { max: 5, timeWindow: '1 hour' };
 
@@ -67,6 +70,11 @@ export default async function smsRoutes(app) {
   const schema = optInSchema(config);
 
   app.post('/sms/opt-in', { preHandler: rateLimit }, async (req, reply) => {
+    // Closed (owner decision 2026-12-14): landlords opt in ONLY with the checkbox inside the
+    // KeyOnDuty app. Kept as code for the history of stored records; nothing new is stored.
+    if (!WEB_OPT_IN_OPEN) {
+      throw new AppError(410, 'opt_in_in_app', 'Text alerts are turned on inside the KeyOnDuty app.');
+    }
     // Bots get the same success answer, but nothing is stored.
     if (honeypotFilled(req.body)) {
       req.log.info({ reason: 'honeypot' }, 'sms opt-in dropped');
