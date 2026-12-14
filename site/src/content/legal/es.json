@@ -34,7 +34,7 @@
         "h2": "Margen de uso y recargas",
         "paragraphs": [
           "Su plan incluye un margen de uso mensual para llamadas, IA y mensajes de texto, que su cuenta muestra como una barra del 100% al 0%. El margen incluido se renueva al comienzo de cada período de facturación; el margen que no use no pasa al período siguiente.",
-          "Cuando se agota el margen, se cobra una recarga en el método de pago registrado, al precio que su cuenta le muestra antes de activarla o comprarla. La recarga automática está activada de forma predeterminada y puede desactivarla en cualquier momento; también puede comprar una recarga usted mismo. El crédito recargado que no use pasa a los períodos siguientes y no es reembolsable.",
+          "Cuando se agota el margen, se cobra una recarga en el método de pago registrado, al precio vigente de la recarga, que siempre se muestra en su cuenta. La recarga automática está activada de forma predeterminada y puede desactivarla en cualquier momento; también puede comprar una recarga usted mismo. El crédito recargado que no use pasa a los períodos siguientes y no es reembolsable.",
           "Con la recarga automática desactivada, o después de que falle el pago de una recarga, las llamadas de rutina van al buzón de voz y los mensajes de texto de rutina no se envían hasta que haya uso disponible; las emergencias siempre se atienden. Una recarga automática que falla se intenta de nuevo 1 y 3 días después."
         ]
       },

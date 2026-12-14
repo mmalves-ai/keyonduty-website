@@ -34,7 +34,7 @@
         "h2": "Usage allowance and recharges",
         "paragraphs": [
           "Your plan includes a monthly usage allowance for calls, AI and text messages, shown in your account as a bar from 100% to 0%. The included allowance resets at the start of each billing period; unused allowance does not carry over.",
-          "When the allowance runs out, a recharge is charged to the payment method on file at the price shown in your account before you enable or buy it. Automatic recharge is on by default and you can turn it off at any time; you can also buy a recharge yourself. Recharged credit you do not use carries over to later periods and is not refundable.",
+          "When the allowance runs out, a recharge is charged to the payment method on file at the current recharge price, which is always shown in your account. Automatic recharge is on by default and you can turn it off at any time; you can also buy a recharge yourself. Recharged credit you do not use carries over to later periods and is not refundable.",
           "With automatic recharge off, or after a recharge payment fails, routine calls go to voicemail and routine texts are not sent until there is usage left; emergencies are always handled. A failed automatic recharge is tried again 1 and 3 days later."
         ]
       },
