@@ -1,7 +1,7 @@
 <script setup>
 // Sample tenant maintenance call from shared/sample/sample-data.json, always
-// labelled "Sample": English page shows sample-1, Spanish page sample-2 (a
-// Spanish call). The property is a placeholder, never a real-looking name.
+// labelled "Sample": English page shows sample-1, Spanish page sample-2, Portuguese page sample-3 (a
+// call in that language). The property is a placeholder, never a real-looking name.
 import { computed } from 'vue'
 import sample from '@shared/sample/sample-data.json'
 import { useCopy } from '@/i18n/index.js'

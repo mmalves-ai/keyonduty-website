@@ -46,9 +46,18 @@ export function gaId(value) {
 // App plans the signup page accepts (?plan=standard|pro; anything else opens as standard).
 export const APP_PLANS = Object.freeze(['standard', 'pro'])
 
+// Page languages that open the app with ?lang=<code> and the landing under /<code>/
+// (English is the default of both and adds nothing).
+export const LINK_LOCALES = Object.freeze(['es', 'pt'])
+
+/** The page language when the app and the landing have it, else null (English). */
+function linkLocale(locale) {
+  return LINK_LOCALES.includes(locale) ? locale : null
+}
+
 /**
- * Product app signup (the app's contract: ?plan=standard|pro, and ?lang=es from Spanish
- * pages; English is the app's default and adds nothing).
+ * Product app signup (the app's contract: ?plan=standard|pro, and ?lang=es / ?lang=pt from
+ * Spanish and Portuguese pages; English is the app's default and adds nothing).
  *   signupUrl('https://app.example')                         -> https://app.example/signup
  *   signupUrl('https://app.example', { plan: 'standard', locale: 'es' })
  *                                     -> https://app.example/signup?plan=standard&lang=es
@@ -56,24 +65,31 @@ export const APP_PLANS = Object.freeze(['standard', 'pro'])
 export function signupUrl(appUrl, { plan, locale = 'en' } = {}) {
   const params = new URLSearchParams()
   if (APP_PLANS.includes(plan)) params.set('plan', plan)
-  if (locale === 'es') params.set('lang', 'es')
+  if (linkLocale(locale)) params.set('lang', linkLocale(locale))
   const query = params.toString()
   return `${clean(appUrl)}/signup${query ? `?${query}` : ''}`
 }
 
-/** Product app login: https://app.example/login (Spanish pages add ?lang=es). */
+/** Product app login: https://app.example/login (Spanish/Portuguese pages add ?lang=es|pt). */
 export function loginUrl(appUrl, locale = 'en') {
-  return `${clean(appUrl)}/login${locale === 'es' ? '?lang=es' : ''}`
+  const lang = linkLocale(locale)
+  return `${clean(appUrl)}/login${lang ? `?lang=${lang}` : ''}`
 }
 
-/** Live demo on the product landing: https://go.example/#demo (Spanish: /es/#demo). */
+/** Landing path prefix for a page language: "/" or "/es/" or "/pt/". */
+function landingPrefix(locale) {
+  const lang = linkLocale(locale)
+  return lang ? `/${lang}/` : '/'
+}
+
+/** Live demo on the product landing: https://go.example/#demo (Spanish: /es/#demo, Portuguese: /pt/#demo). */
 export function demoUrl(landingUrl, locale = 'en') {
-  return `${clean(landingUrl)}${locale === 'es' ? '/es/' : '/'}#demo`
+  return `${clean(landingUrl)}${landingPrefix(locale)}#demo`
 }
 
-/** Tenants' SMS page on the product landing (KeyOnDuty Alerts for tenants): /tenants/ or /es/tenants/. */
+/** Tenants' SMS page on the product landing (KeyOnDuty Alerts for tenants): /tenants/, /es/tenants/ or /pt/tenants/. */
 export function tenantTextsUrl(landingUrl, locale = 'en') {
-  return `${clean(landingUrl)}${locale === 'es' ? '/es/tenants/' : '/tenants/'}`
+  return `${clean(landingUrl)}${landingPrefix(locale)}tenants/`
 }
 
 /** All the outbound product links for a page language. */
@@ -104,7 +120,7 @@ export const siteConfig = {
   // Same-origin API (Apache proxies /api/ to 127.0.0.1:3032; the dev server proxies too).
   apiBase: '/api',
   // "Last updated" date of the legal pages.
-  legalUpdated: '2026-12-14',
+  legalUpdated: '2026-12-22',
 }
 
 /** One-line postal address. */

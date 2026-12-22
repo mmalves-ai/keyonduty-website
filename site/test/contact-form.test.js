@@ -64,6 +64,12 @@ describe('contact form', () => {
     expect(success.text()).toContain('alex@example.com')
   })
 
+  it('sends the Portuguese locale from /pt/contact', async () => {
+    const wrapper = await mountAt(ContactForm, '/pt/contact')
+    await fillAndSubmit(wrapper)
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).locale).toBe('pt')
+  })
+
   it('sends the Spanish locale from /es/contact', async () => {
     const wrapper = await mountAt(ContactForm, '/es/contact')
     await fillAndSubmit(wrapper)

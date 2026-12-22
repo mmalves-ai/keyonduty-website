@@ -24,7 +24,8 @@
     "language": {
       "label": "Idioma",
       "en": "English",
-      "es": "Español"
+      "es": "Español",
+      "pt": "Português"
     },
     "sampleBadge": "Ejemplo",
     "footer": {
@@ -79,7 +80,7 @@
     },
     "faq": {
       "title": "Preguntas frecuentes | KeyOnDuty",
-      "description": "Respuestas sobre KeyOnDuty: cómo lo contactan los inquilinos, inglés y español, aviso de IA y grabación de llamadas, el límite del 911, sus propios proveedores, precios, la garantía de reembolso de 14 días y cómo comenzar."
+      "description": "Respuestas sobre KeyOnDuty: cómo lo contactan los inquilinos, inglés, español y portugués, aviso de IA y grabación de llamadas, el límite del 911, sus propios proveedores, precios, la garantía de reembolso de 14 días y cómo comenzar."
     },
     "contact": {
       "title": "Contáctenos | KeyOnDuty",
@@ -292,7 +293,7 @@
         "items": [
           "La IA se identifica como un asistente que contesta en nombre de su propiedad.",
           "Las llamadas se graban y se transcriben, y se les avisa a quienes llaman.",
-          "Contesta en inglés y en español."
+          "Contesta en inglés, en español y en portugués."
         ]
       },
       {
@@ -411,8 +412,8 @@
     "more": [
       {
         "id": "spanish",
-        "q": "¿Contesta en español?",
-        "a": "Sí. La IA contesta en inglés y en español."
+        "q": "¿Contesta en español o en portugués?",
+        "a": "Sí. La IA contesta en inglés, en español y en portugués, y la aplicación, los correos electrónicos y los mensajes de texto de KeyOnDuty también están disponibles en los tres idiomas."
       },
       {
         "id": "recording",

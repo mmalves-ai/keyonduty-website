@@ -30,26 +30,36 @@ describe('locale paths', () => {
     expect(localizePath('/privacy', 'es')).toBe('/es/privacy')
   })
 
+  it('prefixes Portuguese paths with /pt', () => {
+    expect(localizePath('/', 'pt')).toBe('/pt')
+    expect(localizePath('/sms-terms', 'pt')).toBe('/pt/sms-terms')
+  })
+
   it('splits locale prefixes without matching look-alike paths', () => {
     expect(splitLocalePath('/es')).toEqual({ locale: 'es', path: '/' })
     expect(splitLocalePath('/es/faq')).toEqual({ locale: 'es', path: '/faq' })
     expect(splitLocalePath('/estimates')).toEqual({ locale: 'en', path: '/estimates' })
+    expect(splitLocalePath('/pt')).toEqual({ locale: 'pt', path: '/' })
+    expect(splitLocalePath('/pt/privacy')).toEqual({ locale: 'pt', path: '/privacy' })
+    expect(splitLocalePath('/ptolemy')).toEqual({ locale: 'en', path: '/ptolemy' })
   })
 })
 
 describe('prerender list', () => {
   const paths = prerenderPaths()
 
-  it('contains every required page in English and Spanish', () => {
+  it('contains every required page in English, Spanish and Portuguese', () => {
     for (const path of REQUIRED) {
       expect(paths).toContain(path)
       expect(paths).toContain(localizePath(path, 'es'))
+      expect(paths).toContain(localizePath(path, 'pt'))
     }
   })
 
   it('prerenders one English 404 only', () => {
     expect(paths).toContain('/404')
     expect(paths).not.toContain('/es/404')
+    expect(paths).not.toContain('/pt/404')
   })
 
   it('has no duplicates and English first', () => {

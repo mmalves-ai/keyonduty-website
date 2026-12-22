@@ -3,14 +3,17 @@
 // No Vue imports here: Node loads this file while Vite reads its config.
 
 export const DEFAULT_LOCALE = 'en'
-export const LOCALES = ['en', 'es']
+export const LOCALES = ['en', 'es', 'pt']
 
-// HTML lang / hreflang code for each locale.
-export const LOCALE_TAGS = { en: 'en', es: 'es' }
+// HTML lang / hreflang code for each locale (Portuguese is Brazilian Portuguese).
+export const LOCALE_TAGS = { en: 'en', es: 'es', pt: 'pt-BR' }
+
+// Open Graph locale for each locale.
+export const OG_LOCALES = { en: 'en_US', es: 'es_US', pt: 'pt_BR' }
 
 /**
- * Static pages. `name` is the base route name (Spanish copies are prefixed
- * with "es-"). `metaKey` holds { title, description } in src/content/<locale>.json.
+ * Static pages. `name` is the base route name (Spanish and Portuguese copies
+ * are prefixed with "es-" / "pt-"). `metaKey` holds { title, description } in src/content/<locale>.json.
  * `component` names a page in src/router/routes.js; `legal` is the copy
  * namespace of a legal page. `sitemap: false` keeps a page out of sitemap.xml;
  * `localized: false` means English only (Apache serves a single 404.html).
@@ -87,7 +90,7 @@ export function localizePath(path, locale = DEFAULT_LOCALE) {
 
 /** Split "/es/pricing" into { locale: "es", path: "/pricing" }. */
 export function splitLocalePath(fullPath) {
-  const match = /^\/(es)(?=\/|$|\?|#)(.*)$/.exec(fullPath || '/')
+  const match = /^\/(es|pt)(?=\/|$|\?|#)(.*)$/.exec(fullPath || '/')
   if (!match) return { locale: DEFAULT_LOCALE, path: fullPath || '/' }
   return { locale: match[1], path: match[2] || '/' }
 }

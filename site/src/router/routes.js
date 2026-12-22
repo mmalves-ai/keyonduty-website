@@ -1,5 +1,5 @@
 // Route records for vite-ssg / vue-router: every page once per locale,
-// English at the root and Spanish under /es.
+// English at the root, Spanish under /es and Portuguese under /pt.
 import { DEFAULT_LOCALE, LOCALES, localeRouteName, localizePath, pagesFor } from './paths.js'
 
 const components = {
@@ -33,7 +33,7 @@ export const routes = [
   ...LOCALES.filter((l) => l !== DEFAULT_LOCALE).flatMap(localeRoutes),
   ...localeRoutes(DEFAULT_LOCALE),
   // Client-side catch-all (not prerendered: Apache serves dist/404.html for
-  // every unknown path, /es/... included).
+  // every unknown path, /es/... and /pt/... included).
   {
     name: 'catch-all',
     path: '/:pathMatch(.*)*',

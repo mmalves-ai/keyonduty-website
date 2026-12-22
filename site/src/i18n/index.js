@@ -1,7 +1,7 @@
 // Copy plumbing. All visible text comes from src/content/<locale>.json.
 //
 // - English is bundled eagerly and is the fallback for every key.
-// - Spanish is loaded lazily by the router guard (src/main.js) and cached.
+// - Spanish and Portuguese are loaded lazily by the router guard (src/main.js) and cached.
 // - The legal pages' copy (legal.terms, legal.privacy, ...) lives in
 //   src/content/legal/<locale>.json and is loaded only for legal routes, so
 //   the long legal text stays out of the main bundle.
@@ -23,10 +23,14 @@ import {
 } from '../router/paths.js'
 
 const messages = { en }
-const loaders = { es: () => import('../content/es.json') }
+const loaders = {
+  es: () => import('../content/es.json'),
+  pt: () => import('../content/pt.json'),
+}
 const legalLoaders = {
   en: () => import('../content/legal/en.json'),
   es: () => import('../content/legal/es.json'),
+  pt: () => import('../content/legal/pt.json'),
 }
 const legalLoaded = new Set()
 

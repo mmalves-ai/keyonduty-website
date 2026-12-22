@@ -1,5 +1,5 @@
 {
-  "_note": "Illustrative SAMPLE data, always labelled 'Sample' wherever it is shown. Not a customer, not a statistic, not a real call, not a real property (the property is a placeholder). Used by the public website (sample tenant maintenance call: sample-1 in English, sample-2 in Spanish). Brief rule: no invented customers, ratings or statistics; no real people and no address beyond 'Unit 4B'.",
+  "_note": "Illustrative SAMPLE data, always labelled 'Sample' wherever it is shown. Not a customer, not a statistic, not a real call, not a real property (the property is a placeholder). Used by the public website (sample tenant maintenance call: sample-1 in English, sample-2 in Spanish, sample-3 in Portuguese). Brief rule: no invented customers, ratings or statistics; no real people and no address beyond 'Unit 4B'.",
   "calls": [
     {
       "id": "sample-1",
@@ -102,6 +102,58 @@
         {
           "speaker": "caller",
           "text": "Entendido. Gracias."
+        }
+      ]
+    },
+    {
+      "id": "sample-3",
+      "language": "pt",
+      "property": "[Seu Imóvel]",
+      "unit": "4B",
+      "time": "2:14 AM",
+      "need": "Vazamento de água embaixo da pia",
+      "urgency": "urgent",
+      "outcome": "dispatched",
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Olá, você ligou para a linha de manutenção do [Seu Imóvel]. Sou uma assistente de inteligência artificial, e esta ligação é gravada e transcrita. O que está acontecendo?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Oi, está vazando água embaixo da pia da cozinha. Já chegou no chão."
+        },
+        {
+          "speaker": "agent",
+          "text": "Sinto muito. Em qual unidade você mora?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Na unidade 4B."
+        },
+        {
+          "speaker": "agent",
+          "text": "Obrigada. A água está se espalhando? Tem alguém em risco, por exemplo água perto de tomadas ou cheiro de gás?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Está se espalhando um pouco. Ninguém se machucou e não está perto de nada elétrico."
+        },
+        {
+          "speaker": "agent",
+          "text": "Certo. Se for seguro, você pode fechar o registro que fica embaixo da pia. Estou tratando isso como urgente e já estou chamando o encanador de plantão."
+        },
+        {
+          "speaker": "caller",
+          "text": "Pronto, já fechei."
+        },
+        {
+          "speaker": "agent",
+          "text": "Obrigada. O proprietário está sendo informado de tudo, e você vai receber notícias sobre este pedido. Se alguém estiver em perigo, ligue primeiro para o 911."
+        },
+        {
+          "speaker": "caller",
+          "text": "Entendi. Obrigado."
         }
       ]
     }

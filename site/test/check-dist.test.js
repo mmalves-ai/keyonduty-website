@@ -26,6 +26,9 @@ const HOME_EN =
 const HOME_ES =
   '<a href="https://app.keyonduty.com/signup?plan=standard&amp;lang=es">G</a>' +
   '<a href="https://app.keyonduty.com/login?lang=es">L</a><a href="https://go.keyonduty.com/es/#demo">D</a>'
+const HOME_PT =
+  '<a href="https://app.keyonduty.com/signup?plan=standard&amp;lang=pt">G</a>' +
+  '<a href="https://app.keyonduty.com/login?lang=pt">L</a><a href="https://go.keyonduty.com/pt/#demo">D</a>'
 
 function write(file, content = '<html></html>') {
   const path = join(dir, file)
@@ -42,6 +45,7 @@ function completeDist() {
   write('sms-terms/index.html', a2p)
   write('index.html', HOME_EN)
   write('es/index.html', HOME_ES)
+  write('pt/index.html', HOME_PT)
 }
 
 afterEach(() => {
@@ -55,6 +59,10 @@ describe('check-dist', () => {
     expect(appLinkProblems('es/index.html', HOME_ES, CFG)).toEqual([])
     expect(appLinkProblems('es/faq/index.html', HOME_EN, CFG)).toHaveLength(3)
     expect(appLinkProblems('pricing/index.html', HOME_ES, CFG)).toHaveLength(3)
+    expect(appLinkProblems('pt/index.html', HOME_PT, CFG)).toEqual([])
+    expect(appLinkProblems('pt/faq/index.html', HOME_ES, CFG)).toHaveLength(3)
+    expect(appLinkProblems('es/faq/index.html', HOME_PT, CFG)).toHaveLength(3)
+    expect(appLinkProblems('pricing/index.html', HOME_PT, CFG)).toHaveLength(3)
     const notify = '<a href="https://v.example/notify?product=keyonduty">x</a>'
     expect(appLinkProblems('index.html', notify, CFG)).toHaveLength(1)
   })
@@ -62,6 +70,7 @@ describe('check-dist', () => {
   it('requires Get started, Log in and the demo on the home pages', () => {
     expect(missingAppLinks('index.html', HOME_EN, CFG)).toEqual([])
     expect(missingAppLinks('es/index.html', HOME_ES, CFG)).toEqual([])
+    expect(missingAppLinks('pt/index.html', HOME_PT, CFG)).toEqual([])
     expect(missingAppLinks('index.html', '<a href="/contact">C</a>', CFG)).toHaveLength(3)
   })
 
@@ -74,6 +83,17 @@ describe('check-dist', () => {
   it('passes on a complete dist', () => {
     completeDist()
     expect(checkDist(dir)).toEqual([])
+  })
+
+  it('fails when the Portuguese home page lacks the app links', () => {
+    completeDist()
+    write('pt/index.html', '<a href="/pt/contact">C</a>')
+    expect(checkDist(dir)).toEqual(
+      expect.arrayContaining([
+        'pt/index.html has no signup link',
+        'pt/index.html has no demo link',
+      ]),
+    )
   })
 
   it('fails when a required page is missing', () => {

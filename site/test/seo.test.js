@@ -9,6 +9,7 @@ import production from '../config/production.json'
 import { interpolate } from '../src/i18n/index.js'
 import en from '../src/content/en.json'
 import es from '../src/content/es.json'
+import pt from '../src/content/pt.json'
 
 describe('config', () => {
   it('reads production.json and lets the env override site URL and phone', () => {
@@ -32,6 +33,14 @@ describe('config', () => {
       tenantTextsUrl: 'https://go.example/es/tenants/',
     })
     expect(
+      appLinks('pt', { appUrl: 'https://app.example', landingUrl: 'https://go.example' }),
+    ).toEqual({
+      signupUrl: 'https://app.example/signup?lang=pt',
+      loginUrl: 'https://app.example/login?lang=pt',
+      demoUrl: 'https://go.example/pt/#demo',
+      tenantTextsUrl: 'https://go.example/pt/tenants/',
+    })
+    expect(
       resolveConfig({
         VITE_APP_URL: 'https://app.staging/',
         VITE_LANDING_URL: 'https://go.staging',
@@ -47,9 +56,11 @@ describe('config', () => {
 describe('sitemap and robots', () => {
   const sitemap = buildSitemap('https://example.test')
 
-  it('lists English and Spanish pages with hreflang alternates', () => {
+  it('lists English, Spanish and Portuguese pages with hreflang alternates', () => {
     expect(sitemap).toContain('<loc>https://example.test</loc>')
     expect(sitemap).toContain('<loc>https://example.test/es/privacy</loc>')
+    expect(sitemap).toContain('<loc>https://example.test/pt/privacy</loc>')
+    expect(sitemap).toContain('hreflang="pt-BR" href="https://example.test/pt/pricing"')
     expect(sitemap).toContain('hreflang="x-default" href="https://example.test/pricing"')
     expect(sitemap).not.toContain('/404')
   })
@@ -63,16 +74,21 @@ describe('sitemap and robots', () => {
 
 describe('head helpers', () => {
   it('keeps the home meta description within what search results show (160 chars)', () => {
-    for (const tree of [en, es]) {
+    for (const tree of [en, es, pt]) {
       const text = interpolate(tree.meta.home.description)
       expect(text.length, text).toBeLessThanOrEqual(160)
     }
   })
 
-  it('builds canonical and hreflang en/es/x-default links', () => {
+  it('builds canonical and hreflang en/es/pt-BR/x-default links', () => {
     const links = alternateLinks('/faq', 'es')
     expect(links[0]).toEqual({ rel: 'canonical', href: `${siteConfig.siteUrl}/es/faq` })
-    expect(links.map((l) => l.hreflang).filter(Boolean)).toEqual(['en', 'es', 'x-default'])
+    expect(links.map((l) => l.hreflang).filter(Boolean)).toEqual(['en', 'es', 'pt-BR', 'x-default'])
+    const pt = alternateLinks('/faq', 'pt')
+    expect(pt[0]).toEqual({ rel: 'canonical', href: `${siteConfig.siteUrl}/pt/faq` })
+    expect(pt).toContainEqual(
+      expect.objectContaining({ hreflang: 'pt-BR', href: `${siteConfig.siteUrl}/pt/faq` }),
+    )
   })
 })
 

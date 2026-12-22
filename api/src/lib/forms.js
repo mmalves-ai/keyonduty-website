@@ -1,7 +1,7 @@
 // Shared form schema pieces.
 import { z } from 'zod';
 
-export const LOCALES = ['en', 'es'];
+export const LOCALES = ['en', 'es', 'pt'];
 
 /** Optional trimmed text; an empty string counts as absent. */
 export const optionalText = (max, message) =>
@@ -10,7 +10,7 @@ export const optionalText = (max, message) =>
     z.string().trim().max(max, message).optional(),
   );
 
-/** "en" | "es"; anything else (or missing) falls back to "en". Accepts "es-US" etc. */
+/** "en" | "es" | "pt"; anything else (or missing) falls back to "en". Accepts "es-US" etc. */
 export const locale = z.preprocess(
   (v) => (typeof v === 'string' ? v.slice(0, 2).toLowerCase() : v),
   z.enum(LOCALES).catch('en').default('en'),

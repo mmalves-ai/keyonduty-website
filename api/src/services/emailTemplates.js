@@ -1,4 +1,4 @@
-// Contact emails: internal notification + acknowledgement to the sender (en/es),
+// Contact emails: internal notification + acknowledgement to the sender (en/es/pt),
 // as plain text + simple branded HTML (inline styles only, no external assets).
 import { escapeHtml } from '../lib/html.js';
 
@@ -12,15 +12,25 @@ const BRAND = { primary: '#12304a', accent: '#f5a524', link: '#12304a', gray: '#
 
 /**
  * Topic keys and their labels per locale. The labels are the contact form's own labels
- * (site/src/content/{en,es}.json, contact.form.topics), so the acknowledgement names the topic
- * exactly as the visitor chose it; a test keeps both in step. `short` tags the inbox subject.
+ * (site/src/content/{en,es,pt}.json, contact.form.topics), so the acknowledgement names the topic
+ * exactly as the visitor chose it; a test keeps them in step. `short` tags the inbox subject.
  */
 export const TOPICS = {
-  sales: { en: 'Pricing and plans', es: 'Precios y planes', short: 'Pricing' },
-  support: { en: 'Questions about the product', es: 'Preguntas sobre el producto', short: 'Product' },
-  privacy: { en: 'Privacy or data request', es: 'Privacidad o solicitud de datos', short: 'Privacy' },
-  partnership: { en: 'Partnership', es: 'Alianza comercial', short: 'Partnership' },
-  other: { en: 'Something else', es: 'Otro tema', short: 'Other' },
+  sales: { en: 'Pricing and plans', es: 'Precios y planes', pt: 'Preços e planos', short: 'Pricing' },
+  support: {
+    en: 'Questions about the product',
+    es: 'Preguntas sobre el producto',
+    pt: 'Dúvidas sobre o produto',
+    short: 'Product',
+  },
+  privacy: {
+    en: 'Privacy or data request',
+    es: 'Privacidad o solicitud de datos',
+    pt: 'Privacidade ou pedido sobre dados',
+    short: 'Privacy',
+  },
+  partnership: { en: 'Partnership', es: 'Alianza comercial', pt: 'Parceria', short: 'Partnership' },
+  other: { en: 'Something else', es: 'Otro tema', pt: 'Outro assunto', short: 'Other' },
 };
 
 const ACK = {
@@ -41,6 +51,15 @@ const ACK = {
     ignore: 'Si usted no envió este mensaje, puede ignorar este correo.',
     team: `El equipo de ${PRODUCT_NAME}`,
     tagline: 'un producto de Vinci Intelligence',
+  },
+  pt: {
+    subject: 'Recebemos a sua mensagem',
+    greeting: 'Olá,',
+    body: (topic) =>
+      `Obrigado por entrar em contato com o ${PRODUCT_NAME}. Recebemos a sua mensagem sobre "${topic}" e responderemos por e-mail assim que possível.`,
+    ignore: 'Se você não enviou esta mensagem, pode ignorar este e-mail.',
+    team: `Equipe ${PRODUCT_NAME}`,
+    tagline: 'um produto Vinci Intelligence',
   },
 };
 

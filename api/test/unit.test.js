@@ -205,7 +205,7 @@ describe('origin helpers', async () => {
 
 describe('contact topics', () => {
   // The acknowledgement names the topic as the visitor saw it in the contact form.
-  for (const locale of ['en', 'es']) {
+  for (const locale of ['en', 'es', 'pt']) {
     test(`labels match the contact form (${locale})`, () => {
       const content = JSON.parse(
         readFileSync(new URL(`../../site/src/content/${locale}.json`, import.meta.url), 'utf8'),

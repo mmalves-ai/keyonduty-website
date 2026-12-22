@@ -1,6 +1,6 @@
 // Post-build SEO files, written into dist/:
-//   sitemap.xml  every prerendered page in English and Spanish (except /404),
-//                with hreflang alternates (en, es, x-default);
+//   sitemap.xml  every prerendered page in English, Spanish and Portuguese (except /404),
+//                with hreflang alternates (en, es, pt-BR, x-default);
 //   robots.txt   allows all crawlers, keeps them out of /api/, points to the sitemap.
 // The site URL comes from config (site.config.js), never from code.
 import { existsSync, writeFileSync } from 'node:fs'

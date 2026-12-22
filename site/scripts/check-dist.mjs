@@ -5,8 +5,8 @@
 // third-party script or an inline executable script (Google Analytics is
 // injected from the bundle in the browser only, after the consent rules ran),
 // or when a link to the product app (Get started, Log in) or to the live demo
-// opens it in the other language (es/ pages must add lang=es to app links and
-// use the landing's /es/ page; English pages neither), or when a home page lacks
+// opens it in another language (es/ and pt/ pages must add lang=es|pt to app links
+// and use the landing's /es/ or /pt/ page; English pages neither), or when a home page lacks
 // the Get started, Log in or demo link, or when a retired launch-alert link remains.
 // Assets: every local asset an HTML page or the web manifest references must exist (including
 // absolute siteUrl images such as og:image, twitter:image and JSON-LD logo/image), and every file
@@ -20,7 +20,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { prerenderPaths } from '../src/router/paths.js'
-import { siteConfig } from '../site.config.js'
+import { LINK_LOCALES, siteConfig } from '../site.config.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const TEXT = new Set([
@@ -56,23 +56,24 @@ export function forbiddenScripts(html) {
 }
 
 /**
- * Links to the product app and to the live demo in the wrong language. Spanish pages
- * (es/...) must open the app with lang=es and the landing's /es/ page; English pages
- * neither. A retired launch-alert link (".../notify?product=keyonduty") is always a problem.
+ * Links to the product app and to the live demo in the wrong language. Spanish and
+ * Portuguese pages (es/..., pt/...) must open the app with lang=es|pt and the landing's
+ * /es/ or /pt/ page; English pages neither. A retired launch-alert link (".../notify?product=keyonduty") is always a problem.
  */
 export function appLinkProblems(rel, html, config = siteConfig) {
-  const spanish = rel.startsWith('es/')
+  const pageLang = LINK_LOCALES.find((l) => rel.startsWith(`${l}/`)) || null
   const problems = []
   for (const [, raw] of html.matchAll(/href="([^"]*)"/g)) {
     const href = raw.replace(/&amp;/g, '&')
     if (/\/notify\?product=keyonduty/.test(href)) {
       problems.push(`retired launch-alert link in ${rel}: ${href}`)
     } else if (config.appUrl && href.startsWith(`${config.appUrl}/`)) {
-      const es = new URL(href).searchParams.get('lang') === 'es'
-      if (es !== spanish) problems.push(`app link in the wrong language in ${rel}: ${href}`)
+      const lang = new URL(href).searchParams.get('lang')
+      if (lang !== pageLang) problems.push(`app link in the wrong language in ${rel}: ${href}`)
     } else if (config.landingUrl && href.startsWith(`${config.landingUrl}/`)) {
-      const es = new URL(href).pathname.startsWith('/es/')
-      if (es !== spanish) problems.push(`demo link in the wrong language in ${rel}: ${href}`)
+      const first = new URL(href).pathname.split('/')[1]
+      const lang = LINK_LOCALES.includes(first) ? first : null
+      if (lang !== pageLang) problems.push(`demo link in the wrong language in ${rel}: ${href}`)
     }
   }
   return problems
@@ -213,7 +214,8 @@ export function checkDist(dist) {
     const rel = relative(dist, file).split('\\').join('/')
     const html = readFileSync(file, 'utf8')
     errors.push(...appLinkProblems(rel, html))
-    if (rel === 'index.html' || rel === 'es/index.html') errors.push(...missingAppLinks(rel, html))
+    const homes = ['index.html', ...LINK_LOCALES.map((l) => `${l}/index.html`)]
+    if (homes.includes(rel)) errors.push(...missingAppLinks(rel, html))
   }
   for (const page of ['privacy/index.html', 'sms-terms/index.html']) {
     const file = join(dist, page)

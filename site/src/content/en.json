@@ -24,7 +24,8 @@
     "language": {
       "label": "Language",
       "en": "English",
-      "es": "Español"
+      "es": "Español",
+      "pt": "Português"
     },
     "sampleBadge": "Sample",
     "footer": {
@@ -79,7 +80,7 @@
     },
     "faq": {
       "title": "FAQ | KeyOnDuty",
-      "description": "Answers about KeyOnDuty: how tenants reach it, English and Spanish, AI disclosure and call recording, the 911 limit, your own vendors, pricing, the 14-day money-back guarantee and how to get started."
+      "description": "Answers about KeyOnDuty: how tenants reach it, English, Spanish and Portuguese, AI disclosure and call recording, the 911 limit, your own vendors, pricing, the 14-day money-back guarantee and how to get started."
     },
     "contact": {
       "title": "Contact us | KeyOnDuty",
@@ -292,7 +293,7 @@
         "items": [
           "The AI identifies itself as an assistant answering for your property.",
           "Calls are recorded and transcribed, and callers are told so.",
-          "It answers in English and Spanish."
+          "It answers in English, Spanish and Portuguese."
         ]
       },
       {
@@ -411,8 +412,8 @@
     "more": [
       {
         "id": "spanish",
-        "q": "Does it answer in Spanish?",
-        "a": "Yes. The AI answers in English and Spanish."
+        "q": "Does it answer in Spanish or Portuguese?",
+        "a": "Yes. The AI answers in English, Spanish and Portuguese, and the KeyOnDuty app, e-mails and texts are also available in all three languages."
       },
       {
         "id": "recording",

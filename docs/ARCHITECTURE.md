@@ -14,7 +14,7 @@ The site links to the app; it still sells nothing by itself.
 - IN scope: an institutional product website (what KeyOnDuty does, how it works, who it is for,
   what it handles, the price, FAQ incl. AI disclosure, call recording and the 911 limit), the
   legal and compliance pages (Terms, Privacy, SMS Terms, Acceptable Use, SMS opt-in page, data
-  deletion), a Contact page, English + Spanish (`/es`), **links to the product app and to the live
+  deletion), a Contact page, English + Spanish (`/es`) + Brazilian Portuguese (`/pt`, `lang="pt-BR"`, hreflang `pt-BR`), **links to the product app and to the live
   demo**, and a **small website API** that only serves the website's own forms (contact messages;
   its SMS opt-in endpoint is closed (410), see §4 and §6).
 - OUT of scope: the product app itself, signup, checkout, any product backend (call answering,
@@ -27,11 +27,11 @@ The site links to the app; it still sells nothing by itself.
   placeholders `{signupUrl}`, `{loginUrl}`, `{demoUrl}`):
   - **"Get started"** / "Comenzar" → `{appUrl}/signup` (header button, hero, closing band, footer);
     the pricing card → `{appUrl}/signup?plan=standard`. The app's signup contract: `plan=standard|pro`
-    (anything else opens as Standard) and `lang=es` from Spanish pages (English adds nothing).
-  - **"Log in"** / "Iniciar sesión" → `{appUrl}/login` (`?lang=es` on `/es` pages): header nav,
+    (anything else opens as Standard) and `lang=es` / `lang=pt` from Spanish / Portuguese pages (English adds nothing).
+  - **"Log in"** / "Iniciar sesión" → `{appUrl}/login` (`?lang=es` on `/es` pages, `?lang=pt` on `/pt` pages): header nav,
     hero line "Already a customer?", footer, FAQ.
   - **"Try the live demo"** / "Pruebe la demo en vivo" → `{landingUrl}/#demo` (`{landingUrl}/es/#demo`
-    on `/es` pages): the landing's "Be the tenant. We'll call you." section.
+    on `/es` pages, `{landingUrl}/pt/#demo` on `/pt` pages): the landing's "Be the tenant. We'll call you." section.
   - **"Contact us"** → `/contact` (nav, closing band, FAQ).
   The post-build gate (`scripts/check-dist.mjs`) fails when an app or demo link is in the other
   language, when a home page lacks the signup, login or demo link, or when a retired
@@ -57,7 +57,7 @@ Use this wording; do not add facts. Paraphrase only for headings and short conne
 | Tagline | "Your rentals' maintenance line, answered day and night by call or text." |
 | Summary | "Tenants call or text one number. The AI separates real emergencies from routine requests, tells callers to dial 911 first when lives are at risk, dispatches your own vendor and keeps you and the tenant updated by text." |
 | Price | from `shared/plans.js`: "Starting at USD 197/month (up to 150 doors)" = the app's **Standard** plan (`keyonduty-app/shared/constants.js` `PLANS.standard`: 197, 150 doors), monthly, no setup fee, no free trial, 14-day money-back guarantee, cancel anytime from the account. The app also sells **Pro** (USD 347/month, up to 500 doors), chosen on the signup page; the site does not list Pro. Usage is described as in the app (DECISIONS #25 of `keyonduty-app`): a monthly usage allowance shown as a % bar, with automatic or manual recharges at the price shown in the app; never "AI minutes" or SMS counts (owner decision of 14 Dec 2026). Do not invent add-ons or integrations |
-| Languages | the AI answers in English and Spanish; site in English (default) and Spanish `/es` |
+| Languages | the AI, the app, e-mails and texts work in English, Spanish and Portuguese; site in English (default), Spanish `/es` and Brazilian Portuguese `/pt` |
 | Status | On sale through the app (Get started → app signup). No "Coming soon" wording |
 
 **Who it's for:** "Independent landlords and small property managers with a few units up to about
@@ -99,7 +99,7 @@ answering built into big property software only comes with the full software pac
 whether water is spreading / anyone at risk; tells the tenant how to shut the valve under the
 sink only as a generic suggestion "if it's safe to do so"; says the on-call plumber is being
 contacted and both tenant and owner will get texts). Placeholders like "[Your Property]". No real
-people, no addresses beyond "Unit 4B". One English sample, one Spanish sample.
+people, no addresses beyond "Unit 4B". One English sample, one Spanish sample, one Portuguese sample.
 
 ## 2. Claims policy (hard rules)
 
@@ -116,7 +116,7 @@ people, no addresses beyond "Unit 4B". One English sample, one Spanish sample.
   be recorded with notice to the caller.
 - The site is not a lead-generation or marketing-SMS site.
 
-## 3. Site pages (prerendered, Spanish copies under `/es/...`)
+## 3. Site pages (prerendered, Spanish copies under `/es/...`, Portuguese under `/pt/...`)
 
 | Path | Page | Notes |
 |---|---|---|
@@ -124,7 +124,7 @@ people, no addresses beyond "Unit 4B". One English sample, one Spanish sample.
 | `/how-it-works` | How it works | 3 steps in detail, emergency vs routine triage, 911-first, vendor dispatch, text updates, Good to know |
 | `/pricing` | Pricing | one plan "Starting at USD 197/month (up to 150 doors)", What you get, billing details (monthly, no setup fee, 14-day money-back, cancel from the account), "Get started" on the card (`signup?plan=standard`), "Questions? Contact us" band |
 | `/who-its-for` | Who it's for (replaces the template's `/trades`) | landlords and small PMs (few units up to about 150 doors), what it handles: emergencies (fire, gas, flooding, no heat → 911 first when life is at risk) and routine repairs, dispatched to your own plumber, electrician or handyman; request-type cards with photos `request-leak`, `request-heat`, `request-power`, `request-repair`; "A good fit if you" list |
-| `/faq` | FAQ | incl. how tenants reach it (one number, call or text, or forwarding), English/Spanish, AI disclosure, recording notice, 911 limit, vendors are yours, what happens with routine requests, price and doors, guarantee and cancellation, how to get started (`get-started`: signup, login, live demo, contact) |
+| `/faq` | FAQ | incl. how tenants reach it (one number, call or text, or forwarding), English/Spanish/Portuguese, AI disclosure, recording notice, 911 limit, vendors are yours, what happens with routine requests, price and doors, guarantee and cancellation, how to get started (`get-started`: signup, login, live demo, contact) |
 | `/contact` | Contact | contact form = the CTA; topics sales/support/privacy/partnership/other |
 | `/terms`, `/privacy`, `/sms-terms`, `/sms-opt-in`, `/acceptable-use`, `/data-deletion` | Legal / compliance | see §4 |
 | `/404` | Not found | English only |
@@ -137,7 +137,7 @@ respected). Analytics: Google Analytics 4 only (config `gaMeasurementId`, env `V
 gtag.js injected from the bundle after hydration unless the visitor opted out or sends GPC,
 Consent Mode v2 with ad storage always denied, Google signals off, manual `page_view` per route,
 disclosed in Privacy; no other tracker or pixel. Sitemap, robots, canonical, hreflang
-en/es/x-default, OG image `og/og-default-v2.jpg`, JSON-LD Organization (+ Product with one Offer at
+en/es/pt-BR/x-default, OG image `og/og-default-v2.jpg`, JSON-LD Organization (+ Product with one Offer at
 USD 197/month as the starting price, `availability: InStock` since the site links to the app's signup). Lighthouse mobile ≥ 90 (target 95+), axe zero violations.
 
 ## 4. SMS program and legal pages
@@ -156,7 +156,7 @@ Sample messages (placeholders in brackets) for SMS Terms and the opt-in page: th
 
 Keyword replies (owner, 14 Dec 2026): **Twilio** sends them (Advanced Opt-Out), one English text
 each; the app does not reply to keywords. The site shows them verbatim on `/sms-opt-in` and
-`/sms-terms`; the Spanish pages show the same English texts and say they arrive in English:
+`/sms-terms`; the Spanish and Portuguese pages show the same English texts and say they arrive in English:
 - Opt-out (CANCEL, END, OPTOUT, QUIT, REVOKE, STOP, STOPALL, UNSUBSCRIBE): "KeyOnDuty Alerts: you're unsubscribed and will get no more texts. Reply START to resubscribe."
 - Opt-in (START, UNSTOP, YES): "KeyOnDuty Alerts: you're subscribed to maintenance alerts. Msg frequency varies. Msg & data rates may apply. Reply HELP for help, STOP to opt out." (YES is a Twilio keyword; the site never describes a YES step: the opt-in is only the app checkbox.)
 - Help (HELP, INFO, AYUDA): "KeyOnDuty Alerts: maintenance alerts for landlords and their tenants. Help: support@keyonduty.com or (786) 733-4236. Msg & data rates may apply. Reply STOP to opt out."
@@ -279,6 +279,8 @@ Never touch `/var/www/html/leadtocall` or `/var/www/html/vinciintelligence`.
    OG image badge, now "Starting at USD 197/month").
 3. Spanish `/es` is published (machine translation reviewed for meaning; legal pages carry the
    translation notice, English prevails), like the sibling site.
+   Brazilian Portuguese `/pt` (22 Dec 2026): full copy, legal pages included, same notice; app
+   links carry `lang=pt` and the demo goes to the landing's `/pt/` page.
 4. Ports 3032/3432 (outside the reserved 3021-3031 range).
 5. Logo designed as vector SVG (no final logo files exist); photos generated with `gpt-image-2`.
 6. Google Analytics 4 (owner request, 12 Dec 2026): direct gtag.js, no Google Tag Manager, under the

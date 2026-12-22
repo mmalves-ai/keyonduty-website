@@ -29,7 +29,7 @@ export function organizationJsonLd(config = siteConfig) {
         email: config.supportEmail,
         ...(config.supportPhone ? { telephone: config.supportPhone } : {}),
         areaServed: 'US',
-        availableLanguage: ['English', 'Spanish'],
+        availableLanguage: ['English', 'Spanish', 'Portuguese'],
       },
     ],
   }

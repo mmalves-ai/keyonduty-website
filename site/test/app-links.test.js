@@ -146,3 +146,69 @@ describe('FAQ and footer', () => {
     expect(links).toContain(`${LANDING}/es/#demo`)
   })
 })
+
+describe('Portuguese pages (/pt)', () => {
+  it('header: Entrar and Começar open the app in Portuguese; the switcher offers PT', async () => {
+    const wrapper = await mountAt(SiteHeader, '/pt/pricing')
+    expect(appLink(wrapper, 'login')[0].attributes('href')).toBe(`${APP}/login?lang=pt`)
+    expect(appLink(wrapper, 'login')[0].get('.site-header__login-long').text()).toBe('Entrar')
+    expect(appLink(wrapper, 'signup')[0].attributes('href')).toBe(`${APP}/signup?lang=pt`)
+    expect(appLink(wrapper, 'signup')[0].text()).toBe('Começar')
+    const switcher = wrapper.findAll('.site-header__lang a')
+    expect(switcher.map((a) => a.attributes('href'))).toEqual([
+      '/pricing',
+      '/es/pricing',
+      '/pt/pricing',
+    ])
+    const current = switcher.find((a) => a.attributes('aria-current') === 'true')
+    expect(current.attributes('hreflang')).toBe('pt')
+    expect(current.attributes('title')).toBe('Português')
+  })
+
+  it('home: every app and demo link is in Portuguese (go.keyonduty.com/pt/)', async () => {
+    const wrapper = await mountAt(Home, '/pt')
+    const links = hrefs(wrapper)
+    expect(links).toContain(`${LANDING}/pt/#demo`)
+    for (const h of links.filter((l) => l.startsWith(APP))) expect(h).toMatch(/lang=pt/)
+    for (const h of links.filter((l) => l.startsWith(LANDING))) expect(h).toMatch(/\/pt\//)
+    expect(wrapper.text()).toContain('[Seu Imóvel]')
+    expect(wrapper.text()).toContain('Sou uma assistente de inteligência artificial')
+  })
+
+  it('footer keeps every legal page under /pt and the app links in Portuguese', async () => {
+    const wrapper = await mountAt(SiteFooter, '/pt/terms')
+    const links = hrefs(wrapper)
+    for (const path of [
+      '/pt/terms',
+      '/pt/privacy',
+      '/pt/sms-terms',
+      '/pt/sms-opt-in',
+      '/pt/acceptable-use',
+      '/pt/data-deletion',
+      '/pt/contact',
+    ]) {
+      expect(links).toContain(path)
+    }
+    expect(links).toContain(`${APP}/signup?lang=pt`)
+    expect(links).toContain(`${APP}/login?lang=pt`)
+    expect(links).toContain(`${LANDING}/pt/#demo`)
+  })
+
+  it('FAQ answers in Portuguese with the Portuguese app links', async () => {
+    const wrapper = await mountAt(Faq, '/pt/faq')
+    expect(wrapper.text()).toContain('Ele atende em português?')
+    expect(hrefs(wrapper)).toEqual(
+      expect.arrayContaining([
+        `${APP}/signup?lang=pt`,
+        `${APP}/login?lang=pt`,
+        `${LANDING}/pt/#demo`,
+      ]),
+    )
+  })
+
+  it('pricing page: Começar with plan=standard&lang=pt', async () => {
+    const wrapper = await mountAt(Pricing, '/pt/pricing')
+    expect(hrefs(wrapper)).toContain(`${APP}/signup?plan=standard&lang=pt`)
+    expect(hrefs(wrapper)).toContain('/pt/contact')
+  })
+})

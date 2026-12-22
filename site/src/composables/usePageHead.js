@@ -5,7 +5,7 @@ import { useHead } from '@unhead/vue'
 import { useRoute } from 'vue-router'
 import { siteConfig } from '../../site.config.js'
 import { useCopy } from '../i18n/index.js'
-import { DEFAULT_LOCALE, LOCALES, LOCALE_TAGS, localizePath } from '../router/paths.js'
+import { DEFAULT_LOCALE, LOCALES, LOCALE_TAGS, OG_LOCALES, localizePath } from '../router/paths.js'
 
 export const OG_IMAGE = '/og/og-default-v2.jpg'
 
@@ -61,7 +61,7 @@ export function usePageHead(opts = {}) {
       { property: 'og:title', content: title.value },
       { property: 'og:description', content: description.value },
       ...(opts.noindex ? [] : [{ property: 'og:url', content: canonical.value }]),
-      { property: 'og:locale', content: locale.value === 'es' ? 'es_US' : 'en_US' },
+      { property: 'og:locale', content: OG_LOCALES[locale.value] || OG_LOCALES.en },
       { property: 'og:image', content: image },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },

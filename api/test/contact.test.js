@@ -83,6 +83,20 @@ describe('POST /api/contact', () => {
     assert.equal(row.locale, 'es');
   });
 
+  test('Portuguese acknowledgement for locale pt (pt-BR)', async () => {
+    const res = await post(validContact({ locale: 'pt-BR', topic: 'support' }));
+    assert.equal(res.statusCode, 201);
+    const ack = ctx.email.messages[1];
+    assert.equal(ack.subject, 'Recebemos a sua mensagem');
+    assert.match(ack.text, /^Olá,\n\nObrigado por entrar em contato com o KeyOnDuty\./);
+    assert.match(ack.text, /Se você não enviou esta mensagem, pode ignorar este e-mail\./);
+    assert.match(ack.text, /"Dúvidas sobre o produto"/);
+    assert.match(ack.text, /KeyOnDuty, um produto Vinci Intelligence/);
+    assert.ok(ack.html.includes('lang="pt"'));
+    const [row] = await ctx.db('contact_messages');
+    assert.equal(row.locale, 'pt');
+  });
+
   test('privacy topic goes to PRIVACY_INBOX', async () => {
     const res = await post(validContact({ topic: 'privacy' }));
     assert.equal(res.statusCode, 201);

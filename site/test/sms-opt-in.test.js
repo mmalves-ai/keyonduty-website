@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import SmsOptIn from '../src/pages/SmsOptIn.vue'
 import en from '../src/content/en.json'
 import es from '../src/content/es.json'
+import pt from '../src/content/pt.json'
 import { mountAt } from './helpers.js'
 
 afterEach(() => {
@@ -24,6 +25,7 @@ describe('SMS opt-in page', () => {
   it.each([
     ['/sms-opt-in', en],
     ['/es/sms-opt-in', es],
+    ['/pt/sms-opt-in', pt],
   ])('%s shows the app checkbox label and text verbatim', async (path, copy) => {
     const wrapper = await mountAt(SmsOptIn, path)
     const box = wrapper.get('[data-test="sms-app-checkbox"]')

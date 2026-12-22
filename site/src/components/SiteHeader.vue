@@ -150,15 +150,16 @@ const languages = computed(() =>
   display: none;
 }
 
-/* Narrow phones: the nav must stay on one row under the logo row. Spanish labels
-   are longer, so there the FAQ link is left to the footer and the home page's
-   "Lea todas las preguntas" (every page still ends with the Contact us button). */
+/* Narrow phones: the nav must stay on one row under the logo row. Spanish and
+   Portuguese labels are longer, so there the FAQ link is left to the footer and the
+   home page's "Lea todas las preguntas" / "Ler todas as perguntas" (every page still ends with the Contact us button). */
 @media (max-width: 479px) {
   .site-header__nav ul {
     gap: 0 var(--space-2);
   }
 
-  .site-header__nav-faq:lang(es) {
+  .site-header__nav-faq:lang(es),
+  .site-header__nav-faq:lang(pt) {
     display: none;
   }
 

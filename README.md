@@ -8,11 +8,11 @@ vendor and keeps landlord and tenant updated by text (starting at USD 197/month,
 
 **Status: on sale through the product app (owner decision of 13 Dec 2026).** The site's calls to action
 point to the product: "Get started" → `https://app.keyonduty.com/signup` (pricing card:
-`?plan=standard`; Spanish pages add `lang=es`), "Log in" → `https://app.keyonduty.com/login`, and
-"Try the live demo" → `https://go.keyonduty.com/#demo` (Spanish: `/es/#demo`), plus "Contact us".
+`?plan=standard`; Spanish/Portuguese pages add `lang=es` / `lang=pt`), "Log in" → `https://app.keyonduty.com/login`, and
+"Try the live demo" → `https://go.keyonduty.com/#demo` (Spanish: `/es/#demo`, Portuguese: `/pt/#demo`), plus "Contact us".
 This repository is still **the website only**: what the product does, how it works, who it is for,
 the price, FAQ, the legal and compliance pages (Terms, Privacy, SMS Terms, Acceptable Use, SMS
-opt-in, data deletion) and a Contact page, in English and Spanish (`/es`). Signup, checkout and the
+opt-in, data deletion) and a Contact page, in English, Spanish (`/es`) and Brazilian Portuguese (`/pt`). Signup, checkout and the
 product itself live in the app (`keyonduty-app`); this repository has no signup, checkout or
 product backend of its own. The app and landing URLs are configuration (`site/config/production.json`
 `appUrl` / `landingUrl`, env `VITE_APP_URL` / `VITE_LANDING_URL`).
@@ -22,7 +22,7 @@ Scope, facts and contracts: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 ## Structure
 
 ```
-site/    Vue 3 + Vite + vite-ssg: prerendered static HTML, English + /es
+site/    Vue 3 + Vite + vite-ssg: prerendered static HTML, English + /es + /pt
 api/     website API (Fastify 5 + Knex + MariaDB): contact form (SMS opt-in closed: `POST /api/sms/opt-in` answers 410 since 14 Dec 2026)
 shared/  plans.js (price shown = the app's Standard plan), sample/ (sample call transcript)
 deploy/  apache/ (vhost body), shared-host/ (server kit, autodeploy), README.md

@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import enMain from '../src/content/en.json'
 import esMain from '../src/content/es.json'
+import ptMain from '../src/content/pt.json'
 import enLegal from '../src/content/legal/en.json'
 import esLegal from '../src/content/legal/es.json'
+import ptLegal from '../src/content/legal/pt.json'
 import { collectStrings } from './helpers.js'
 import { GLOBAL_PARAMS, interpolate } from '../src/i18n/index.js'
 import { PLAN } from '../../shared/plans.js'
@@ -10,6 +12,7 @@ import { PLAN } from '../../shared/plans.js'
 // Full copy tree per locale, as the site sees it on a legal route.
 const en = { ...enMain, legal: { ...enMain.legal, ...enLegal } }
 const es = { ...esMain, legal: { ...esMain.legal, ...esLegal } }
+const pt = { ...ptMain, legal: { ...ptMain.legal, ...ptLegal } }
 
 const A2P_PARAGRAPH =
   'We do not sell, rent or share mobile phone numbers, SMS opt-in data or consent with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties, except service providers that deliver the messages on our behalf.'
@@ -27,11 +30,32 @@ function shape(node) {
   return typeof node
 }
 
-const allStrings = [...collectStrings(en), ...collectStrings(es)]
+const allStrings = [...collectStrings(en), ...collectStrings(es), ...collectStrings(pt)]
 
 describe('copy files', () => {
-  it('English and Spanish have the same keys and list lengths', () => {
+  it('English, Spanish and Portuguese have the same keys and list lengths', () => {
     expect(shape(es)).toEqual(shape(en))
+    expect(shape(pt)).toEqual(shape(en))
+  })
+
+  it('never says "pilot" / "piloto" in public copy (owner decision of 22 Dec 2026)', () => {
+    for (const [key, value] of allStrings) expect(value, key).not.toMatch(/\bpilot|\bpiloto/i)
+  })
+
+  it('lists Portuguese wherever the site lists the languages it answers in', () => {
+    const where = (tree) => [
+      tree.meta.faq.description,
+      tree.howItWorks.details[0].items.join(' '),
+      tree.faq.more.find((q) => q.id === 'spanish').a,
+      tree.legal.terms.sections[0].paragraphs[0],
+    ]
+    for (const text of where(en)) expect(text).toMatch(/Portuguese/)
+    for (const text of where(es)) expect(text).toMatch(/portugués/)
+    for (const text of where(pt)) expect(text).toMatch(/português/)
+  })
+
+  it('Portuguese legal pages keep the English-prevails notice', () => {
+    expect(pt.legal.translationNotice).toMatch(/prevalece a versão em inglês/)
   })
 
   it('has no empty strings', () => {
@@ -92,7 +116,7 @@ describe('A2P 10DLC wording', () => {
   })
 
   it('the opt-in is the app checkbox only: no website form, no confirmation by reply', () => {
-    for (const tree of [en, es]) {
+    for (const tree of [en, es, pt]) {
       expect(tree.smsOptIn.form).toBeUndefined()
       expect(tree.smsOptIn.states).toBeUndefined()
       expect(tree.smsOptIn.checkbox.label).toBeTruthy()
@@ -102,7 +126,7 @@ describe('A2P 10DLC wording', () => {
         .map(([, v]) => v)
         .join(' ')
       expect(all).not.toMatch(
-        /reply YES|responder YES|text you once to confirm|una sola vez para confirmar/i,
+        /reply YES|responder YES|responda YES|text you once to confirm|una sola vez para confirmar/i,
       )
       expect(all).not.toMatch(/opt-in form|formulario de suscripci/i)
     }
@@ -134,12 +158,18 @@ describe('scope: the site sells through the product app', () => {
       demo: 'Pruebe la demo en vivo',
       contact: 'Contáctenos',
     })
+    expect(pt.global.cta).toMatchObject({
+      getStarted: 'Começar',
+      login: 'Entrar',
+      demo: 'Experimente a demonstração ao vivo',
+      contact: 'Fale conosco',
+    })
     expect(en.global.status).toBeUndefined()
     expect(en.global.cta.launchAlerts).toBeUndefined()
   })
 
-  it('the FAQ explains how to get started with the app links, in both languages', () => {
-    for (const tree of [en, es]) {
+  it('the FAQ explains how to get started with the app links, in every language', () => {
+    for (const tree of [en, es, pt]) {
       const item = tree.shared.faq.find((q) => q.id === 'get-started')
       expect(item.a).toContain('({signupUrl})')
       expect(item.a).toContain('({loginUrl})')
@@ -155,7 +185,9 @@ describe('scope: the site sells through the product app', () => {
 
   it('"free trial" never appears anywhere (brief Part C item 10)', () => {
     for (const [key, value] of allStrings) {
-      expect(value, key).not.toMatch(/free trial|prueba gratis|prueba gratuita/i)
+      expect(value, key).not.toMatch(
+        /free trial|prueba gratis|prueba gratuita|teste gr[aá]tis|avalia[cç][aã]o gratuita/i,
+      )
     }
   })
 
@@ -197,11 +229,14 @@ describe('scope: the site sells through the product app', () => {
     expect(deletion).toContain('30 days')
   })
 
-  it('SMS Terms privacy section repeats the full A2P paragraph (en and es)', () => {
+  it('SMS Terms privacy section repeats the full A2P paragraph (en, es and pt)', () => {
     const last = (tree) => tree.legal.smsTerms.sections.at(-1).paragraphs.join(' ')
     expect(last(en)).toContain(A2P_PARAGRAPH)
     expect(last(es)).toContain(
       'excepto con los proveedores de servicios que entregan los mensajes en nuestro nombre',
+    )
+    expect(last(pt)).toContain(
+      'exceto com os prestadores de serviço que entregam as mensagens em nosso nome',
     )
   })
 
@@ -209,9 +244,10 @@ describe('scope: the site sells through the product app', () => {
     for (const [tree, needle] of [
       [en, 'This does not apply to SMS opt-in data and consent'],
       [es, 'Esto no se aplica a datos de suscripción a SMS ni consentimientos'],
+      [pt, 'Isso não se aplica aos dados de inscrição em SMS nem aos consentimentos'],
     ]) {
       const share = tree.legal.privacy.sections.find((s) =>
-        (s.paragraphs || []).some((p) => /merger|fusión/.test(p)),
+        (s.paragraphs || []).some((p) => /merger|fusión|fusão/.test(p)),
       )
       expect(share.paragraphs.join(' ')).toContain(needle)
     }
@@ -234,17 +270,22 @@ describe('scope: the site sells through the product app', () => {
     expect(es.pricing.details).toContain(
       'Los precios están en USD y no incluyen impuestos; usted es responsable de los impuestos que correspondan.',
     )
+    expect(pt.pricing.details).toContain(
+      'Os preços estão em USD e não incluem impostos; você é responsável pelos impostos que se aplicarem.',
+    )
   })
 
   it('pricing, the plan card and the FAQ mention the usage allowance and recharges (DECISIONS #25)', () => {
-    for (const tree of [en, es]) {
+    for (const tree of [en, es, pt]) {
       const text = [
         ...tree.pricing.details,
         tree.shared.plans.note,
         tree.faq.more.find((q) => q.id === 'price').a,
       ].join(' ')
       expect(text).toMatch(/recharge|recarga/i)
-      expect(text).toMatch(/emergencies are always handled|las emergencias siempre se atienden/i)
+      expect(text).toMatch(
+        /emergencies are always handled|las emergencias siempre se atienden|as emergências sempre são atendidas/i,
+      )
     }
     const terms = en.legal.terms.sections.find((s) => s.h2 === 'Usage allowance and recharges')
     expect(terms.paragraphs.join(' ')).toContain('Automatic recharge is on by default')
