@@ -163,6 +163,8 @@ describe('Portuguese pages (/pt)', () => {
     const current = switcher.find((a) => a.attributes('aria-current') === 'true')
     expect(current.attributes('hreflang')).toBe('pt')
     expect(current.attributes('title')).toBe('Português')
+    expect(switcher.map((a) => a.findAll('svg.site-header__flag').length)).toEqual([1, 1, 1])
+    expect(current.get('.site-header__lang-code').text()).toBe('PT')
   })
 
   it('home: every app and demo link is in Portuguese (go.keyonduty.com/pt/)', async () => {

@@ -63,7 +63,41 @@ const languages = computed(() =>
               :aria-current="lang.code === locale ? 'true' : undefined"
               :title="lang.label"
             >
-              {{ lang.code.toUpperCase() }}
+              <!-- Inline SVG flags (U.S., Spain, Brazil): Windows does not draw emoji flags. -->
+              <svg
+                class="site-header__flag"
+                viewBox="0 0 20 14"
+                width="20"
+                height="14"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <template v-if="lang.code === 'en'">
+                  <rect width="20" height="14" fill="#fff" />
+                  <path fill="#B22234" d="M0 0h20v2H0zM0 4h20v2H0zM0 8h20v2H0zM0 12h20v2H0z" />
+                  <rect width="9" height="8" fill="#3C3B6E" />
+                  <g fill="#fff">
+                    <circle cx="2" cy="1.8" r=".6" />
+                    <circle cx="4.5" cy="1.8" r=".6" />
+                    <circle cx="7" cy="1.8" r=".6" />
+                    <circle cx="3.25" cy="4" r=".6" />
+                    <circle cx="5.75" cy="4" r=".6" />
+                    <circle cx="2" cy="6.2" r=".6" />
+                    <circle cx="4.5" cy="6.2" r=".6" />
+                    <circle cx="7" cy="6.2" r=".6" />
+                  </g>
+                </template>
+                <template v-else-if="lang.code === 'es'">
+                  <rect width="20" height="14" fill="#AA151B" />
+                  <rect y="3.5" width="20" height="7" fill="#F1BF00" />
+                </template>
+                <template v-else>
+                  <rect width="20" height="14" fill="#009C3B" />
+                  <path fill="#FFDF00" d="M10 1.6 18.2 7 10 12.4 1.8 7z" />
+                  <circle cx="10" cy="7" r="3.1" fill="#002776" />
+                </template>
+              </svg>
+              <span class="site-header__lang-code">{{ lang.code.toUpperCase() }}</span>
             </RouterLink>
           </li>
         </ul>
@@ -199,6 +233,34 @@ const languages = computed(() =>
   padding-inline: var(--space-2);
   font-size: var(--fs-14);
   color: var(--color-text-muted);
+}
+
+.site-header__lang a {
+  gap: 6px;
+}
+
+.site-header__flag {
+  display: block;
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(15, 28, 41, 0.18);
+}
+
+/* Narrow phones: the flag alone keeps the logo row on one line; the code stays
+   readable to screen readers (visually hidden, not removed). */
+@media (max-width: 479px) {
+  .site-header__lang a {
+    padding-inline: 6px;
+  }
+
+  .site-header__lang-code {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }
 
 .site-header__lang a[aria-current='true'] {
