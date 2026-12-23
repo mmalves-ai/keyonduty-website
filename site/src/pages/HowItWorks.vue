@@ -3,6 +3,7 @@ import { useCopy } from '@/i18n/index.js'
 import { usePageHead } from '@/composables/usePageHead.js'
 import PageIntro from '@/components/PageIntro.vue'
 import HowSteps from '@/components/HowSteps.vue'
+import ManageSection from '@/components/ManageSection.vue'
 import ComplianceList from '@/components/ComplianceList.vue'
 import ContactCta from '@/components/ContactCta.vue'
 
@@ -40,6 +41,8 @@ usePageHead()
         </section>
       </div>
     </section>
+
+    <ManageSection />
 
     <section class="section section--dark" aria-labelledby="hiw-compliance">
       <div class="container">

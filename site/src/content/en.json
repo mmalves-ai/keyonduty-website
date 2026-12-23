@@ -151,29 +151,6 @@
         "A monthly usage allowance (shown as a % bar in the app)"
       ]
     },
-    "manage": {
-      "eyebrow": "Beyond the phone line",
-      "title": "Inventory and service history for every property",
-      "intro": "Every call becomes part of the record of your properties. Included in every plan.",
-      "items": [
-        {
-          "title": "Equipment inventory",
-          "body": "Water heaters, heating and cooling, appliances: brand, model, install date and warranty for each unit. Check the warranty and the repair history before you call a vendor. Start by importing a spreadsheet."
-        },
-        {
-          "title": "Service history",
-          "body": "Each request closes with what was done, the cost, who paid and the photos. When a tenant caused the damage, you approve the charge first: nothing is billed on a guess."
-        },
-        {
-          "title": "Tenant invoices",
-          "body": "Bill a tenant through your own Stripe account, so the money goes straight to you, and send it by text or WhatsApp from your own phone. Deposit deductions are kept with an itemized notice."
-        },
-        {
-          "title": "Portfolio view",
-          "body": "Rent minus maintenance costs for each property, with filters, CSV and PDF exports, and a report for each property owner."
-        }
-      ]
-    },
     "handles": {
       "eyebrow": "What it handles",
       "title": "Emergencies and routine repairs",
@@ -303,7 +280,30 @@
         "q": "How do I get started?",
         "a": "[Create your account]({signupUrl}) online and choose your plan. Already a customer? [Log in]({loginUrl}). Want to hear it first? [Try the live demo]({demoUrl}), or [contact us](/contact) with any question."
       }
-    ]
+    ],
+    "manage": {
+      "eyebrow": "Beyond the phone line",
+      "title": "Inventory and service history for every property",
+      "intro": "Every call becomes part of the record of your properties. Included in every plan.",
+      "items": [
+        {
+          "title": "Equipment inventory",
+          "body": "Water heaters, heating and cooling, appliances: brand, model, install date and warranty for each unit. Check the warranty and the repair history before you call a vendor. Start by importing a spreadsheet."
+        },
+        {
+          "title": "Service history",
+          "body": "Each request closes with what was done, the cost, who paid and the photos. When a tenant caused the damage, you approve the charge first: nothing is billed on a guess."
+        },
+        {
+          "title": "Tenant invoices",
+          "body": "Bill a tenant through your own Stripe account, so the money goes straight to you, and send it by text or WhatsApp from your own phone. Deposit deductions are kept with an itemized notice."
+        },
+        {
+          "title": "Portfolio view",
+          "body": "Rent minus maintenance costs for each property, with filters, CSV and PDF exports, and a report for each property owner."
+        }
+      ]
+    }
   },
   "howItWorks": {
     "eyebrow": "How it works",

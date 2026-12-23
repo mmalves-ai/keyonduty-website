@@ -5,6 +5,7 @@ import SiteHeader from '../src/components/SiteHeader.vue'
 import SiteFooter from '../src/components/SiteFooter.vue'
 import PlansTable from '../src/components/PlansTable.vue'
 import Home from '../src/pages/Home.vue'
+import HowItWorks from '../src/pages/HowItWorks.vue'
 import Pricing from '../src/pages/Pricing.vue'
 import Faq from '../src/pages/Faq.vue'
 import { demoUrl, loginUrl, signupUrl } from '../site.config.js'
@@ -215,13 +216,17 @@ describe('Portuguese pages (/pt)', () => {
   })
 })
 
-describe('home: inventory and services section', () => {
+describe('inventory and services section (home and how it works)', () => {
   it.each([
     ['/', 'Equipment inventory'],
     ['/es', 'Inventario de equipos'],
     ['/pt', 'Inventário de equipamentos'],
+    ['/how-it-works', 'Equipment inventory'],
+    ['/es/how-it-works', 'Inventario de equipos'],
+    ['/pt/how-it-works', 'Inventário de equipamentos'],
   ])('%s shows the four cards, inventory first', async (path, first) => {
-    const wrapper = await mountAt(Home, path)
+    const page = path.endsWith('how-it-works') ? HowItWorks : Home
+    const wrapper = await mountAt(page, path)
     const cards = wrapper.findAll('#manage .manage__item h3')
     expect(cards).toHaveLength(4)
     expect(cards[0].text()).toBe(first)

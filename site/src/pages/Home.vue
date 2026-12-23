@@ -6,6 +6,7 @@ import { useProductJsonLd } from '@/composables/useProductJsonLd.js'
 import ResponsiveImage from '@/components/ResponsiveImage.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import HowSteps from '@/components/HowSteps.vue'
+import ManageSection from '@/components/ManageSection.vue'
 import RequestCards from '@/components/RequestCards.vue'
 import SampleCall from '@/components/SampleCall.vue'
 import PlansTable from '@/components/PlansTable.vue'
@@ -108,26 +109,7 @@ const faqItems = computed(() => tm('shared.faq') || [])
       </div>
     </section>
 
-    <section id="manage" class="section section--warm" aria-labelledby="manage-title">
-      <div class="container">
-        <SectionHeading
-          id="manage-title"
-          :eyebrow="t('home.manage.eyebrow')"
-          :title="t('home.manage.title')"
-          :intro="t('home.manage.intro')"
-        />
-        <ul class="manage">
-          <li
-            v-for="(item, index) in tm('home.manage.items')"
-            :key="index"
-            class="card manage__item"
-          >
-            <h3 class="manage__title">{{ item.title }}</h3>
-            <p>{{ item.body }}</p>
-          </li>
-        </ul>
-      </div>
-    </section>
+    <ManageSection />
 
     <section class="section" aria-labelledby="handles-title">
       <div class="container">
@@ -334,39 +316,6 @@ const faqItems = computed(() => tm('shared.faq') || [])
   .hero__sample {
     position: relative;
     margin: calc(-1 * var(--space-10)) 0 0 var(--space-12);
-  }
-}
-.manage {
-  display: grid;
-  gap: var(--space-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.manage__item {
-  border-top: 4px solid var(--color-accent);
-}
-
-.manage__title {
-  margin-bottom: var(--space-2);
-  font-size: var(--fs-18);
-  color: var(--color-primary);
-}
-
-.manage__item p {
-  color: var(--color-text-muted);
-}
-
-@media (min-width: 768px) {
-  .manage {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1100px) {
-  .manage {
-    grid-template-columns: repeat(4, 1fr);
   }
 }
 </style>
