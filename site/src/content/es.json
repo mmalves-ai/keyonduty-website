@@ -151,6 +151,29 @@
         "Un margen de uso mensual (se muestra como una barra en % en la aplicación)"
       ]
     },
+    "manage": {
+      "eyebrow": "Más allá de la línea telefónica",
+      "title": "Inventario e historial de servicios de cada propiedad",
+      "intro": "Cada llamada pasa a formar parte del historial de sus propiedades. Incluido en todos los planes.",
+      "items": [
+        {
+          "title": "Inventario de equipos",
+          "body": "Calentadores de agua, aire acondicionado, electrodomésticos: fabricante, modelo, fecha de instalación y garantía de cada unidad. Revise la garantía y el historial de reparaciones antes de llamar a un proveedor. Comience importando una hoja de cálculo."
+        },
+        {
+          "title": "Historial de servicios",
+          "body": "Cada solicitud se cierra con lo que se hizo, el costo, quién pagó y las fotos. Cuando el inquilino causó el daño, usted aprueba el cobro primero: nada se cobra por suposición."
+        },
+        {
+          "title": "Facturas al inquilino",
+          "body": "Cobre al inquilino con su propia cuenta de Stripe, para que el dinero le llegue directamente a usted, y envíe la factura por mensaje de texto o WhatsApp desde su propio teléfono. Los descuentos del depósito quedan registrados con un aviso detallado."
+        },
+        {
+          "title": "Vista de la cartera",
+          "body": "Renta menos costos de mantenimiento de cada propiedad, con filtros, exportación a CSV y PDF, y un informe para cada propietario."
+        }
+      ]
+    },
     "handles": {
       "eyebrow": "Qué atiende",
       "title": "Emergencias y reparaciones de rutina",

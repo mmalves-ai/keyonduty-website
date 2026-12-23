@@ -214,3 +214,16 @@ describe('Portuguese pages (/pt)', () => {
     expect(hrefs(wrapper)).toContain('/pt/contact')
   })
 })
+
+describe('home: inventory and services section', () => {
+  it.each([
+    ['/', 'Equipment inventory'],
+    ['/es', 'Inventario de equipos'],
+    ['/pt', 'Inventário de equipamentos'],
+  ])('%s shows the four cards, inventory first', async (path, first) => {
+    const wrapper = await mountAt(Home, path)
+    const cards = wrapper.findAll('#manage .manage__item h3')
+    expect(cards).toHaveLength(4)
+    expect(cards[0].text()).toBe(first)
+  })
+})

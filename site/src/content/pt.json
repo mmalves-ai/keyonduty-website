@@ -151,6 +151,29 @@
         "Uma franquia de uso mensal (mostrada como uma barra em % no app)"
       ]
     },
+    "manage": {
+      "eyebrow": "Além da linha de atendimento",
+      "title": "Inventário e histórico de serviços de cada imóvel",
+      "intro": "Cada ligação passa a fazer parte do histórico dos seus imóveis. Incluído em todos os planos.",
+      "items": [
+        {
+          "title": "Inventário de equipamentos",
+          "body": "Aquecedores de água, ar-condicionado, eletrodomésticos: marca, modelo, data de instalação e garantia de cada unidade. Confira a garantia e o histórico de consertos antes de chamar um prestador. Comece importando uma planilha."
+        },
+        {
+          "title": "Histórico de serviços",
+          "body": "Cada chamado é encerrado com o que foi feito, o custo, quem pagou e as fotos. Quando o inquilino causou o dano, você aprova a cobrança antes: nada é cobrado por suposição."
+        },
+        {
+          "title": "Faturas ao inquilino",
+          "body": "Cobre o inquilino pela sua própria conta Stripe, com o dinheiro indo direto para você, e envie a fatura por SMS ou WhatsApp do seu próprio celular. Os descontos na caução ficam registrados com um aviso detalhado."
+        },
+        {
+          "title": "Visão da carteira",
+          "body": "Aluguel menos custos de manutenção de cada imóvel, com filtros, exportação em CSV e PDF, e um relatório para cada proprietário."
+        }
+      ]
+    },
     "handles": {
       "eyebrow": "O que ele resolve",
       "title": "Emergências e reparos de rotina",
