@@ -127,6 +127,14 @@
         ]
       }
     },
+    "film": {
+      "eyebrow": "Assista ao filme · 90 segundos",
+      "title": "A mesma noite, duas vezes",
+      "intro": "Um cano estoura às 2h07 da manhã. Primeiro, sem ninguém para atender. Depois, com o KeyOnDuty.",
+      "label": "Filme do KeyOnDuty: a mesma noite, duas vezes",
+      "play": "Reproduzir o filme",
+      "notice": "Dramatização. Pessoas e vozes criadas com IA."
+    },
     "product": {
       "eyebrow": "O problema",
       "title": "Emergência de manutenção não tem hora marcada",

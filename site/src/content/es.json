@@ -127,6 +127,14 @@
         ]
       }
     },
+    "film": {
+      "eyebrow": "Vea la película · 90 segundos",
+      "title": "La misma noche, dos veces",
+      "intro": "Una tubería se rompe a las 2:07 a. m. Primero, sin nadie que conteste. Después, con KeyOnDuty.",
+      "label": "Película de KeyOnDuty: la misma noche, dos veces",
+      "play": "Reproducir la película",
+      "notice": "Dramatización. Personas y voces creadas con IA."
+    },
     "product": {
       "eyebrow": "El problema",
       "title": "Las emergencias de mantenimiento no respetan horarios de oficina",

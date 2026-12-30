@@ -6,6 +6,7 @@ import { useProductJsonLd } from '@/composables/useProductJsonLd.js'
 import ResponsiveImage from '@/components/ResponsiveImage.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import HowSteps from '@/components/HowSteps.vue'
+import FilmSection from '@/components/FilmSection.vue'
 import ManageSection from '@/components/ManageSection.vue'
 import RequestCards from '@/components/RequestCards.vue'
 import SampleCall from '@/components/SampleCall.vue'
@@ -68,6 +69,8 @@ const faqItems = computed(() => tm('shared.faq') || [])
         </div>
       </div>
     </section>
+
+    <FilmSection />
 
     <section class="section section--alt" aria-labelledby="product-title">
       <div class="container container--narrow prose">

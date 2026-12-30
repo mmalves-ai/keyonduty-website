@@ -127,6 +127,14 @@
         ]
       }
     },
+    "film": {
+      "eyebrow": "Watch the film · 90 seconds",
+      "title": "The same night, twice",
+      "intro": "A pipe bursts at 2:07 a.m. First with nobody answering. Then with KeyOnDuty.",
+      "label": "KeyOnDuty film: the same night, twice",
+      "play": "Play the film",
+      "notice": "Dramatization. People and voices created with AI."
+    },
     "product": {
       "eyebrow": "The problem",
       "title": "Maintenance emergencies don't keep office hours",
