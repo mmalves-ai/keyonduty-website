@@ -120,7 +120,7 @@ export const siteConfig = {
   // Same-origin API (Apache proxies /api/ to 127.0.0.1:3032; the dev server proxies too).
   apiBase: '/api',
   // "Last updated" date of the legal pages.
-  legalUpdated: '2026-12-22',
+  legalUpdated: '2026-12-31',
 }
 
 /** One-line postal address. */

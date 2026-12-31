@@ -41,6 +41,10 @@ export const GLOBAL_PARAMS = Object.freeze({
   smsProgram: siteConfig.smsProgram,
   supportEmail: siteConfig.supportEmail,
   privacyEmail: siteConfig.privacyEmail,
+  // Hosts of the product pages, as named in the Privacy Policy (go.…, app.…).
+  siteHost: new URL(siteConfig.siteUrl).host,
+  landingHost: new URL(siteConfig.landingUrl).host,
+  appHost: new URL(siteConfig.appUrl).host,
   supportPhone: siteConfig.supportPhone ? formatUsPhone(siteConfig.supportPhone) : null,
   // tel: link target for {supportPhone}, e.g. "[{supportPhone}]({supportPhoneTel})".
   supportPhoneTel: siteConfig.supportPhone ? `tel:${siteConfig.supportPhone}` : null,

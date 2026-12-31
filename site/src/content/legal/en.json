@@ -185,6 +185,7 @@
         "list": [
           "To reply to your messages and requests.",
           "To provide the Service to our customers, including answering calls and texts, sorting requests, contacting vendors, text updates, the request log and notifications.",
+          "To measure and show our ads, as described in \"Advertising and Meta\" below.",
           "To record and honor consent and opt-out requests.",
           "To operate, secure and improve the Site and the Service, and to prevent fraud and abuse.",
           "To comply with law and enforce our terms."
@@ -193,7 +194,7 @@
       {
         "h2": "How we share information",
         "paragraphs": [
-          "We do not sell personal information. We share it only with service providers that help us run the Site and the Service (hosting, site analytics through Google Analytics, provided by Google LLC, telephone and text message delivery, voice, speech and AI processing, email delivery through Amazon SES and payment processing through Stripe), under contracts that limit their use of it; with the landlord or property manager whose property a request is about; with the vendor that landlord chose, limited to what the vendor needs for the job (such as the property, the unit, the problem and the tenant's contact details); when required by law; or as part of a merger, acquisition or sale of assets, with notice to you. This does not apply to SMS opt-in data and consent, which are never shared except as described in \"Text messages (SMS)\" below; mobile phone numbers are never shared for marketing or promotional purposes."
+          "We do not sell personal information for money. We share it only with service providers that help us run the Site and the Service (hosting, site analytics through Google Analytics, provided by Google LLC, telephone and text message delivery, voice, speech and AI processing, email delivery through Amazon SES and payment processing through Stripe), under contracts that limit their use of it; with the landlord or property manager whose property a request is about; with the vendor that landlord chose, limited to what the vendor needs for the job (such as the property, the unit, the problem and the tenant's contact details); with Meta Platforms, Inc., to measure and show our ads, limited to what \"Advertising and Meta\" below describes; when required by law; or as part of a merger, acquisition or sale of assets, with notice to you. This does not apply to SMS opt-in data and consent, which are never shared except as described in \"Text messages (SMS)\" below; mobile phone numbers are never shared for marketing or promotional purposes."
         ]
       },
       {
@@ -206,10 +207,20 @@
       {
         "h2": "Cookies and Google Analytics",
         "paragraphs": [
-          "The Site uses cookies that are needed for it to work and to remember your cookie choice (kod_cookie_choice, kept for 12 months). It does not use advertising cookies.",
-          "We use Google Analytics 4, provided by Google LLC as our service provider (processor), to count visits and see which pages of the Site are useful. Google Analytics sets the first-party cookies _ga and _ga_<ID> (kept for up to 2 years) and collects the information described in \"Information we collect on the Site\". We do not use it for advertising: Google signals and ad personalization are turned off, and Google's advertising storage stays denied through Google Consent Mode.",
+          "The Site uses cookies that are needed for it to work and to remember your cookie choice (kod_cookie_choice, kept for 12 months). The Site does not use advertising cookies. Our product pages ({landingHost} and {appHost}) use Meta cookies only as described in \"Advertising and Meta\" below.",
+          "We use Google Analytics 4, provided by Google LLC as our service provider (processor), to count visits and see which pages of the Site are useful. Google Analytics sets the first-party cookies _ga and _ga_<ID> (kept for up to 2 years) and collects the information described in \"Information we collect on the Site\". On the Site we do not use it for advertising: Google signals and ad personalization are turned off, and Google's advertising storage stays denied through Google Consent Mode.",
           "Google Analytics loads only in your browser and only if you have not opted out. To opt out, choose \"Your privacy choices\" in the footer and then \"Opt out of analytics cookies\": Google Analytics stops and we delete its cookies from your browser. We honor Global Privacy Control signals as a request to opt out: when your browser sends one, Google Analytics does not load.",
           "Google processes this information under its [Privacy Policy](https://policies.google.com/privacy) (see also [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites)). You can also block Google Analytics on every website with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout)."
+        ]
+      },
+      {
+        "h2": "Advertising and Meta",
+        "paragraphs": [
+          "We advertise KeyOnDuty to landlords and property managers on Facebook and Instagram. To know which ads work and to show them to people who may be interested, our product pages ({landingHost} and {appHost}) use two tools from Meta Platforms, Inc.: the Meta Pixel, in your browser, and the Conversions API, from our server. This website ({siteHost}) does not load the Meta Pixel.",
+          "Meta Pixel: loads only if you accept cookies on {landingHost}. It sets the cookies _fbp and _fbc and sends Meta the page visited, the action taken (for example, viewing the demo or starting a checkout, with the plan and its price), your IP address and information about your browser and device.",
+          "Conversions API: when a landlord or property manager gives us an email address in the demo after accepting cookies, creates an account, starts a checkout or makes a first payment, our server sends Meta that event with the date, the plan and amount, the page address, the IP address, the browser user agent, the ad click identifier if there is one, the Meta cookie identifiers if you accepted cookies, and one-way hashes (SHA-256) of the email address, the first name and our internal account or visitor number. For accounts, checkouts and payments this does not depend on the cookie choice, but you can limit it as described below.",
+          "We never send Meta phone numbers, SMS opt-in data or consent, card details, call recordings, transcripts or messages, or any information about tenants, vendors or maintenance requests.",
+          "Your choices: decline cookies on {landingHost}, or change your choice at any time in \"Cookie settings\" at the bottom of that page; or turn on Global Privacy Control in your browser. In either case the Meta Pixel does not load, and the events our server sends go without Meta's cookies and with Meta's Limited Data Use setting, which, where it applies, limits Meta to processing them as our service provider. You can also email {privacyEmail} to opt out. Google Analytics also runs on {landingHost}, only if you accept cookies there, and in that case Google may also use the information for ad measurement and personalization. Meta explains how it uses information in its [Privacy Policy](https://www.facebook.com/privacy/policy/)."
         ]
       },
       {
@@ -221,7 +232,7 @@
       {
         "h2": "Your rights",
         "paragraphs": [
-          "Depending on where you live, you may have the right to access, correct, delete or obtain a copy of your personal information, and to opt out of certain uses. California residents have these rights under the California Consumer Privacy Act, including the right to know what personal information we collect and how we use and disclose it; we do not sell personal information or share it for cross-context behavioral advertising. You may use an authorized agent. To make a request, email {privacyEmail}. We will verify your request and respond within the time required by law, and we complete deletions within 30 days. If you are a tenant or a vendor of one of our customers, we may forward your request to that landlord or property manager. We will not discriminate against you for exercising these rights. See also [Data deletion](/data-deletion)."
+          "Depending on where you live, you may have the right to access, correct, delete or obtain a copy of your personal information, and to opt out of certain uses. California residents have these rights under the California Consumer Privacy Act, including the right to know what personal information we collect and how we use and disclose it; we do not sell personal information for money. Our use of Meta tools on {landingHost} and {appHost} may count as \"sharing\" personal information for cross-context behavioral advertising under that law, and you can opt out as described in \"Advertising and Meta\" above. You may use an authorized agent. To make a request, email {privacyEmail}. We will verify your request and respond within the time required by law, and we complete deletions within 30 days. If you are a tenant or a vendor of one of our customers, we may forward your request to that landlord or property manager. We will not discriminate against you for exercising these rights. See also [Data deletion](/data-deletion)."
         ]
       },
       {

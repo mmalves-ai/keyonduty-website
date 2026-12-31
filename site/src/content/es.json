@@ -53,7 +53,7 @@
     },
     "cookie": {
       "label": "Aviso de cookies",
-      "text": "Este sitio usa las cookies necesarias para funcionar y para recordar esta elección, y cookies de Google Analytics para contar visitas y ver qué páginas son útiles. No usamos cookies publicitarias ni vendemos su información. Puede excluirse de la analítica en cualquier momento; respetamos la señal Global Privacy Control como una exclusión voluntaria.",
+      "text": "Este sitio usa las cookies necesarias para funcionar y para recordar esta elección, y cookies de Google Analytics para contar visitas y ver qué páginas son útiles. Este sitio no usa cookies publicitarias, y no vendemos su información a cambio de dinero. Puede excluirse de la analítica en cualquier momento; respetamos la señal Global Privacy Control como una exclusión voluntaria.",
       "gpc": "Su navegador envía Global Privacy Control, así que queda excluido de las cookies de analítica.",
       "ok": "Aceptar",
       "optOut": "Excluirme de cookies de analítica",
