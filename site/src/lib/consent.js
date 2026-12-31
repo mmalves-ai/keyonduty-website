@@ -1,20 +1,28 @@
-// Cookie notice (ARCHITECTURE section 3: opt-out model, Global Privacy Control
-// respected). The only non-essential tag is Google Analytics 4 (lib/analytics.js),
-// which runs only while nonEssentialAllowed() is true; no advertising tags.
+// Cookie choices (ARCHITECTURE section 3). Two cookies, one notice:
 //
-// - Choice stored in the first-party cookie "kod_cookie_choice" ("ok" | "optout"),
-//   12 months.
-// - A Global Privacy Control signal (navigator.globalPrivacyControl) counts as
-//   an opt-out, whatever the stored choice.
+// - "kod_consent" ("granted" | "denied", 180 days, shared by keyonduty.com and the
+//   product pages): the answer about advertising cookies. The Meta Pixel (lib/pixel.js)
+//   runs only with "granted" (opt-in). While there is no answer the notice opens, also for
+//   visitors who accepted the earlier notice, which said there were no advertising cookies.
+// - "kod_cookie_choice" ("ok" | "optout", 12 months, this host): the choice about Google
+//   Analytics (lib/analytics.js), which runs until declined (opt-out). "denied" in
+//   kod_consent counts as declining it too.
+// - A Global Privacy Control signal (navigator.globalPrivacyControl) declines everything,
+//   whatever is stored, and the visitor is not asked.
 import { reactive } from 'vue'
+import { deleteCookies, readCookie, writeCookie } from './cookies.js'
 
 export const CHOICE_COOKIE = 'kod_cookie_choice'
 export const CHOICE_MAX_AGE_DAYS = 365
 export const CHOICES = ['ok', 'optout']
+export const CONSENT_COOKIE = 'kod_consent'
+export const CONSENT_MAX_AGE_DAYS = 180
 
 export const consentState = reactive({
-  /** "ok" | "optout" | null (no choice yet) */
+  /** Google Analytics: "ok" | "optout" | null (no choice yet) */
   choice: null,
+  /** Advertising cookies: "granted" | "denied" | null (not asked yet) */
+  marketing: null,
   /** Global Privacy Control signal present */
   gpc: false,
   /** Banner visible */
@@ -30,47 +38,80 @@ export function detectGpc(nav = typeof navigator !== 'undefined' ? navigator : u
   return Boolean(nav && nav.globalPrivacyControl === true)
 }
 
-/** Pure rule: may non-essential cookies run (opt-out model)? */
-export function nonEssentialAllowed({ choice, gpc } = consentState) {
-  return !gpc && choice !== 'optout'
+/** Pure rule: may Google Analytics run (opt-out model)? False = the visitor refused. */
+export function nonEssentialAllowed({ choice, marketing, gpc } = consentState) {
+  return !gpc && choice !== 'optout' && marketing !== 'denied'
 }
 
-export function readChoice() {
-  if (!hasBrowser()) return null
-  const prefix = `${CHOICE_COOKIE}=`
-  const match = document.cookie.split('; ').find((c) => c.startsWith(prefix))
-  const value = match ? match.slice(prefix.length) : null
-  return CHOICES.includes(value) ? value : null
-}
-
-function writeChoice(choice) {
-  if (!hasBrowser()) return
-  const secure = window.location.protocol === 'https:' ? '; Secure' : ''
-  document.cookie = `${CHOICE_COOKIE}=${choice}; Path=/; Max-Age=${CHOICE_MAX_AGE_DAYS * 86400}; SameSite=Lax${secure}`
+/** Pure rule: may the Meta Pixel run (opt-in model)? */
+export function marketingAllowed({ choice, marketing, gpc } = consentState) {
+  return marketing === 'granted' && nonEssentialAllowed({ choice, marketing, gpc })
 }
 
 /**
- * Read the stored choice and GPC; show the banner when no choice exists yet.
+ * Pure rule: does the notice open by itself? Without an answer about advertising cookies, or
+ * when an analytics opt-out kept here contradicts an acceptance given on a product page.
+ */
+export function needsAnswer({ choice, marketing, gpc } = consentState) {
+  return !gpc && (marketing === null || (marketing === 'granted' && choice === 'optout'))
+}
+
+export function readChoice() {
+  const value = hasBrowser() ? readCookie(CHOICE_COOKIE) : null
+  return CHOICES.includes(value) ? value : null
+}
+
+export function readMarketing() {
+  const value = hasBrowser() ? readCookie(CONSENT_COOKIE) : null
+  return value === 'granted' || value === 'denied' ? value : null
+}
+
+/**
+ * Read the stored choices and GPC; show the banner when an answer is missing.
  * A banner already opened ("Your privacy choices" clicked before the banner
  * mounted) stays open.
  */
 export function initConsent() {
   if (!hasBrowser()) return consentState
   consentState.choice = readChoice()
+  consentState.marketing = readMarketing()
   consentState.gpc = detectGpc()
-  consentState.bannerOpen = consentState.bannerOpen || consentState.choice === null
+  consentState.bannerOpen = consentState.bannerOpen || needsAnswer()
+  forgetMetaCookies()
   return consentState
 }
 
-/** Store the visitor's choice ("ok" | "optout"). */
+/** The Meta cookies go with the consent, also those set on a product page. */
+function forgetMetaCookies() {
+  if (consentState.marketing === 'denied') deleteCookies((n) => n === '_fbp' || n === '_fbc')
+}
+
+/**
+ * Pick up an answer given meanwhile in another tab (this site or a product page). Without a
+ * stored answer nothing changes: with cookies blocked, the choice of this page view stands.
+ */
+export function syncConsent() {
+  const marketing = readMarketing()
+  if (!marketing || marketing === consentState.marketing) return
+  consentState.choice = readChoice()
+  consentState.marketing = marketing
+  consentState.bannerOpen = needsAnswer()
+  forgetMetaCookies()
+}
+
+/** Store the visitor's answer: "ok" accepts, "optout" declines analytics and advertising. */
 export function setChoice(choice) {
   if (!CHOICES.includes(choice)) return
   consentState.choice = choice
+  consentState.marketing = choice === 'ok' ? 'granted' : 'denied'
   consentState.bannerOpen = false
-  writeChoice(choice)
+  if (!hasBrowser()) return
+  writeCookie(CHOICE_COOKIE, choice, { days: CHOICE_MAX_AGE_DAYS })
+  writeCookie(CONSENT_COOKIE, consentState.marketing, { days: CONSENT_MAX_AGE_DAYS, shared: true })
+  forgetMetaCookies()
 }
 
-/** Reopen the notice ("Your privacy choices" in the footer). */
+/** Reopen the notice ("Your privacy choices" in the footer and in the Privacy Policy). */
 export function openPrivacyChoices() {
   consentState.bannerOpen = true
 }

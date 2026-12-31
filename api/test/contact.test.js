@@ -25,7 +25,9 @@ describe('POST /api/contact', () => {
     const ip = freshIp();
     const res = await post(validContact({ pageUrl: 'https://site.test/contact' }), ip);
     assert.equal(res.statusCode, 201);
-    assert.deepEqual(res.json(), { ok: true });
+    assert.deepEqual(Object.keys(res.json()), ['ok', 'eventId']);
+    assert.equal(res.json().ok, true);
+    assert.match(res.json().eventId, /^lead_[0-9a-f]{8}-[0-9a-f-]{27}$/);
     assert.equal(res.headers['cache-control'], 'no-store');
 
     const rows = await ctx.db('contact_messages');
@@ -147,6 +149,17 @@ describe('POST /api/contact', () => {
     });
     assert.equal(res.statusCode, 400);
     assert.equal(res.json().error.code, 'bad_request');
+  });
+
+  test('the event id is unique, and absent for product questions and privacy requests', async () => {
+    const answer = async (topic) => (await post(validContact({ topic }))).json();
+    const ids = [(await answer('sales')).eventId, (await answer('other')).eventId];
+    assert.notEqual(ids[0], ids[1]);
+    assert.match((await answer('partnership')).eventId, /^lead_/);
+    assert.deepEqual(await answer('support'), { ok: true });
+    assert.deepEqual(await answer('privacy'), { ok: true });
+    const refused = await post(validContact({ email: 'nope' }));
+    assert.equal(refused.json().eventId, undefined);
   });
 
   test('honeypot filled: 201, nothing stored or sent', async () => {

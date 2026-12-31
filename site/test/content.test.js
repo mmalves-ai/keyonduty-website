@@ -253,6 +253,32 @@ describe('scope: the site sells through the product app', () => {
     }
   })
 
+  it('privacy policy covers the Meta tools, their cookies and the choices, in every language', () => {
+    for (const tree of [en, es, pt]) {
+      const text = tree.legal.privacy.sections
+        .flatMap((s) => [...(s.paragraphs || []), ...(s.list || [])])
+        .join('\n')
+      for (const item of ['kod_consent', 'kod_attr', 'kod_cookie_choice', '_fbp', '_fbc', '_ga']) {
+        expect(text).toContain(item)
+      }
+      for (const item of ['180', '90', '](#privacy-choices)', 'Do Not Sell or Share', 'SHA-256']) {
+        expect(text).toContain(item)
+      }
+      // Statements that stopped being true on 31 Dec 2026.
+      expect(text).not.toMatch(
+        /does not (load the Meta Pixel|use advertising cookies)|no (carga el Píxel de Meta\.$|usa cookies publicitarias)|não (carrega o Pixel|usa cookies de publicidade)/m,
+      )
+      expect(JSON.stringify(tree.global.cookie)).toContain('Meta')
+    }
+    const policy = JSON.stringify(en.legal.privacy)
+    expect(policy).toContain('We never send Meta phone numbers, SMS opt-in data or consent')
+    // The button the policy names is the one in the notice.
+    for (const tree of [en, es, pt]) {
+      expect(JSON.stringify(tree.legal.privacy)).toContain(`\\"${tree.global.cookie.optOut}\\"`)
+      expect(JSON.stringify(tree.legal.privacy)).toContain(`[${tree.global.footer.privacyChoices}]`)
+    }
+  })
+
   it('privacy policy covers business-customer account and billing data', () => {
     const section = en.legal.privacy.sections.find(
       (s) => s.h2 === 'Information about our business customers',

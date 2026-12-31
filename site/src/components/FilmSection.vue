@@ -2,8 +2,9 @@
 // The 90-second film, one file per language. Only the poster loads with the page: the video
 // (about 9 MB, imported so it gets a hashed name in /assets/, cached for a year) is fetched
 // when the visitor presses play. Captions exist but stay off until the visitor turns them on.
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useCopy } from '@/i18n/index.js'
+import { setView } from '@/lib/views.js'
 import SectionHeading from '@/components/SectionHeading.vue'
 import poster from '@/media/same-night-poster.webp?url'
 import videoEn from '@/media/same-night-en.mp4?url'
@@ -26,6 +27,13 @@ const film = computed(() => FILMS[locale.value] || FILMS.en)
 const player = ref(null)
 const started = ref(false)
 watch(film, () => (started.value = false))
+// While it plays, the sample call counts as viewed (lib/views.js).
+function onPlay() {
+  started.value = true
+  setView('sample_call', true)
+}
+const onStop = () => setView('sample_call', false)
+onBeforeUnmount(onStop)
 function play() {
   // A refused play() leaves the poster and the native controls in place.
   player.value?.play()?.catch(() => {})
@@ -55,7 +63,9 @@ function play() {
             preload="none"
             controls
             playsinline
-            @play="started = true"
+            @play="onPlay"
+            @pause="onStop"
+            @ended="onStop"
           >
             <track kind="captions" :src="film.captions" :srclang="locale" :label="film.label" />
           </video>

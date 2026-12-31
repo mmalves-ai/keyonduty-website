@@ -53,10 +53,10 @@
     },
     "cookie": {
       "label": "Cookie notice",
-      "text": "This site uses cookies it needs to work and to remember this choice, and Google Analytics cookies to count visits and see which pages are useful. This site does not use advertising cookies, and we do not sell your information for money. You can opt out of analytics at any time; Global Privacy Control signals are honored as an opt-out.",
-      "gpc": "Your browser sends Global Privacy Control, so you are opted out of analytics cookies.",
-      "ok": "OK",
-      "optOut": "Opt out of analytics cookies",
+      "text": "This site uses cookies it needs to work and to remember your choices, Google Analytics cookies to count visits (on until you decline) and, only if you accept, Meta cookies and, on our product pages, Google cookies to measure and show our ads. We do not sell your information for money. You can change your answer at any time in \"Your privacy choices\"; Global Privacy Control signals are honored as a refusal.",
+      "gpc": "Your browser sends Global Privacy Control, so analytics and advertising cookies stay off.",
+      "ok": "Accept",
+      "optOut": "Decline",
       "more": "Privacy Policy"
     }
   },

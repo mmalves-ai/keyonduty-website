@@ -3,7 +3,7 @@
 // - Browser only, started after hydration (App.vue, at idle): nothing runs
 //   during prerender, and nothing loads before initConsent() has read the
 //   stored choice and the Global Privacy Control signal.
-// - gtag.js loads only while nonEssentialAllowed() (no opt-out, no GPC) and a
+// - gtag.js loads only while nonEssentialAllowed() (no refusal, no GPC) and a
 //   measurement id is configured. No inline script: dataLayer/gtag live here.
 // - Consent Mode v2: ad_storage, ad_user_data and ad_personalization are always
 //   "denied"; analytics_storage is "granted" only while allowed. Google signals
@@ -14,6 +14,7 @@
 import { watch } from 'vue'
 import { siteConfig } from '../../site.config.js'
 import { consentState, initConsent, nonEssentialAllowed } from './consent.js'
+import { deleteCookies } from './cookies.js'
 
 export const GTAG_SRC = 'https://www.googletagmanager.com/gtag/js'
 /** Lets the new page's <title> render (unhead updates the DOM on a timer). */
@@ -41,16 +42,7 @@ function sendPageView() {
 
 /** Delete _ga and _ga_<container> on this host and its parent domains. */
 export function deleteGaCookies() {
-  const names = document.cookie
-    .split('; ')
-    .map((c) => c.split('=')[0])
-    .filter((n) => n === '_ga' || n.startsWith('_ga_'))
-  const parts = window.location.hostname.split('.')
-  const domains = ['']
-  for (let i = 0; i < parts.length - 1; i++) domains.push(`; Domain=.${parts.slice(i).join('.')}`)
-  for (const name of names) {
-    for (const domain of domains) document.cookie = `${name}=; Path=/; Max-Age=0${domain}`
-  }
+  deleteCookies((name) => name === '_ga' || name.startsWith('_ga_'))
 }
 
 function load() {

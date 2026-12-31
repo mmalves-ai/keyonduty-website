@@ -13,8 +13,8 @@ const items = [
 
 afterEach(() => {
   document.body.innerHTML = ''
-  document.cookie = 'kod_cookie_choice=; Path=/; Max-Age=0'
-  Object.assign(consentState, { choice: null, gpc: false, bannerOpen: false })
+  for (const c of ['kod_cookie_choice', 'kod_consent']) document.cookie = `${c}=; Path=/; Max-Age=0`
+  Object.assign(consentState, { choice: null, marketing: null, gpc: false, bannerOpen: false })
 })
 
 describe('FAQ deep links', () => {
@@ -41,6 +41,7 @@ describe('privacy choices before the banner mounts', () => {
 
   it('stays closed for a returning visitor who did not ask', () => {
     document.cookie = 'kod_cookie_choice=ok; Path=/'
+    document.cookie = 'kod_consent=granted; Path=/'
     initConsent()
     expect(consentState.bannerOpen).toBe(false)
   })

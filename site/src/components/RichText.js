@@ -2,14 +2,29 @@
 //   [text](/path)  -> RouterLink (internal path, localized) or <a> (absolute URL)
 //   **text**       -> <strong>
 //   name@domain    -> mailto: link
+//   [text](#privacy-choices) -> opens the cookie notice ("Your privacy choices")
+// Links to the product app and landing carry the ad click parameters after hydration.
 import { h } from 'vue'
 import { RouterLink } from 'vue-router'
+import { withAttribution } from '../lib/attribution.js'
+import { openPrivacyChoices } from '../lib/consent.js'
+
+export const PRIVACY_CHOICES_HREF = '#privacy-choices'
 
 const TOKEN =
   /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g
 
 function link(text, href, localize) {
-  if (/^https?:\/\//i.test(href)) return h('a', { href, rel: 'noopener' }, text)
+  if (/^https?:\/\//i.test(href)) {
+    return h('a', { href: withAttribution(href), rel: 'noopener' }, text)
+  }
+  if (href === PRIVACY_CHOICES_HREF) {
+    const onClick = (event) => {
+      event.preventDefault()
+      openPrivacyChoices()
+    }
+    return h('a', { href, role: 'button', onClick }, text)
+  }
   if (/^(mailto|tel):/i.test(href)) return h('a', { href }, text)
   return h(RouterLink, { to: localize ? localize(href) : href }, () => text)
 }

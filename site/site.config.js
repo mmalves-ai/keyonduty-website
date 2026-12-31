@@ -1,10 +1,10 @@
 // Site facts and build-time configuration.
 //
-// Domains, mailboxes, the support phone and the analytics id are configuration,
-// never code: they come from config/production.json, and the Vite env can
-// override the site URL, the phone, the Google Analytics id, the product app and
-// the product landing at build time (VITE_SITE_URL, VITE_SUPPORT_PHONE, VITE_GA_ID,
-// VITE_APP_URL, VITE_LANDING_URL).
+// Domains, mailboxes, the support phone and the analytics and pixel ids are
+// configuration, never code: they come from config/production.json, and the Vite
+// env can override the site URL, the phone, the Google Analytics id, the Meta Pixel
+// id, the product app and the product landing at build time (VITE_SITE_URL,
+// VITE_SUPPORT_PHONE, VITE_GA_ID, VITE_META_PIXEL_ID, VITE_APP_URL, VITE_LANDING_URL).
 //
 // Loaded by the browser bundle (import.meta.env) and by the Node build scripts
 // (process.env), so it must not import anything from Vue.
@@ -31,6 +31,10 @@ export function resolveConfig(env = {}, prod = production) {
     vinciUrl,
     // Google Analytics 4 measurement id (public "G-..." id); null = no analytics.
     gaMeasurementId: gaId(env.VITE_GA_ID) || gaId(prod.gaMeasurementId) || null,
+    // Meta Pixel id (public number); null = no pixel. The dev server and the tests
+    // have none unless VITE_META_PIXEL_ID is set.
+    metaPixelId:
+      metaId(env.VITE_META_PIXEL_ID) || (env.DEV ? '' : metaId(prod.metaPixelId)) || null,
     // The product app (Log in, Get started) and the product landing (live demo).
     appUrl: clean(env.VITE_APP_URL) || clean(prod.appUrl),
     landingUrl: clean(env.VITE_LANDING_URL) || clean(prod.landingUrl),
@@ -41,6 +45,12 @@ export function resolveConfig(env = {}, prod = production) {
 export function gaId(value) {
   const id = clean(value).toUpperCase()
   return /^G-[A-Z0-9]{4,20}$/.test(id) ? id : ''
+}
+
+/** A well-formed Meta Pixel id (digits only), else "". */
+export function metaId(value) {
+  const id = clean(value)
+  return /^\d{10,20}$/.test(id) ? id : ''
 }
 
 // App plans the signup page accepts (?plan=standard|pro; anything else opens as standard).

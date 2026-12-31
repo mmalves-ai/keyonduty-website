@@ -2,8 +2,10 @@
 // The monthly plan: "Starting at" price and the doors note from shared/plans.js
 // (= the app's Standard plan), "What you get", the billing note and "Get started"
 // (product app signup with plan=standard preselected).
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { PLAN } from '@shared/plans.js'
 import { useCopy } from '@/i18n/index.js'
+import { observeView } from '@/lib/views.js'
 import AppLink from './AppLink.vue'
 
 defineProps({
@@ -11,10 +13,16 @@ defineProps({
 })
 
 const { t, tm } = useCopy()
+
+// Prices on screen (home and pricing page) count as a "pricing" view (lib/views.js).
+const root = ref(null)
+let stopObserving = null
+onMounted(() => (stopObserving = observeView(root.value, 'pricing')))
+onBeforeUnmount(() => stopObserving?.())
 </script>
 
 <template>
-  <div class="plans">
+  <div ref="root" class="plans">
     <article class="card plans__card" aria-labelledby="plan-name">
       <component :is="`h${headingLevel}`" id="plan-name" class="plans__name">
         {{ t('shared.plans.name') }}

@@ -132,13 +132,41 @@ people, no addresses beyond "Unit 4B". One English sample, one Spanish sample, o
 Footer on every page: Terms, Privacy, SMS Terms, Acceptable Use, SMS opt-in, Data deletion,
 Contact, Get started, Log in, Try the live demo, Vinci Intelligence LLC + address, support email
 (no phone), "A Vinci Intelligence product". Header: nav (How it works, Pricing, FAQ,
-Contact, Log in) + "Get started" button (one row from 1100px, two rows below). Cookie banner (opt-out model, GPC
-respected). Analytics: Google Analytics 4 only (config `gaMeasurementId`, env `VITE_GA_ID`),
-gtag.js injected from the bundle after hydration unless the visitor opted out or sends GPC,
-Consent Mode v2 with ad storage always denied, Google signals off, manual `page_view` per route,
-disclosed in Privacy; no other tracker or pixel. Sitemap, robots, canonical, hreflang
+Contact, Log in) + "Get started" button (one row from 1100px, two rows below). Cookie banner: Accept and Decline
+with the same weight, GPC respected (see "Cookies, analytics and ads" below). Sitemap, robots, canonical, hreflang
 en/es/pt-BR/x-default, OG image `og/og-default-v2.jpg`, JSON-LD Organization (+ Product with one Offer at
 USD 197/month as the starting price, `availability: InStock` since the site links to the app's signup). Lighthouse mobile ≥ 90 (target 95+), axe zero violations.
+
+### Cookies, analytics and ads
+
+| Cookie | Written when | Life | Domain |
+|---|---|---|---|
+| `kod_consent` = `granted` / `denied` | the visitor answers the notice | 180 days | `.keyonduty.com`, shared with the product pages (host-only elsewhere) |
+| `kod_cookie_choice` = `ok` / `optout` | same click | 12 months | this host |
+| `kod_attr` (JSON) | the URL carries ad parameters, no GPC, not declined | 90 days | `.keyonduty.com` |
+
+- **Rules** (`site/src/lib/consent.js`): Google Analytics is opt-out (runs until declined; `denied`
+  counts as declined), the Meta Pixel is opt-in (`granted` only). GPC turns both off and the visitor
+  is not asked. Without `kod_consent` the notice opens. "Your privacy choices" (footer, Privacy)
+  reopens it; declining stops both at once and deletes the `_ga*` and `_fbp`/`_fbc` cookies.
+- **Google Analytics 4** (`lib/analytics.js`; config `gaMeasurementId`, env `VITE_GA_ID`): gtag.js
+  injected from the bundle after hydration, Consent Mode v2 with ad storage always denied, Google
+  signals off, manual `page_view` per route.
+- **Meta Pixel** (`lib/pixel.js`, its own chunk, requested only after acceptance; config
+  `metaPixelId`, env `VITE_META_PIXEL_ID`; none in dev and tests without the env): consent revoked
+  before `init`, `autoConfig` off, `disablePushState`. Events: `PageView` per route; `ViewContent`
+  once per page load each, `content_name` `sample_call` (the film plays) and `pricing` (the plan card
+  is on screen, home or `/pricing`); `Lead` (`content_name: contact`) for an accepted contact form
+  with topic sales, partnership or other, with the `eventId` the API returned. Never form data, and
+  nothing from an address with unknown query parameters or an `@`. The website has no SMS form;
+  SMS data never goes to Meta.
+- **Attribution** (`lib/attribution.js`): keys `utm_source utm_medium utm_campaign utm_content
+  utm_term fbclid campaign_id adset_id ad_id placement` (URL aliases `mc_cid mc_asid mc_aid mc_pl`;
+  unfilled `{{...}}` markers dropped). Top level of `kod_attr` = last click; `first` = the first one,
+  kept once when a different click replaces it. After hydration, links to the app and the landing
+  carry these parameters (`utm_*`, `fbclid`, `mc_*`); after a refusal or with GPC, only the campaign
+  tags of the current visit, without `fbclid`.
+- The CSP (`deploy/apache/keyonduty.body.conf`) names only the hosts these two tags need.
 
 ## 4. SMS program and legal pages
 
@@ -284,4 +312,7 @@ Never touch `/var/www/html/leadtocall` or `/var/www/html/vinciintelligence`.
 4. Ports 3032/3432 (outside the reserved 3021-3031 range).
 5. Logo designed as vector SVG (no final logo files exist); photos generated with `gpt-image-2`.
 6. Google Analytics 4 (owner request, 12 Dec 2026): direct gtag.js, no Google Tag Manager, under the
-   site's U.S. opt-out model (loads unless opted out or GPC); CSP allows only the gtag hosts.
+   site's U.S. opt-out model (loads unless opted out or GPC); CSP allows only the gtag hosts (and, since item 7, the Meta Pixel hosts).
+7. Meta Pixel on this site (31 Dec 2026): browser events only, after the visitor accepts; no
+   Conversions API here. Visitors who accepted the earlier notice are asked again, because it said
+   the site had no advertising cookies.

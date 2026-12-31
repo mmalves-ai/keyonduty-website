@@ -112,7 +112,9 @@ are in English; the site may show its own localised text per `code` / field.
   than LF and tab are removed.
 - `website` is the honeypot: when filled the answer is the same `201 { "ok": true }` but nothing is
   stored or sent.
-- `201 { "ok": true }`: stored in `contact_messages` (with a salted `ip_hash`, never the raw IP),
+- `201 { "ok": true, "eventId": "lead_<uuid>" }`: `eventId` (random, not stored) comes only with the
+  topics `sales`, `partnership` and `other`; the site uses it as the id of the Meta Pixel "Lead"
+  event, sent only if the visitor accepted cookies and without any form data. Stored in `contact_messages` (with a salted `ip_hash`, never the raw IP),
   then a notification goes to `CONTACT_INBOX` (`PRIVACY_INBOX` for `privacy`) with Reply-To = the
   sender, and an acknowledgement goes to the sender in `en` or `es` (plain text + simple branded
   HTML, footer with Vinci Intelligence LLC and its address). The address is unverified, so the

@@ -5,6 +5,8 @@
 import { nextTick, reactive, ref, useId } from 'vue'
 import { useCopy } from '@/i18n/index.js'
 import { apiRequest, failureKind, isValidEmail, serverFieldErrors, toUsE164 } from '@/lib/api.js'
+import { marketingAllowed } from '@/lib/consent.js'
+import { siteConfig } from '../../site.config.js'
 import RichText from './RichText.js'
 
 const TOPICS = ['sales', 'support', 'privacy', 'partnership', 'other']
@@ -62,6 +64,12 @@ function describedBy(field, hint) {
   )
 }
 
+// Only the fact that the form was sent: never the name, email, phone or message.
+function reportLead(eventId) {
+  if (!eventId || !siteConfig.metaPixelId || !marketingAllowed()) return
+  import('@/lib/pixel.js').then((m) => m.trackLead(eventId, 'contact')).catch(() => {})
+}
+
 async function onSubmit() {
   if (status.value === 'sending') return
   formError.value = ''
@@ -89,6 +97,7 @@ async function onSubmit() {
   if (res.ok) {
     submittedEmail.value = payload.email
     status.value = 'success'
+    reportLead(res.data?.eventId)
     await nextTick()
     successHeading.value?.focus()
     return

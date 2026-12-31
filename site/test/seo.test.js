@@ -12,6 +12,18 @@ import es from '../src/content/es.json'
 import pt from '../src/content/pt.json'
 
 describe('config', () => {
+  it('Meta Pixel id: production.json, env override, none in dev and tests, digits only', () => {
+    const prod = { metaPixelId: '1234567890123456' }
+    expect(resolveConfig({}, prod).metaPixelId).toBe('1234567890123456')
+    expect(resolveConfig({ VITE_META_PIXEL_ID: '9999999999999999' }, prod).metaPixelId).toBe(
+      '9999999999999999',
+    )
+    expect(resolveConfig({ DEV: true }, prod).metaPixelId).toBeNull()
+    expect(resolveConfig({}, { metaPixelId: '1"><script>' }).metaPixelId).toBeNull()
+    expect(resolveConfig({}).metaPixelId).toMatch(/^\d{10,20}$/)
+    expect(siteConfig.metaPixelId).toBeNull()
+  })
+
   it('reads production.json and lets the env override site URL and phone', () => {
     expect(resolveConfig({})).toMatchObject({
       siteUrl: production.siteUrl,

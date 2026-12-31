@@ -1,4 +1,5 @@
 // POST /api/contact: stores the message, notifies the inbox and acknowledges the sender.
+import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { parseOrThrow } from '../lib/errors.js';
 import { cleanMultiline, honeypotFilled, isSingleLine, locale, optionalText } from '../lib/forms.js';
@@ -8,6 +9,10 @@ import { ipRateLimit } from '../lib/rateLimit.js';
 import { TOPICS, contactAcknowledgement, contactNotification } from '../services/emailTemplates.js';
 
 export const CONTACT_RATE_LIMIT = { max: 5, timeWindow: '1 hour' };
+
+// Topics whose answer carries an event id for the website's "Lead" event. Product questions (which
+// tenants may send) and privacy requests never have one.
+export const LEAD_TOPICS = ['sales', 'partnership', 'other'];
 
 const MESSAGES = {
   name: 'Please enter your name.',
@@ -120,6 +125,8 @@ export default async function contactRoutes(app) {
       }
     });
 
-    return reply.code(201).send({ ok: true });
+    // Random and stored nowhere: it only identifies the browser event of this submission.
+    const lead = LEAD_TOPICS.includes(data.topic) ? { eventId: `lead_${randomUUID()}` } : {};
+    return reply.code(201).send({ ok: true, ...lead });
   });
 }

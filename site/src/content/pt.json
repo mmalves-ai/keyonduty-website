@@ -53,10 +53,10 @@
     },
     "cookie": {
       "label": "Aviso de cookies",
-      "text": "Este site usa os cookies necessários para funcionar e para lembrar esta escolha, além de cookies do Google Analytics para contar visitas e ver quais páginas são úteis. Este site não usa cookies de publicidade, e não vendemos suas informações em troca de dinheiro. Você pode recusar a análise a qualquer momento; sinais de Global Privacy Control são respeitados como recusa.",
-      "gpc": "Seu navegador envia o sinal Global Privacy Control, então os cookies de análise estão recusados.",
-      "ok": "OK",
-      "optOut": "Recusar cookies de análise",
+      "text": "Este site usa os cookies necessários para funcionar e para lembrar as suas escolhas, cookies do Google Analytics para contar visitas (ativos até você recusar) e, somente se você aceitar, cookies da Meta e, nas nossas páginas do produto, do Google para medir e exibir os nossos anúncios. Não vendemos suas informações em troca de dinheiro. Você pode mudar a sua resposta a qualquer momento em \"Suas opções de privacidade\"; sinais de Global Privacy Control são respeitados como recusa.",
+      "gpc": "Seu navegador envia o sinal Global Privacy Control, então os cookies de análise e de publicidade ficam desligados.",
+      "ok": "Aceitar",
+      "optOut": "Recusar",
       "more": "Política de Privacidade"
     }
   },

@@ -1,5 +1,5 @@
 <script setup>
-// Cookie notice (opt-out model). Mounted client-side only, after hydration.
+// Cookie notice: accept or decline, with equal weight (lib/consent.js). Mounted client-side only, after hydration.
 import { onMounted } from 'vue'
 import { useCopy } from '@/i18n/index.js'
 import { consentState, initConsent, setChoice } from '@/lib/consent.js'
@@ -26,7 +26,7 @@ onMounted(() => initConsent())
         <button type="button" class="btn btn--navy" @click="setChoice('ok')">
           {{ t('global.cookie.ok') }}
         </button>
-        <button type="button" class="btn btn--secondary" @click="setChoice('optout')">
+        <button type="button" class="btn btn--navy" @click="setChoice('optout')">
           {{ t('global.cookie.optOut') }}
         </button>
       </div>
@@ -62,6 +62,7 @@ onMounted(() => initConsent())
 }
 
 .cookie-banner__actions .btn {
+  flex: 1 1 9rem;
   min-height: 44px;
   font-size: var(--fs-14);
 }

@@ -45,10 +45,10 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers()
-  for (const c of ['kod_cookie_choice', '_ga', '_ga_TEST1234']) {
+  for (const c of ['kod_cookie_choice', 'kod_consent', '_ga', '_ga_TEST1234']) {
     document.cookie = `${c}=; Path=/; Max-Age=0`
   }
-  Object.assign(consentState, { choice: null, gpc: false, bannerOpen: false })
+  Object.assign(consentState, { choice: null, marketing: null, gpc: false, bannerOpen: false })
 })
 
 describe('measurement id configuration', () => {
@@ -117,6 +117,13 @@ describe('Google Analytics loading rules', () => {
     expect(gtagScripts()).toHaveLength(0)
     expect(window.dataLayer).toBeUndefined()
     expect(document.cookie).not.toMatch(/_ga=/)
+  })
+
+  it('does not load when the shared consent cookie says "denied"', () => {
+    document.cookie = 'kod_cookie_choice=ok; Path=/'
+    document.cookie = 'kod_consent=denied; Path=/'
+    startAnalytics(makeRouter(), ID)
+    expect(gtagScripts()).toHaveLength(0)
   })
 
   it('does not load when the browser sends Global Privacy Control', () => {
